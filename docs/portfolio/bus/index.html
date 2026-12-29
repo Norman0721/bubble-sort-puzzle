@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fffcf5">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#232620">
+<meta name="description" content="颜旭的游戏策划作品集。巴士调度解谜项目的实习与外包经历，包含第 55 关双路线推演、机制教学、验关复盘和关卡调难案例。">
+<meta name="referrer" content="no-referrer">
+<title>巴士调度解谜游戏 · 关卡策划 | 颜旭的游戏策划作品集</title>
+<link rel="canonical" href="https://norman0721.github.io/bubble-sort-puzzle/portfolio/bus/">
+<meta property="og:title" content="巴士调度解谜游戏 · 关卡策划 | 颜旭的游戏策划作品集">
+<meta property="og:description" content="颜旭的游戏策划作品集。巴士调度解谜项目的实习与外包经历，包含第 55 关双路线推演、机制教学、验关复盘和关卡调难案例。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://norman0721.github.io/bubble-sort-puzzle/portfolio/bus/">
+<meta property="og:image" content="https://norman0721.github.io/bubble-sort-puzzle/portfolio/assets/media/share.jpg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2048%2048%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20transform%3D%22rotate%28-15%2024%2024%29%22%3E%3Cpath%20d%3D%22M24%2024C-3%2029-6-4%2013%202Q24%205%2024%2024%22%20fill%3D%22%23cd582f%22%2F%3E%3Cpath%20d%3D%22M24%2024C19-3%2052-6%2046%2013Q43%2024%2024%2024%22%20fill%3D%22%23e0a82c%22%2F%3E%3Cpath%20d%3D%22M24%2024C51%2019%2054%2052%2035%2046Q24%2043%2024%2024%22%20fill%3D%22%23547f78%22%2F%3E%3Cpath%20d%3D%22M24%2024C29%2051-4%2054%202%2035Q5%2024%2024%2024%22%20fill%3D%22%2395a554%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+
+<style>
+#yx-bus55 {
+  --ink:light-dark(#333025,#eee9db); --quiet:light-dark(#6a6456,#c8c1b1);
+  --green:light-dark(#174d40,#b9ddc9); --spruce:light-dark(#286352,#94cbb6);
+  --ginger:light-dark(#aa4527,#f6a37c); --line:light-dark(#dfd7c8,#504e42);
+  --ivory:light-dark(#fffcf5,#232620); --soft:light-dark(#f6f2e7,#33362b);
+  --sky:light-dark(#ebf1df,#243c34); --sunshine:light-dark(#fcf7df,#364539);
+  --selected:light-dark(#e6eee2,#324c40); --action:light-dark(#205b48,#b5dfc9); --on-action:light-dark(#fffdf3,#123d30);
+  --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  position:relative; isolation:isolate; width:100%; margin:0; background:transparent; color:var(--ink);
+  font:400 15px/1.65 var(--sans); text-align:left; container:bus55 / inline-size;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+#yx-bus55 *,#yx-bus55 *::after,#yx-bus55 *::before {box-sizing:border-box}
+#yx-bus55 [hidden]{display:none!important}
+#yx-bus55 :is(p,h1,h2,h3){margin:0;letter-spacing:normal;text-wrap:pretty;color:inherit}
+#yx-bus55 b {font-weight:650}
+#yx-bus55 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0;border:0;padding:0;background:transparent;white-space:nowrap;font:600 14px/1.25 var(--sans);color:inherit;touch-action:manipulation;transition:background .18s,color .18s,transform .16s,box-shadow .16s,border-color .16s}
+#yx-bus55 button:not(:disabled):active{transform:translateY(1px)}
+#yx-bus55 button:disabled{opacity:.32;cursor:default}
+#yx-bus55 :is(button,nav) svg{flex:none}
+#yx-bus55 .bn-ico{display:inline-block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+#yx-bus55 .bn-sheet{overflow:hidden;background:var(--ivory);border:1px solid var(--line);border-radius:14px}
+#yx-bus55 .bn-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 5.2%;min-height:clamp(62px,7.6cqw,82px);border-bottom:1px solid var(--line)}
+#yx-bus55 .bn-signature{display:flex;align-items:center;flex-shrink:0;white-space:nowrap}
+#yx-bus55 .bn-signature svg{display:block;width:clamp(30px,3.7cqw,40px);height:auto;overflow:visible;margin-right:8px;padding:2px}
+#yx-bus55 .bn-signature b{font:800 clamp(22px,2.6cqw,28px)/1.2 var(--serif)}
+#yx-bus55 .bn-signature span{margin-left:13px;padding-left:13px;border-left:1px solid var(--line);font-size:13px;font-weight:650;line-height:1.6}
+#yx-bus55 .bn-signature small{display:block;font-size:11px;letter-spacing:.06em;color:var(--quiet);font-weight:500}
+#yx-bus55 .bn-head nav{display:flex;align-items:stretch;gap:clamp(19px,3.3cqw,39px);align-self:stretch}
+#yx-bus55 nav button{position:relative;min-height:44px}
+#yx-bus55 nav button[aria-current]{color:var(--ginger)}
+#yx-bus55 nav button[aria-current]::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--ginger)}
+#yx-bus55 .bn-hero{position:relative;display:grid;grid-template-columns:46% 54%;align-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 77% 40%,var(--sunshine),transparent 53%),linear-gradient(139deg,var(--sky),var(--sunshine) 79%,var(--sky))}
+#yx-bus55 .bn-hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(to right,currentColor 1px,transparent 1px),linear-gradient(to bottom,currentColor 1px,transparent 1px);background-size:28px 28px;color:var(--green);opacity:.045;mask-image:linear-gradient(100deg,transparent 8%,black 58%,transparent)}
+#yx-bus55 .bn-grain{pointer-events:none;position:absolute;inset:0;mix-blend-mode:multiply;opacity:.095;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23aaa' filter='url(%23n)' d='M0 0H160V160H0z'/%3E%3C/svg%3E")}
+#yx-bus55 .bn-hero-copy{z-index:1;padding:clamp(30px,5.5cqw,69px) 0 clamp(34px,6cqw,73px) 12%;color:var(--green);pointer-events:none}
+#yx-bus55 .bn-hero-copy>*{pointer-events:auto}
+#yx-bus55 .bn-kicker{display:flex;align-items:center;gap:12px;color:var(--spruce);font-size:clamp(12px,1.4cqw,15px);line-height:1.5;font-weight:650;letter-spacing:.11em}
+#yx-bus55 .bn-kicker i{display:block;flex:none;width:25px;border-top:1.5px solid currentColor}
+#yx-bus55 .bn-kicker span{font:500 14px var(--sans);opacity:.65}
+#yx-bus55 h1{margin:17px 0 18px -2px;white-space:nowrap;font:800 4.97cqw/1.21 var(--serif);letter-spacing:-.039em;color:var(--green)}
+#yx-bus55 .bn-hero-copy p{max-width:94%;color:light-dark(#3e5346,#e3eadd);font-size:clamp(14px,1.66cqw,18px);line-height:1.94;text-align:justify}
+#yx-bus55 .bn-hero-links{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(18px,2.6cqw,32px);margin-top:clamp(20px,3.1cqw,35px)}
+#yx-bus55 .bn-main{background:var(--action);color:var(--on-action);border-radius:30px;min-height:44px;padding:0 clamp(16px,2.05cqw,24px);gap:9px;letter-spacing:.02em}
+#yx-bus55 .bn-main .bn-ico:last-child{width:16px}
+#yx-bus55 :is(.bn-more,.bn-analysis){gap:4px;color:var(--green);min-height:44px}
+#yx-bus55 :is(.bn-more,.bn-analysis) .bn-ico{width:16px;transition:transform .23s}
+#yx-bus55 [aria-expanded="true"] .bn-ico{transform:rotate(180deg)}
+#yx-bus55 .bn-cover{position:relative;align-self:stretch;display:flex;align-items:center;margin:0 0 0 -8%;aspect-ratio:auto;min-height:43cqw}
+#yx-bus55 .bn-cover svg{width:100%;display:block;height:auto;overflow:visible;isolation:isolate}
+#yx-bus55 .bn-history,#yx-bus55 #bn-details,#yx-bus55 .bn-results{display:grid;grid-template-columns:1fr 1fr;gap:0 6%}
+#yx-bus55 .bn-history{padding:clamp(24px,3.35cqw,39px) 5.5% clamp(25px,3.55cqw,44px)}
+#yx-bus55 .bn-stop{position:relative;min-width:0}
+#yx-bus55 .bn-track{color:var(--ginger);height:15px;display:flex;align-items:center;margin-bottom:13px}
+#yx-bus55 .bn-track::after{content:"";position:absolute;left:10px;right:-14%;height:1px;background:var(--line)}
+#yx-bus55 .bn-stop:last-child .bn-track{color:var(--spruce)}
+#yx-bus55 .bn-stop:last-child .bn-track::after{right:0;background:repeating-linear-gradient(to right,var(--line) 0 8px,transparent 8px 13px)}
+#yx-bus55 .bn-track i{width:13px;height:13px;border:3px solid currentColor;background:var(--ivory);border-radius:50%;z-index:1;box-shadow:0 0 0 4px var(--ivory)}
+#yx-bus55 .bn-stage{display:flex;align-items:baseline;gap:5px 17px;flex-wrap:wrap}
+#yx-bus55 .bn-stage h2{font:750 clamp(19px,2.15cqw,23px)/1.45 var(--serif)}
+#yx-bus55 .bn-stage time{color:var(--quiet);font-size:clamp(12px,1.36cqw,14px);font-weight:450}
+#yx-bus55 .bn-stop p,#yx-bus55 article p,#yx-bus55 .bn-find{margin-top:7px;font-size:clamp(13px,1.51cqw,16px);line-height:1.88;color:var(--quiet)}
+#yx-bus55 #bn-details{background:var(--soft);border-top:1px solid var(--line);padding:26px 5.5% 33px}
+#yx-bus55 article h3{font:700 clamp(17px,1.88cqw,21px)/1.5 var(--serif);color:var(--green)}
+#yx-bus55 .bn-demo{padding:clamp(22px,3.3cqw,40px) 5.3% 0}
+#yx-bus55 .bn-demo-title{display:flex;gap:12px;justify-content:space-between;align-items:flex-end;margin-bottom:clamp(18px,2.3cqw,29px)}
+#yx-bus55 .bn-demo-title h2{font:800 clamp(26px,3.7cqw,42px)/1.26 var(--serif);color:var(--green);margin-top:8px}
+#yx-bus55 .bn-mode{display:flex;flex:none;padding:3px;gap:2px;background:var(--soft);border:1px solid var(--line);border-radius:40px}
+#yx-bus55 .bn-mode button{font:550 13px/1 var(--sans);letter-spacing:.015em;color:var(--quiet);min-height:34px;border-radius:30px;padding:0 16px}
+#yx-bus55 .bn-mode button[aria-pressed="true"]{background:var(--ivory);color:var(--green);box-shadow:0 1px 5px #392b171c}
+#yx-bus55 .bn-sim{display:grid;align-items:stretch;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4.7%}
+#yx-bus55 .bn-board{background:var(--soft);border:1px solid var(--line);border-radius:15px;align-self:center;overflow:hidden;container:depot / inline-size;font-variant-numeric:tabular-nums}
+#yx-bus55 .bn-info,#yx-bus55 .bn-legend{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 4%;min-height:clamp(48px,11.5cqw,67px)}
+#yx-bus55 .bn-info{font-size:clamp(12px,3.3cqw,16px);font-weight:550;color:var(--ink)}
+#yx-bus55 .bn-free,#yx-bus55 .bn-riders,#yx-bus55 [data-people]{display:flex;align-items:center;white-space:nowrap;gap:5px}
+#yx-bus55 .bn-riders{color:var(--ginger);gap:2.4cqw}
+#yx-bus55 .bn-info b{font-size:1.23em}
+#yx-bus55 [data-people]{gap:1cqw}
+#yx-bus55 [data-people] svg{display:block;width:7.8cqw;color:#c74630;transition:opacity .3s}
+#yx-bus55 [data-people].bn-none svg{opacity:.2;filter:grayscale(.78)}
+#yx-bus55 .bn-free{color:var(--green);gap:4px}
+#yx-bus55 .bn-free span{font-weight:450;color:var(--quiet)}
+#yx-bus55 .bn-canvas{width:100%;aspect-ratio:500/393;position:relative;background:#728e83;overflow:hidden;isolation:isolate}
+#yx-bus55 .bn-road,#yx-bus55 .bn-units{display:block;position:absolute;inset:0;width:100%;height:100%}
+#yx-bus55 .bn-legend{min-height:38px;font-size:clamp(11px,2.75cqw,13px);color:var(--quiet)}
+#yx-bus55 .bn-legend span{display:flex;align-items:center;gap:4px}
+#yx-bus55 .bn-legend .bn-ico{width:16px}
+#yx-bus55 .bn-unit{position:absolute;display:flex;justify-content:center;align-items:center;width:10.8%;margin:0;pointer-events:none}
+#yx-bus55 .bn-unit button{position:absolute;inset:-4px -7px;min-width:44px;min-height:44px;border-radius:8px;display:block;background:transparent;pointer-events:auto}
+#yx-bus55 .bn-unit button:hover{background:#fff4c020}
+#yx-bus55 .bn-unit svg{display:block;width:100%;height:100%;overflow:visible}
+#yx-bus55 .bn-cap{position:absolute;top:52%;left:50%;translate:-50% -50%;font:730 clamp(12px,3.55cqw,18px)/1 var(--sans);white-space:nowrap;letter-spacing:-.04em;min-width:1em;text-align:center;color:#fffdf2;text-shadow:0 1px 2px #2224}
+#yx-bus55 .bn-cap.bn-question{font:700 clamp(19px,5.3cqw,28px)/1 var(--sans)}
+#yx-bus55 .bn-park{font:600 clamp(16px,4.7cqw,24px)/1 var(--sans);color:#e0eade;position:absolute;translate:-50% -50%;opacity:.87;pointer-events:none}
+#yx-bus55 .bn-next{position:absolute;translate:-50% -50%;width:4%;height:auto}
+#yx-bus55 .bn-finish{display:flex;position:absolute;left:50%;top:73%;translate:-50% -50%;background:var(--ivory);color:var(--ink);border-radius:9px;padding:12px 18px;align-items:center;gap:6px;min-width:57%;white-space:nowrap;box-shadow:0 3px 10px #16342630;flex-direction:column}
+#yx-bus55 .bn-finish strong{font:700 clamp(15px,4cqw,21px)/1.35 var(--serif);color:var(--green)}
+#yx-bus55 .bn-finish.bn-stuck strong{color:var(--ginger)}
+#yx-bus55 .bn-finish button{font-size:clamp(12px,3cqw,14px);min-height:32px;align-items:center;color:var(--green);font-weight:550}
+#yx-bus55 .bn-finish button:hover{color:var(--ginger)}
+#yx-bus55 .bn-finish .bn-ico{width:15px}
+#yx-bus55 .bn-narrative{display:flex;flex-direction:column;min-width:0;align-self:stretch;justify-content:space-between;padding:2px 0}
+#yx-bus55 .bn-context{color:var(--quiet);font-size:clamp(13px,1.57cqw,16px);line-height:1.8}
+#yx-bus55 .bn-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+#yx-bus55 .bn-choices button{background:var(--ivory);color:var(--quiet);border:1px solid var(--line);padding:0 5px;min-height:46px;border-radius:8px;gap:8px;font-size:clamp(13px,1.52cqw,16px)}
+#yx-bus55 .bn-choices button b{display:inline-flex;justify-content:center;align-items:center;align-self:center;border-radius:50%;width:22px;height:22px;background:var(--soft);font:650 13px/1 var(--sans)}
+#yx-bus55 .bn-choices button[aria-pressed="true"]{border-color:var(--spruce);background:var(--selected);color:var(--green)}
+#yx-bus55 .bn-choices button[aria-pressed="true"] b{background:var(--action);color:var(--on-action)}
+#yx-bus55 .bn-note{align-self:stretch;border-top:1px solid var(--line);padding-top:clamp(18px,2.45cqw,28px);margin:clamp(17px,2.35cqw,28px) 0 14px;flex:1}
+#yx-bus55 .bn-moment{color:var(--ginger);font-size:clamp(12px,1.32cqw,14px);letter-spacing:.06em;line-height:1.4;font-weight:650}
+#yx-bus55 .bn-note h3{font:750 clamp(19px,2.35cqw,25px)/1.45 var(--serif);margin:8px 0 7px;letter-spacing:-.01em}
+#yx-bus55 .bn-note p{font-size:clamp(14px,1.52cqw,16px);color:var(--quiet);line-height:1.85;min-height:5.55em}
+#yx-bus55 .bn-steps,#yx-bus55 .bn-actions{display:flex;position:relative;align-items:center;justify-content:space-between}
+#yx-bus55 .bn-steps{margin:0 -4px 15px;isolation:isolate}
+#yx-bus55 .bn-steps::before{content:"";position:absolute;background:linear-gradient(to right,var(--spruce) var(--progress,0%),var(--line) var(--progress,0%));height:2px;left:21px;right:21px;bottom:21px;z-index:-1}
+#yx-bus55 .bn-steps button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:7.5px;gap:5px;width:43px;height:66px;flex:0 0 auto;color:var(--quiet);font:500 13px/1 var(--sans)}
+#yx-bus55 .bn-steps button svg{height:21px;width:39px;display:block;overflow:visible}
+#yx-bus55 .bn-steps button span{display:grid;place-items:center;border:1px solid var(--line);border-radius:50px;min-width:29px;height:29px;background:var(--ivory);box-shadow:0 0 0 3px var(--ivory)}
+#yx-bus55 .bn-steps button:first-child span{font-size:12px;min-width:41px}
+#yx-bus55 .bn-steps button[data-done] span{color:var(--green);border-color:var(--spruce);background:var(--selected)}
+#yx-bus55 .bn-steps button[aria-current] span{font-weight:650;color:var(--on-action);border-color:var(--action);background:var(--action)}
+#yx-bus55 .bn-actions{gap:10px}
+#yx-bus55 .bn-actions .bn-main{flex:1}
+#yx-bus55 .bn-actions .bn-ico{width:17px;height:17px}
+#yx-bus55 .bn-skip{border:1px solid var(--line);height:44px;width:44px;border-radius:50%;color:var(--green)}
+#yx-bus55 .bn-foot{margin-top:clamp(16px,2.5cqw,30px);padding:10px 0 12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:5px;align-items:center;color:var(--quiet);font-size:12px}
+#yx-bus55 .bn-foot button{font-size:13px;min-height:42px}
+#yx-bus55 #bn-outcomes{padding-bottom:28px}
+#yx-bus55 .bn-results{padding:21px 24px;background:var(--soft);border-radius:9px}
+#yx-bus55 .bn-results article:first-child h3{color:var(--ginger)}
+#yx-bus55 .bn-end{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0;background:#57746b;padding:9px 10px 6px;border-radius:7px;container:mini / inline-size}
+#yx-bus55 .bn-end>div{position:relative;display:flex;align-items:center;justify-content:center;border:1.5px solid #d6ddca;border-bottom:0;border-radius:5px 5px 0 0;height:clamp(66px,25cqw,94px)}
+#yx-bus55 .bn-end .bn-unit{position:relative;width:clamp(34px,12cqw,49px);height:auto}
+#yx-bus55 .bn-end .bn-cap{font-size:clamp(11px,4.1cqw,15px)}
+#yx-bus55 .bn-end>div:last-child:empty{background:#f9eeba33;color:#ffefd0;border-color:#ffedb5}
+#yx-bus55 .bn-end>div:last-child:empty::before{content:"空位";font-size:13px}
+#yx-bus55 .bn-find{padding-top:9px;color:var(--green)}
+@media(hover:hover){
+#yx-bus55 :is(nav,.bn-head) button:hover,#yx-bus55 :is(.bn-more,.bn-analysis):hover{color:var(--ginger)}
+#yx-bus55 .bn-main:hover{background:color-mix(in srgb,var(--action) 86%,#060b09);box-shadow:0 4px 10px #0e41271a}
+#yx-bus55 .bn-mode button:hover,#yx-bus55 .bn-skip:hover:not(:disabled),#yx-bus55 .bn-choices button:hover{background:var(--selected);color:var(--green)}
+#yx-bus55 .bn-steps button:hover span{border-color:var(--spruce)}
+}
+@container bus55 (max-width:810px){
+  #yx-bus55 .bn-cover{margin-left:-6%}
+  #yx-bus55 .bn-hero-copy{padding-top:4.8cqw;padding-bottom:5.2cqw}
+  #yx-bus55 .bn-hero-copy p{max-width:94%;line-height:1.81}
+  #yx-bus55 .bn-hero-links{gap:15px}
+  #yx-bus55 .bn-demo{padding-inline:4.2%}
+  #yx-bus55 .bn-sim{gap:3.8%;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}
+  #yx-bus55 .bn-note{padding-top:15px;margin:16px 0 4px}
+  #yx-bus55 .bn-note p{line-height:1.68}
+  #yx-bus55 .bn-steps{margin-bottom:9px}
+  #yx-bus55 .bn-stage{gap:4px 12px}
+}
+@container bus55 (max-width:665px){
+  #yx-bus55 .bn-hero{grid-template-columns:1fr}
+  #yx-bus55 .bn-hero-copy{padding:31px 6% 0}
+  #yx-bus55 h1{font-size:clamp(28px,8.85cqw,45px);margin:12px 0 13px;letter-spacing:-.025em}
+  #yx-bus55 .bn-hero-copy p{max-width:97%;font-size:clamp(14px,3.65cqw,16px)}
+  #yx-bus55 .bn-cover{width:93%;align-self:center;justify-self:center;margin:-3% auto 0;min-height:0;max-width:444px}
+  #yx-bus55 .bn-hero-links{margin-top:19px;gap:22px}
+  #yx-bus55 .bn-history,#yx-bus55 #bn-details,#yx-bus55 .bn-results{grid-template-columns:1fr;gap:17px}
+  #yx-bus55 .bn-stop{padding-left:27px}
+  #yx-bus55 .bn-track{position:absolute;left:0;top:6px}
+  #yx-bus55 .bn-stop:first-child .bn-track::after{left:6px;top:12px;right:auto;width:1px;height:calc(100% + 11px)}
+  #yx-bus55 .bn-stop:first-child .bn-track{height:calc(100% + 11px);align-items:flex-start}
+  #yx-bus55 .bn-stop:last-child .bn-track::after{display:none}
+  #yx-bus55 .bn-track i{box-shadow:0 0 0 4px var(--ivory)}
+  #yx-bus55 .bn-stop p{margin-top:3px;line-height:1.7;font-size:14px}
+  #yx-bus55 .bn-demo{padding:21px 5% 0}
+  #yx-bus55 .bn-demo-title{align-items:center;gap:9px}
+  #yx-bus55 .bn-demo-title h2{font-size:clamp(22px,5.6cqw,30px)}
+  #yx-bus55 .bn-mode button{padding:0 9px;font-size:12px;min-height:36px}
+  #yx-bus55 .bn-sim{display:flex;flex-direction:column;gap:0}
+  #yx-bus55 .bn-narrative{display:contents}
+  #yx-bus55 .bn-context{display:none}
+  #yx-bus55 .bn-choices{order:-1;margin:0 0 12px;gap:8px}
+  #yx-bus55 .bn-choices button{font-size:14px;min-height:44px}
+  #yx-bus55 .bn-board{width:100%;max-width:445px}
+  #yx-bus55 .bn-playback{margin-top:11px}
+  #yx-bus55 .bn-note{order:1;border:0;margin:19px 0 0;padding:0}
+  #yx-bus55 .bn-note p{font-size:14px;min-height:3.4em}
+  #yx-bus55 .bn-note h3{margin:4px 0}
+  #yx-bus55 .bn-moment{font-size:12px}
+  #yx-bus55 .bn-foot{margin-top:16px;padding:5px 0;font-size:11px}
+  #yx-bus55 .bn-foot button{font-size:12px}
+}
+@container bus55 (max-width:499px){
+  #yx-bus55 .bn-signature span{display:none}
+  #yx-bus55 .bn-head{min-height:57px;padding:0 5%}
+  #yx-bus55 .bn-head nav button{font-size:13px}
+  #yx-bus55 .bn-head nav{gap:17px}
+  #yx-bus55 .bn-kicker{gap:9px;font-size:12px}
+  #yx-bus55 .bn-demo-title{align-items:flex-end;position:relative;margin-bottom:14px;display:block}
+  #yx-bus55 .bn-mode{position:absolute;right:0;top:-9px;border:0;gap:0;padding:2px}
+  #yx-bus55 .bn-mode button{min-height:34px;padding:0 8px}
+  #yx-bus55 .bn-demo-title h2{font-size:clamp(23px,7cqw,27px);margin-top:15px}
+  #yx-bus55 .bn-hero-links{gap:16px}
+  #yx-bus55 .bn-results{padding:15px}
+}
+@container bus55 (max-width:359px){
+  #yx-bus55 .bn-mode button{font-size:11.5px;padding:0 6px}
+  #yx-bus55 .bn-demo .bn-kicker i{display:none}
+  #yx-bus55 .bn-hero-copy{padding:25px 5% 0}
+  #yx-bus55 .bn-hero-links{gap:14px}
+  #yx-bus55 .bn-hero-links button{font-size:13px}
+  #yx-bus55 .bn-foot{flex-wrap:wrap;gap:0;padding-top:13px}
+  #yx-bus55 .bn-steps button{flex:1;min-width:33px}
+}
+@media(pointer:coarse){
+  #yx-bus55 .bn-mode button{min-height:42px}
+  #yx-bus55 .bn-finish button{min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){
+  #yx-bus55 *,#yx-bus55 *::after,#yx-bus55 *::before{transition:none!important;animation:none!important}
+}
+/* 项目长页 */
+#yx-bus55 .bn-section{position:relative;scroll-margin-top:13px;border-top:1px solid var(--line);padding:clamp(38px,5.2cqw,60px) 5.5%}
+#yx-bus55 .bn-section>h2,#yx-bus55 .bn-pace-top h2,#yx-bus55 .bn-demo-title h2{font:800 clamp(26px,3.7cqw,41px)/1.32 var(--serif);letter-spacing:-.015em;color:var(--green);margin:12px 0 16px}
+#yx-bus55 .bn-demo-title h2{margin-bottom:0}
+#yx-bus55 .bn-sim{scroll-margin-block:10px}
+#yx-bus55 .bn-section :is(h3,h4){text-wrap:pretty}
+#yx-bus55 .bn-head nav{gap:clamp(15px,2.7cqw,31px)}
+#yx-bus55 .bn-head{position:relative;z-index:5;background:var(--ivory)}
+#yx-bus55 .bn-directory{display:none}
+#yx-bus55 .bn-label{font-weight:640;color:var(--ginger);font-size:clamp(12px,1.42cqw,15px);letter-spacing:.05em}
+#yx-bus55 .bn-minor{display:flex;align-items:center;gap:14px;color:var(--ginger);font-size:clamp(13px,1.47cqw,16px);font-weight:650;letter-spacing:.07em}
+#yx-bus55 .bn-minor i{flex:1;height:1px;background:var(--line)}
+#yx-bus55 .bn-minor small{font-size:12px;color:var(--quiet);font-weight:450;letter-spacing:.025em}
+#yx-bus55 .bn-section .bn-lead,#yx-bus55 :is(.bn-test-copy,.bn-retry-copy,.bn-green-logic,.bn-contrast,.bn-evidence,.bn-pace-reading,.bn-ownership) :is(p,dd){
+  color:var(--quiet);font-size:clamp(14px,1.58cqw,17px);line-height:1.9;letter-spacing:.003em;font-weight:400
+}
+#yx-bus55 .bn-section .bn-lead{max-width:52em}
+#yx-bus55 :is(.bn-layout,.bn-test-copy,.bn-retry-copy,.bn-decision,.bn-lab)>h3{
+  font:750 clamp(21px,2.73cqw,31px)/1.4 var(--serif);color:var(--ink);margin:10px 0 12px;letter-spacing:-.012em
+}
+#yx-bus55 .bn-caption,#yx-bus55 .bn-evidence .bn-caption{font-size:clamp(12px,1.28cqw,14px);line-height:1.72;color:var(--quiet);margin-top:13px}
+#yx-bus55 :is(figure,dl,dt,dd,ol){margin:0;padding:0}
+#yx-bus55 .bn-section :is(figure,article,section,div){min-width:0}
+#yx-bus55 .bn-demo-title{margin-bottom:clamp(21px,2.6cqw,30px)}
+#yx-bus55 .bn-layout{padding-top:clamp(20px,3cqw,34px)}
+#yx-bus55 .bn-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.3cqw,25px);margin:22px 0 0}
+#yx-bus55 [data-plan]{position:relative;border-radius:12px;overflow:hidden}
+#yx-bus55 [data-plan] svg,#yx-bus55 .bn-stage-art svg,#yx-bus55 .bn-plane svg,#yx-bus55 .bn-green-bus svg{display:block;width:100%;height:auto}
+#yx-bus55 .bn-plans figcaption{display:flex;flex-direction:column;gap:4px;margin:13px 0 0}
+#yx-bus55 .bn-plans figcaption b{font-size:clamp(15px,1.65cqw,18px);color:var(--ink)}
+#yx-bus55 .bn-plans figcaption span{font-size:clamp(13px,1.47cqw,15px);line-height:1.7;color:var(--quiet)}
+#yx-bus55 .bn-plans .bn-fault figcaption b{color:var(--ginger)}
+#yx-bus55 .bn-move{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:22px;border-left:3px solid var(--spruce);padding:12px 17px 12px 20px;color:var(--green);font-weight:550;font-size:clamp(13px,1.5cqw,16px);background:var(--soft)}
+#yx-bus55 .bn-plain{border-radius:26px;background:var(--ivory);border:1px solid var(--line);min-height:42px;padding:0 16px;font-size:13px;color:var(--green)}
+#yx-bus55 .bn-mechanics{background:linear-gradient(135deg,light-dark(#f2f4e7,#29342b),light-dark(#e4ede0,#202f2a))}
+#yx-bus55 .bn-mech-list{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(22px,3.1cqw,35px);border-bottom:1px solid color-mix(in srgb,var(--green) 23%,transparent)}
+#yx-bus55 .bn-mech-list button{padding:0 3px 15px;min-width:0;gap:10px;position:relative;font-size:clamp(14px,1.7cqw,18px);color:var(--quiet);font-weight:520}
+#yx-bus55 .bn-mech-list button i{width:clamp(52px,7.6cqw,83px);display:block}
+#yx-bus55 .bn-mech-list button svg{display:block;width:100%;height:auto}
+#yx-bus55 .bn-mech-list button[aria-pressed="true"]{font-weight:690;color:var(--green)}
+#yx-bus55 .bn-mech-list button[aria-pressed="true"]::after{position:absolute;content:"";inset:auto 0 -1px;display:block;height:3px;background:var(--spruce)}
+#yx-bus55 .bn-mech-list button[aria-pressed="false"] i{opacity:.82}
+#yx-bus55 .bn-mech-box{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:4.5%;align-items:center;margin-top:clamp(24px,3.1cqw,34px)}
+#yx-bus55 .bn-mech-scene{background:var(--ivory);border:1px solid color-mix(in srgb,var(--green) 18%,transparent);border-radius:15px;overflow:hidden;align-self:center}
+#yx-bus55 .bn-testing,#yx-bus55 .bn-switch{display:flex;align-items:center;justify-content:stretch;gap:3px;border:1px solid var(--line);border-radius:30px;background:var(--soft);padding:3px;isolation:isolate}
+#yx-bus55 .bn-testing{margin:13px}
+#yx-bus55 .bn-mech-label{display:flex;margin:13px 16px;align-items:center;height:45px;font-size:14px;letter-spacing:.04em;color:var(--green);font-weight:620}
+#yx-bus55 .bn-switch button,#yx-bus55 .bn-testing button{flex:1;line-height:1.2;min-height:37px;min-width:0;color:var(--quiet);font-size:clamp(12px,1.4cqw,15px);padding:0 8px;border-radius:30px;gap:0}
+#yx-bus55 .bn-switch button[aria-pressed="true"],#yx-bus55 .bn-testing button[aria-pressed="true"]{color:var(--on-action);background:var(--action)}
+#yx-bus55 .bn-stage-art{position:relative;overflow:hidden}
+#yx-bus55 .bn-scene-act{padding:12px 15px;display:flex;align-items:center;justify-content:space-between;gap:5px}
+#yx-bus55 .bn-scene-act span{color:var(--green);font-size:clamp(13px,1.47cqw,15px);line-height:1.55;font-weight:560}
+#yx-bus55 .bn-scene-act button{min-height:40px;padding:0 16px;font-size:13px}
+#yx-bus55 .bn-test-copy>h3{color:var(--green);margin-top:0}
+#yx-bus55 .bn-test-copy dl{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;padding-top:18px;margin-top:16px;border-top:1px solid color-mix(in srgb,var(--green) 18%,transparent)}
+#yx-bus55 .bn-test-copy dt,#yx-bus55 .bn-test-copy dd{font:400 clamp(13px,1.46cqw,15.5px)/1.74 var(--sans);color:var(--quiet)}
+#yx-bus55 .bn-test-copy dt{font-weight:650;color:var(--green)}
+#yx-bus55 .bn-retry{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);align-items:center;gap:5%;border-block:1px solid var(--line);margin-top:clamp(25px,3.6cqw,44px);padding:clamp(27px,3.5cqw,40px) 0}
+#yx-bus55 .bn-retry-copy p+p{margin-top:10px}
+#yx-bus55 .bn-retry-play{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+#yx-bus55 .bn-switch-track{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:16px}
+#yx-bus55 .bn-switch-track strong{display:block;color:var(--quiet);font-size:12px;font-weight:520;text-align:center;margin-bottom:7px}
+#yx-bus55 .bn-switch-track>svg{width:21px;align-self:center;height:22px;margin-top:23px;color:var(--quiet)}
+#yx-bus55 .bn-switch-track .bn-end{padding:8px 5px 5px;gap:3px;border-radius:7px;margin:0}
+#yx-bus55 .bn-switch-track .bn-end>div{height:clamp(43px,31cqw,68px);border-width:1px}
+#yx-bus55 .bn-switch-track .bn-end .bn-unit{width:clamp(17px,15cqw,35px)}
+#yx-bus55 .bn-switch-track .bn-end>div:empty{background:transparent;border-color:#d6ddca}
+#yx-bus55 .bn-switch-track .bn-end>div:empty::before{content:"P";font:600 12px/1 var(--sans);color:#e1e6dd}
+#yx-bus55 .bn-retry-result{line-height:1.7;margin-top:14px;font-size:clamp(13px,1.46cqw,15px);color:var(--green);text-align:center;font-weight:570}
+#yx-bus55 .bn-decision{padding-top:clamp(28px,3.5cqw,43px)}
+#yx-bus55 .bn-green-test{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1fr);gap:5.5%;align-items:center;margin-top:23px;background:var(--soft);border-radius:14px;padding:clamp(18px,2.8cqw,32px)}
+#yx-bus55 .bn-green-test .bn-switch{background:var(--ivory)}
+#yx-bus55 .bn-green-seq{display:flex;align-items:center;gap:9px;margin:19px 0 8px;color:var(--ink);font-size:clamp(13px,1.57cqw,16px);font-weight:650}
+#yx-bus55 .bn-green-seq span{color:var(--quiet);font-size:.88em;font-weight:460}
+#yx-bus55 .bn-green-logic .bn-green-note{font-size:clamp(13px,1.47cqw,16px);line-height:1.75}
+#yx-bus55 .bn-capacity-label{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:clamp(13px,1.48cqw,15px);color:var(--ink)}
+#yx-bus55 .bn-capacity-label b{font:700 clamp(16px,2cqw,22px)/1.2 var(--serif);color:var(--green);white-space:nowrap}
+#yx-bus55 .bn-green-bus{margin-top:9px}
+#yx-bus55 .bn-green-slice .bn-caption{margin-top:0;text-align:center;font-size:12px}
+#yx-bus55 .bn-timeline{margin:clamp(28px,3.8cqw,43px) 0 25px}
+#yx-bus55 .bn-timeline .bn-inference{margin-top:22px}
+#yx-bus55 .bn-rail-head,#yx-bus55 .bn-rail-row{display:grid;grid-template-columns:13% 24% 31% 32%;align-items:center}
+#yx-bus55 .bn-rail-head{margin-top:22px;font-size:clamp(12px,1.4cqw,14px);color:var(--quiet)}
+#yx-bus55 .bn-rail-row{gap:0;min-height:52px;position:relative;isolation:isolate;border-bottom:1px solid color-mix(in srgb,var(--line) 68%,transparent)}
+#yx-bus55 .bn-rail-row::before{content:"";position:absolute;inset:50% 12% auto 13%;z-index:-1;border-top:1.5px dotted color-mix(in srgb,var(--green) 42%,transparent)}
+#yx-bus55 .bn-rail-row>span{line-height:1.5;color:var(--ink);font-size:clamp(13px,1.51cqw,16px);width:fit-content;display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums;background:var(--ivory);padding-right:11px}
+#yx-bus55 .bn-rail-row>span::before{content:"";width:9px;flex-shrink:0;height:9px;border-radius:50%;background:var(--spruce);box-shadow:0 0 0 5px var(--ivory)}
+#yx-bus55 .bn-rail-row>span:nth-child(2)::before{background:var(--ginger)}
+#yx-bus55 .bn-rail-row>span:nth-child(4){width:100%;padding-right:0}
+#yx-bus55 .bn-rail-row>span:nth-child(4)::before{background:var(--quiet)}
+#yx-bus55 .bn-rail-row>strong{font-size:clamp(12px,1.4cqw,15px);font-weight:620}
+#yx-bus55 .bn-rail-row small{margin-left:auto;color:var(--ginger);font-size:clamp(12px,1.34cqw,14px);font-weight:560}
+#yx-bus55 .bn-contrast{display:grid;grid-template-columns:minmax(0,.38fr) 1fr;gap:4%;align-items:center;background:light-dark(#1d5043,#183c33);color:#fff7dc;border-radius:13px;padding:clamp(22px,3cqw,33px) 3.7%}
+#yx-bus55 .bn-big{text-align:center;white-space:nowrap}
+#yx-bus55 .bn-big strong{font:600 clamp(49px,7.1cqw,80px)/1 Georgia,serif;color:#ffda94}
+#yx-bus55 .bn-big em{font:400 clamp(23px,3.1cqw,32px)/1 Georgia,serif;color:#b4c6ae;padding:0 .27em}
+#yx-bus55 .bn-big span{font:500 clamp(26px,3.4cqw,42px)/1 Georgia,serif}
+#yx-bus55 .bn-big small{display:block;font-size:clamp(12px,1.44cqw,15px);color:#e1e9d6;margin-top:10px;white-space:normal}
+#yx-bus55 .bn-contrast h4{font:650 clamp(18px,2.16cqw,24px)/1.45 var(--serif);color:#fff7dc;margin:0 0 6px}
+#yx-bus55 .bn-contrast p{color:#e5ebdd;font-size:clamp(13px,1.46cqw,16px);line-height:1.8}
+#yx-bus55 .bn-contrast .bn-follow{margin-top:7px;color:#f7dea9}
+#yx-bus55 .bn-lab{padding-top:clamp(34px,4.25cqw,53px)}
+#yx-bus55 .bn-lab-sheet{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.1fr);gap:4%;margin-top:23px;border:1px solid var(--line);padding:clamp(17px,2.6cqw,26px);border-radius:14px;align-items:center}
+#yx-bus55 .bn-lab-controls{display:flex;flex-direction:column}
+#yx-bus55 .bn-lab-controls button{justify-content:space-between;white-space:normal;text-align:left;min-height:74px;padding:13px 0;border-bottom:1px solid var(--line);gap:10px}
+#yx-bus55 .bn-lab-controls button:last-child{border:0}
+#yx-bus55 .bn-lab-controls button span{display:flex;flex-direction:column;gap:5px}
+#yx-bus55 .bn-lab-controls button span b{font-size:clamp(14px,1.58cqw,16px);line-height:1.4}
+#yx-bus55 .bn-lab-controls button small{color:var(--quiet);font-size:clamp(12px,1.3cqw,14px);font-weight:400;line-height:1.55}
+#yx-bus55 .bn-lab-controls button i{display:block;position:relative;flex-shrink:0;width:40px;height:23px;border-radius:20px;background:light-dark(#827f74,#777a6f);transition:background .18s}
+#yx-bus55 .bn-lab-controls button i::after{content:"";position:absolute;top:3px;left:3px;display:block;width:17px;height:17px;border-radius:50%;background:var(--ivory);transition:transform .21s}
+#yx-bus55 .bn-lab-controls [aria-checked="true"] i{background:var(--action)}
+#yx-bus55 .bn-lab-controls [aria-checked="true"] i::after{transform:translateX(17px)}
+#yx-bus55 .bn-lab-results{padding:19px 21px;border-radius:10px;background:var(--soft)}
+#yx-bus55 .bn-lab-name{font-size:clamp(12px,1.37cqw,14px);font-weight:600;color:var(--green);display:flex;align-items:center;gap:9px}
+#yx-bus55 .bn-lab-seq{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;align-items:start;margin:20px 0 14px}
+#yx-bus55 .bn-lab-seq>div{display:flex;flex-flow:column;align-items:center;gap:4px;text-align:center;line-height:1.5}
+#yx-bus55 .bn-lab-seq svg{width:auto;height:35px;max-width:96%}
+#yx-bus55 .bn-lab-seq b{font-weight:620;color:var(--ink);font-size:clamp(13px,1.46cqw,15px);margin-top:3px}
+#yx-bus55 .bn-lab-seq small{color:var(--quiet);font-size:12px}
+#yx-bus55 .bn-lab-explain{border-top:1px solid var(--line);padding-top:13px;font-size:clamp(13px,1.43cqw,15px);line-height:1.8;color:var(--quiet)}
+#yx-bus55 .bn-evidence{border-bottom:1px solid var(--line);margin-top:6px}
+#yx-bus55 .bn-evidence summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;font-size:14px;color:var(--green);font-weight:600;list-style:none}
+#yx-bus55 .bn-evidence summary::-webkit-details-marker{display:none}
+#yx-bus55 .bn-evidence summary span::before{content:"＋";font-size:18px}
+#yx-bus55 .bn-evidence[open] summary span::before{content:"－"}
+#yx-bus55 .bn-evidence>div{padding:0 0 19px}
+#yx-bus55 .bn-evidence p+p{margin-top:9px}
+#yx-bus55 .bn-pace{background:light-dark(#fbf1dc,#332f25)}
+#yx-bus55 .bn-pace-top{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:center;gap:4%}
+#yx-bus55 .bn-pace-top h2{color:light-dark(#793b25,#ffd0ad)}
+#yx-bus55 .bn-pace-top .bn-kicker{color:var(--ginger)}
+#yx-bus55 .bn-flight{margin-top:25px;background:var(--ivory);border-radius:14px;border:1px solid var(--line);padding:20px 24px}
+#yx-bus55 .bn-four{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:relative;isolation:isolate;border-bottom:1px solid var(--line)}
+#yx-bus55 .bn-four::before{content:"";position:absolute;left:11%;right:11%;border-top:1px dashed color-mix(in srgb,var(--ink) 37%,transparent);z-index:-1;top:19px}
+#yx-bus55 .bn-four button{flex-direction:column;padding:0 0 14px;color:var(--quiet);gap:4px;position:relative}
+#yx-bus55 .bn-four button i{display:block;width:72px;max-width:95%;background:var(--ivory)}
+#yx-bus55 .bn-four button svg{display:block;margin:auto;height:35px;width:100%}
+#yx-bus55 .bn-four button span{font-size:12px;font-weight:450}
+#yx-bus55 .bn-four button b{font-size:clamp(14px,1.56cqw,16px)}
+#yx-bus55 .bn-four button[aria-pressed="true"]{color:var(--ginger)}
+#yx-bus55 .bn-four button[aria-pressed="true"]::after{content:"";position:absolute;height:3px;background:var(--ginger);width:92%;inset:auto 4% -1px}
+#yx-bus55 .bn-pace-reading{display:grid;grid-template-columns:38% 1fr;gap:4.2%;align-items:center;padding-top:19px}
+#yx-bus55 .bn-pace-bays{margin:0;overflow:hidden}
+#yx-bus55 .bn-bay-log{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:9px;color:var(--quiet);font-size:clamp(12px,1.36cqw,14px);line-height:1.45;font-variant-numeric:tabular-nums}
+#yx-bus55 .bn-bay-log span:last-child{color:var(--green);font-weight:600}
+#yx-bus55 .bn-pace-reading b{color:var(--ink);font-size:clamp(15px,1.75cqw,18px)}
+#yx-bus55 .bn-pace-reading p{font-size:clamp(13px,1.48cqw,16px);line-height:1.75;margin-top:4px}
+#yx-bus55 .bn-pace-bays>div:empty,#yx-bus55 .bn-pace-bays>div:last-child:empty{border-color:#cfddcf;background:transparent}
+#yx-bus55 .bn-pace-bays>div:empty::before,#yx-bus55 .bn-pace-bays>div:last-child:empty::before{color:#e7edde;content:"P";font-size:17px}
+#yx-bus55 .bn-process{display:flex;list-style:none;justify-content:space-between;padding:25px 0 30px;margin:5px 0 0;position:relative;isolation:isolate}
+#yx-bus55 .bn-process::before{content:"";position:absolute;left:4%;right:4%;top:33px;height:1px;background:color-mix(in srgb,var(--spruce) 45%,transparent);z-index:-1}
+#yx-bus55 .bn-process li{display:flex;flex-flow:column;gap:10px;align-items:center;font-weight:600;color:var(--green);font-size:clamp(13px,1.55cqw,16px)}
+#yx-bus55 .bn-process li::before{content:"";height:16px;width:16px;background:var(--ivory);border-radius:50%;border:3px solid var(--spruce);box-shadow:0 0 0 5px var(--ivory)}
+#yx-bus55 .bn-process li:last-child::before{border-color:var(--ginger)}
+#yx-bus55 .bn-ownership>div{display:grid;grid-template-columns:17% 1fr;border-top:1px solid var(--line);padding:16px 0;gap:10px}
+#yx-bus55 .bn-ownership dt{font:700 clamp(16px,1.8cqw,19px)/1.5 var(--serif);color:var(--green)}
+#yx-bus55 .bn-ownership dd{font-size:clamp(14px,1.5cqw,16px)}
+#yx-bus55 .bn-ownership>div:last-child{padding-bottom:0}
+#yx-bus55 .bn-footer{display:flex;align-items:center;gap:13px;background:var(--soft);padding:18px 5.5%;border-top:1px solid var(--line)}
+#yx-bus55 .bn-footer>div{display:flex;gap:10px;align-items:baseline;margin-right:auto;color:var(--quiet);font-size:12px}
+#yx-bus55 .bn-footer>div b{color:var(--green);font:700 21px/1.3 var(--serif)}
+#yx-bus55 .bn-terminal svg{width:46px;display:block}
+#yx-bus55 .bn-footer button{font-size:13px;min-height:44px;color:var(--green);padding:0 5px}
+@media(hover:hover){
+  #yx-bus55 :is(.bn-mech-list,.bn-four,.bn-footer) button:hover,#yx-bus55 .bn-evidence summary:hover,#yx-bus55 .bn-plain:hover{color:var(--ginger)}
+  #yx-bus55 :is(.bn-mech-list,.bn-four) button:hover i{opacity:1;translate:0 -2px}
+  #yx-bus55 :is(.bn-testing,.bn-switch) button[aria-pressed="false"]:hover{background:var(--selected);color:var(--green)}
+  #yx-bus55 .bn-lab-controls button:hover b{color:var(--spruce)}
+}
+@container bus55 (max-width:830px){
+  #yx-bus55 .bn-section{padding-inline:4.4%}
+  #yx-bus55 .bn-head{padding-inline:4.4%}
+  #yx-bus55 .bn-head nav{gap:17px}
+  #yx-bus55 .bn-head nav button{font-size:13px}
+  #yx-bus55 .bn-hero-copy{padding-left:10.9%}
+  #yx-bus55 .bn-hero-copy p{max-width:92%}
+  #yx-bus55 .bn-mech-list button{gap:6px}
+  #yx-bus55 .bn-mech-box{gap:3.6%}
+  #yx-bus55 .bn-scene-act{padding:10px 12px}
+  #yx-bus55 .bn-test-copy dl{gap:9px 10px}
+  #yx-bus55 .bn-switch-track{gap:6px}
+  #yx-bus55 .bn-lab-sheet{gap:3.5%;padding:14px}
+  #yx-bus55 .bn-lab-results{padding:16px}
+  #yx-bus55 .bn-pace-top{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:2.5%}
+  #yx-bus55 .bn-rail-row small{font-size:12px}
+}
+@container bus55 (max-width:705px){
+  #yx-bus55 .bn-directory{display:flex;color:var(--green);min-height:44px;font-size:14px}
+  #yx-bus55 .bn-head nav{display:none;position:absolute;z-index:4;right:4%;top:calc(100% - 3px);padding:6px 15px;border-radius:12px;box-shadow:0 9px 28px #1e2b2120;border:1px solid var(--line);background:var(--ivory)}
+  #yx-bus55 .bn-head .bn-directory[aria-expanded="true"]+nav{display:flex;gap:0;flex-direction:column;align-items:stretch}
+  #yx-bus55 .bn-head nav button{min-height:44px;font-size:14px;padding:0 19px;font-weight:560;justify-content:flex-start}
+  #yx-bus55 .bn-head nav button+button{border-top:1px solid var(--line)}
+  #yx-bus55 .bn-head nav button[aria-current]::after{display:none}
+}
+@container bus55 (max-width:665px){
+  #yx-bus55 .bn-hero-copy{padding:29px 5.5% 0}
+  #yx-bus55 .bn-hero-copy p{max-width:98%}
+  #yx-bus55 .bn-section{padding:31px 5%}
+  #yx-bus55 .bn-section>h2,#yx-bus55 .bn-pace-top h2,#yx-bus55 .bn-demo-title h2{font-size:clamp(22px,6.65cqw,31px);margin-top:10px;margin-bottom:12px}
+  #yx-bus55 .bn-demo-title{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:15px}
+  #yx-bus55 .bn-demo-title h2{margin:10px 0 0}
+  #yx-bus55 .bn-section .bn-lead{font-size:14px;line-height:1.82}
+  #yx-bus55 .bn-plans{gap:12px}
+  #yx-bus55 .bn-plans figcaption span{line-height:1.6;font-size:13px}
+  #yx-bus55 .bn-move{margin-top:17px;padding:12px 13px}
+  #yx-bus55 .bn-mech-list button{flex-direction:column;gap:1px;font-size:14px;padding-bottom:12px}
+  #yx-bus55 .bn-mech-list button i{width:65px;max-width:100%}
+  #yx-bus55 .bn-mech-box,#yx-bus55 .bn-retry,#yx-bus55 .bn-lab-sheet,#yx-bus55 .bn-green-test,#yx-bus55 .bn-pace-reading{grid-template-columns:1fr;gap:19px}
+  #yx-bus55 .bn-testing button,#yx-bus55 .bn-switch button{min-height:39px;font-size:13px}
+  #yx-bus55 .bn-stage-art{max-width:460px;margin-inline:auto}
+  #yx-bus55 .bn-mech-box{margin-top:19px}
+  #yx-bus55 .bn-mech-label{margin:6px 14px;min-height:44px}
+  #yx-bus55 .bn-test-copy dl{gap:10px 15px;margin-top:12px;padding-top:13px}
+  #yx-bus55 .bn-test-copy :is(dt,dd){font-size:14px}
+  #yx-bus55 .bn-test-copy h3{font-size:20px;margin-bottom:9px}
+  #yx-bus55 .bn-rail-row{min-height:58px}
+  #yx-bus55 .bn-rail-row>span{gap:5px;font-size:13px;padding-right:7px}
+  #yx-bus55 .bn-rail-head,#yx-bus55 .bn-rail-row{grid-template-columns:17% 25% 25% 33%}
+  #yx-bus55 .bn-rail-row::before{left:17%}
+  #yx-bus55 .bn-rail-row>span::before{width:7px;height:7px;box-shadow:0 0 0 3px var(--ivory)}
+  #yx-bus55 .bn-rail-row>span:nth-child(4){position:relative;padding-bottom:15px;}
+  #yx-bus55 .bn-rail-row>span:nth-child(4)::before{align-self:flex-start;margin-top:14px}
+  #yx-bus55 .bn-rail-row small{position:absolute;bottom:0;left:13px;font-size:11.5px;line-height:1.3}
+  #yx-bus55 .bn-rail-head{font-size:12px;margin-top:13px}
+  #yx-bus55 .bn-minor{gap:9px}
+  #yx-bus55 .bn-minor small{font-size:11.5px;letter-spacing:0}
+  #yx-bus55 .bn-retry{padding:23px 0}
+  #yx-bus55 .bn-retry-copy p+p{margin-top:7px}
+  #yx-bus55 .bn-contrast{gap:20px;grid-template-columns:1fr;padding:19px 20px}
+  #yx-bus55 .bn-big{display:flex;justify-content:flex-start;align-items:baseline}
+  #yx-bus55 .bn-big strong{font-size:44px}
+  #yx-bus55 .bn-big span{font-size:27px}
+  #yx-bus55 .bn-big small{margin:0 0 0 10px}
+  #yx-bus55 .bn-green-test{padding:15px 17px;gap:18px}
+  #yx-bus55 .bn-green-seq{margin-top:13px}
+  #yx-bus55 .bn-capacity-label{border-top:1px solid var(--line);padding-top:14px}
+  #yx-bus55 .bn-lab-sheet{gap:0;padding:5px 15px 15px}
+  #yx-bus55 .bn-lab-controls button{min-height:66px}
+  #yx-bus55 .bn-lab-controls button span{gap:2px}
+  #yx-bus55 .bn-lab-results{padding:15px 12px;margin:3px -4px -4px}
+  #yx-bus55 .bn-lab-seq{margin:14px 0;gap:4px}
+  #yx-bus55 .bn-lab-seq small{font-size:11.5px}
+  #yx-bus55 .bn-pace-top{grid-template-columns:1fr;gap:10px}
+  #yx-bus55 .bn-plane{max-width:246px;width:68%;margin:0 auto}
+  #yx-bus55 .bn-flight{margin-top:13px;padding:16px 13px}
+  #yx-bus55 .bn-four{gap:2px}
+  #yx-bus55 .bn-four button{padding-bottom:11px}
+  #yx-bus55 .bn-four button span{font-size:11.5px}
+  #yx-bus55 .bn-four button i{width:60px}
+  #yx-bus55 .bn-four button b{font-size:13px}
+  #yx-bus55 .bn-pace-reading{padding-top:15px;gap:14px}
+  #yx-bus55 .bn-process{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px;padding-bottom:22px}
+  #yx-bus55 .bn-process::before{inset:33px 13% auto 13%;box-shadow:0 65px color-mix(in srgb,var(--spruce) 45%,transparent)}
+  #yx-bus55 .bn-process li{height:47px}
+  #yx-bus55 .bn-ownership>div{display:block;padding:14px 0}
+  #yx-bus55 .bn-ownership dt{margin-bottom:5px}
+  #yx-bus55 .bn-footer{gap:9px;padding:13px 4%}
+  #yx-bus55 .bn-footer>div span{display:none}
+  #yx-bus55 .bn-footer>div b{font-size:19px}
+  #yx-bus55 .bn-footer button{font-size:12px;padding:0 3px}
+  #yx-bus55 .bn-terminal svg{width:38px}
+}
+@container bus55 (max-width:515px){
+  #yx-bus55 .bn-demo-title{display:block}
+  #yx-bus55 .bn-demo-title h2{margin-top:17px}
+  #yx-bus55 .bn-demo .bn-kicker{font-size:12px;letter-spacing:.035em;gap:6px}
+  #yx-bus55 .bn-demo .bn-kicker i{display:none}
+  #yx-bus55 .bn-mode{position:absolute;right:0;top:-9px}
+  #yx-bus55 .bn-plans{display:grid;grid-template-columns:1fr;gap:15px}
+  #yx-bus55 .bn-plans figure{display:grid;grid-template-columns:43% auto;gap:16px;align-items:center}
+  #yx-bus55 .bn-plans figcaption{margin:0}
+  #yx-bus55 .bn-move{flex-direction:column;align-items:stretch;gap:9px;padding:13px 15px}
+  #yx-bus55 .bn-move span{font-size:13px}
+  #yx-bus55 .bn-mech-list button i{width:56px}
+  #yx-bus55 .bn-caption{line-height:1.65}
+  #yx-bus55 .bn-section .bn-kicker{font-size:12px}
+  #yx-bus55 .bn-stage-art{max-width:none}
+  #yx-bus55 .bn-testing{margin:8px}
+  #yx-bus55 .bn-scene-act span{font-size:12px}
+}
+@container bus55 (max-width:380px){
+  #yx-bus55 .bn-demo .bn-kicker{font-size:11.5px;gap:4px;letter-spacing:0}
+  #yx-bus55 .bn-demo-title h2{font-size:6.9cqw}
+  #yx-bus55 .bn-scene-act button{font-size:12px;padding:0 11px}
+  #yx-bus55 .bn-rail-row>span{font-size:12px;letter-spacing:-.03em}
+  #yx-bus55 .bn-rail-row>strong{font-size:11.5px}
+  #yx-bus55 .bn-rail-head{font-size:11.5px}
+  #yx-bus55 .bn-rail-row>span:nth-child(4){font-size:11.6px}
+  #yx-bus55 .bn-rail-row>span:nth-child(4)::before{margin-top:13px}
+  #yx-bus55 .bn-minor{font-size:12px;gap:6px;letter-spacing:0}
+  #yx-bus55 .bn-minor small{font-size:11px}
+  #yx-bus55 .bn-lab-sheet{padding-inline:11px}
+  #yx-bus55 .bn-lab-results{padding:14px 9px}
+  #yx-bus55 .bn-lab-seq small{font-size:11px}
+  #yx-bus55 .bn-four button b{font-size:12px}
+  #yx-bus55 .bn-four button i{width:47px}
+  #yx-bus55 .bn-testing button,#yx-bus55 .bn-switch button{padding:0 4px;font-size:12px}
+}
+@media(pointer:coarse){
+  #yx-bus55 .bn-testing button,#yx-bus55 .bn-switch button,#yx-bus55 .bn-scene-act button{min-height:44px}
+}
+:root { color-scheme:light dark; -webkit-text-size-adjust:100%; background:light-dark(#f5f1e8,#191916) }
+body { max-width:min(1110px,100% - 56px); margin:0 auto; padding:clamp(0px,calc(5vw - 32px),40px) 0 }
+#yx-bus55 .bn-sheet { overflow:clip; box-shadow:0 8px 45px #5c340407 }
+#yx-bus55 .bn-head { position:sticky; top:0; min-height:clamp(62px,6.75cqw,78px); border-radius:13px 13px 0 0 }
+#yx-bus55 .bn-section {scroll-margin-top:clamp(62px,6.75cqw,78px)}
+#yx-bus55 .bn-sim {scroll-margin-top:clamp(72px,calc(6.75cqw + 10px),88px)}
+#yx-bus55 :is(button,summary,a) { cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+#yx-bus55 :disabled {cursor:default}
+#yx-bus55 a { color:inherit; text-decoration:none }
+#yx-bus55 .bn-signature:hover { color:var(--green) }
+#yx-bus55 .bn-footer a {font:600 13px/1.25 var(--sans);display:inline-flex;gap:6px;min-height:44px;align-items:center;color:var(--green);white-space:nowrap;padding:0 5px}
+#yx-bus55 .bn-footer a:hover {color:var(--ginger)}
+#yx-bus55 .bn-footer a svg {width:15px;height:15px}
+#yx-bus55 :is(button,summary,a):focus-visible { outline:3px solid var(--ginger); outline-offset:3px;border-radius:5px }
+#yx-bus55 :is(button,summary,a) { scroll-margin-block:94px 16px }
+#yx-bus55 .bn-skip-link{position:absolute;left:12px;top:10px;z-index:8;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#yx-bus55 .bn-skip-link:focus{clip-path:none;width:auto;height:auto;color:var(--on-action);background:var(--action);padding:9px 18px}
+#yx-bus55 .bn-overview {scroll-margin-top:90px}
+#yx-bus55 .bn-context,#yx-bus55 .bn-stage time,#yx-bus55 .bn-capacity-label {font-variant-numeric:tabular-nums}
+#yx-bus55 .bn-head nav button {transition:color .15s ease-in}
+#yx-bus55 .bn-subpage-progress{height:2px;position:absolute;left:0;right:0;bottom:-1px;pointer-events:none}
+#yx-bus55 .bn-subpage-progress i{display:block;width:100%;height:100%;transform-origin:left center;background:var(--spruce);transform:scaleX(0)}
+#yx-bus55 .bn-head nav button[aria-current]::after {display:none}
+#yx-bus55 .bn-head nav button[aria-current] {font-weight:740}
+@media (max-height:825px) and (min-width:720px) {
+  @container bus55 (min-width:666px) {
+    #yx-bus55 .bn-demo{padding-top:clamp(20px,4vh,33px)}
+    #yx-bus55 .bn-demo-title{margin-bottom:16px}
+    #yx-bus55 .bn-demo-title h2{font-size:clamp(25px,3.5cqw,36px);margin-top:6px}
+    #yx-bus55 .bn-sim{grid-template-columns:min(53%,clamp(405px,70vh,550px)) minmax(0,1fr)}
+    #yx-bus55 .bn-note{margin-top:18px;padding-top:18px}
+    #yx-bus55 .bn-note p{min-height:5.3em}
+  }
+}
+@media (max-width:760px) {
+  body {padding:0;max-width:none}
+  #yx-bus55 .bn-sheet {border-radius:0;border:none;box-shadow:none}
+  #yx-bus55 .bn-head {border-radius:0;min-height:58px}
+  #yx-bus55 .bn-footer a {font-size:12px;gap:4px;padding:0 3px}
+  #yx-bus55 .bn-section {scroll-margin-top:58px}
+  #yx-bus55 .bn-sim {scroll-margin-top:68px}
+}
+@media (max-height:460px) {
+  #yx-bus55 .bn-head {position:relative}
+  #yx-bus55 .bn-section {scroll-margin-top:0}
+  #yx-bus55 .bn-sim {scroll-margin-top:10px}
+}
+@media print {
+  :root{color-scheme:light}
+  body{padding:0}
+  #yx-bus55 .bn-sheet {overflow:visible;box-shadow:none;border:none}
+  #yx-bus55 .bn-head {position:static}
+  #yx-bus55 :is(.bn-directory,.bn-head nav,.bn-subpage-progress,.bn-footer,.bn-hero-links,.bn-actions,.bn-analysis,.bn-plain,.bn-evidence summary){display:none}
+  #yx-bus55 :is(.bn-retry,.bn-green-test,.bn-timeline,.bn-lab-sheet,.bn-pace,.bn-sim,.bn-plans,.bn-contrast,.bn-delivery,.bn-mechanics) {break-inside:avoid}
+  #yx-bus55 :is(h2,h3,h4,.bn-label,.bn-kicker){break-after:avoid}
+  #yx-bus55 {-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* 作品集导航 */
+#yx-bus55 .bn-head{padding-inline:4.7%}
+#yx-bus55 .bn-signature{margin-right:auto}
+#yx-bus55 .bn-head .bn-return{display:flex;align-items:center;gap:6px;min-height:44px;white-space:nowrap;font:600 14px/1.4 var(--sans);color:var(--green);margin-left:clamp(8px,1.8cqw,22px)}
+#yx-bus55 .bn-head .bn-return::before{content:"";height:17px;border-left:1px solid var(--line);margin-right:clamp(8px,1.75cqw,22px)}
+#yx-bus55 .bn-return .bn-ico{width:16px;height:16px}
+#yx-bus55 .bn-head .bn-return:hover{color:var(--ginger)}
+@container bus55 (min-width:881px){
+ #yx-bus55 .bn-signature b{font-size:24px;letter-spacing:.03em}
+ #yx-bus55 .bn-signature svg{width:33px;margin-right:11px}
+ #yx-bus55 .bn-signature span{margin-left:11px}
+}
+@container bus55 (max-width:880px){
+ #yx-bus55 .bn-head .bn-signature span{display:none}
+ #yx-bus55 .bn-head .bn-return{font-size:13px;margin-left:8px}
+ #yx-bus55 .bn-head .bn-return::before{margin-right:9px}
+}
+@container bus55 (max-width:705px){
+ #yx-bus55 .bn-head{gap:clamp(12px,3.2cqw,21px)}
+ #yx-bus55 .bn-head .bn-return{order:1;margin-left:0;font-size:14px}
+ #yx-bus55 .bn-head .bn-return::before{display:none}
+ #yx-bus55 .bn-head .bn-directory{order:2;position:relative;padding-left:clamp(12px,3.2cqw,21px)}
+ #yx-bus55 .bn-head .bn-directory::before{content:"";position:absolute;left:0;top:13px;height:18px;border-left:1px solid var(--line)}
+}
+@container bus55 (max-width:370px){
+ #yx-bus55 .bn-return .bn-back-long{display:none}
+ #yx-bus55 .bn-head :is(.bn-directory,.bn-return){font-size:13px}
+}
+</style>
+<link rel="stylesheet" href="../assets/journey.css?v=64f686174e">
+<script>
+// Preserve the first action if the visitor clicks while deferred scripts load.
+(()=>{
+ let pending,notice,prompt,fallback
+ function clear(){
+  clearTimeout(prompt);clearTimeout(fallback)
+  notice?.remove();notice=null;pending=null
+ }
+ function early(e){
+  clear()
+  if(e.button||e.metaKey||e.shiftKey||e.ctrlKey||e.altKey||e.defaultPrevented)return
+  const n=e.target.closest?.('button,a[href]:not([target])')
+  if(!n||n.disabled||!n.closest('main'))return
+  e.preventDefault();e.stopImmediatePropagation();pending=n
+  prompt=setTimeout(()=>{
+   notice=document.createElement('span')
+   notice.role='status';notice.textContent='正在载入…'
+   notice.style.cssText='position:fixed;z-index:1000;left:50%;bottom:8%;transform:translateX(-50%);padding:8px 18px;border-radius:22px;background:#34291f;color:#fffaf0;font:500 14px/1.5 system-ui;pointer-events:none'
+   document.body.append(notice)
+  },400)
+  if(n.matches('a[data-game],a[data-work]'))fallback=setTimeout(()=>{
+    const href=n.href;clear();location.assign(href)
+  },4500)
+ }
+ function cancel(e){if(e.key==='Escape')clear()}
+ window.addEventListener('click',early,true)
+ window.addEventListener('keydown',cancel)
+ window.addEventListener('pagehide',clear,{once:true})
+ document.addEventListener('DOMContentLoaded',()=>{
+  window.removeEventListener('click',early,true)
+  window.removeEventListener('keydown',cancel)
+  const n=pending;clear()
+  if(n?.isConnected&&!document.querySelector('dialog[open]')&&n.getClientRects().length)n.click()
+ },{once:true})
+})()
+
+</script>
+<script defer src="../assets/journey.js?v=b4b95663de"></script>
+</head>
+<body data-project-id="02" data-short-name="巴士">
+<main id="yx-bus55" lang="zh-CN" aria-label="颜旭的游戏策划作品集 · 巴士调度解谜游戏">
+  <div class="bn-sheet">
+    <a class="bn-skip-link" href="#bn-demo">跳到关卡案例</a>
+    <header class="yx-head" id="yx-head">
+ <a class="yx-mark" href="../index.html" data-home aria-label="颜旭，返回作品集首页顶部"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-15 24 24)"><path d="M24 24C-3 29-6-4 13 2Q24 5 24 24" fill="#cd582f"/><path d="M24 24C19-3 52-6 46 13Q43 24 24 24" fill="#e0a82c"/><path d="M24 24C51 19 54 52 35 46Q24 43 24 24" fill="#547f78"/><path d="M24 24C29 51-4 54 2 35Q5 24 24 24" fill="#95a554"/></g></svg><b>颜旭</b></a>
+ <a class="yx-book" href="#overview" aria-label="巴士调度解谜游戏，项目概览">
+  <b>巴士调度解谜游戏</b><span>商业项目 · 关卡策划</span>
+ </a>
+ <button type="button" class="yx-fold" aria-expanded="false" aria-controls="yx-sections">本页章节 <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+ <nav class="yx-sections" id="yx-sections" aria-label="本页章节">
+    <a class="yx-overview" href="#overview">项目概览</a>
+    <a href="#bn-demo" data-chapter-link>关卡设计</a>
+    <a href="#bn-mechanics" data-chapter-link>机制教学</a>
+    <a href="#bn-review" data-chapter-link>验关复盘</a>
+    <a href="#bn-pace" data-chapter-link>难度判断</a>
+    <a href="#bn-delivery" data-chapter-link>工作分工</a>
+ </nav>
+ <nav class="yx-links" aria-label="作品集导航">
+  <a class="yx-return" href="#overview" data-return>项目概览</a>
+  <a class="yx-directory" href="../index.html#works-02" data-directory>项目目录</a>
+ </nav>
+ <span class="yx-track" aria-hidden="true"><i></i></span>
+</header>
+    <section class="bn-overview" aria-label="项目概览">
+      <div class="bn-hero">
+        <div class="bn-hero-copy">
+          <div class="bn-kicker yx-stamp"><i></i>02 / 05　商业项目 · 关卡策划</div>
+          <h1>巴士调度解谜游戏</h1>
+          <p>在这款休闲解谜游戏里，巴士从交错的车阵驶入只有四个车位的站台。几辆车等着同一批乘客，先到的那辆却未必先走。</p>
+          <div class="bn-hero-links">
+            <button type="button" class="bn-main" data-go="demo">
+              <svg class="bn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="17" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 17H17a3 3 0 0 0 0-6H7a2.5 2.5 0 0 1 0-5h9.5"/></svg>
+              推演第 55 关
+              <svg class="bn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
+            </button>
+            <a class="bn-work-link" href="../index.html#experience" data-via="experience" id="bus-career">实习与外包 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="bn-cover" aria-label="巴士车站插画">
+          <svg viewBox="0 0 660 470" role="img" aria-label="纸艺插画。红、黄、绿三辆巴士停在林木环绕的车站，乘客在 55 路站牌前排队。"></svg>
+        </div>
+        <div class="bn-grain" aria-hidden="true"></div>
+      </div>
+      <div class="bn-history" aria-label="项目经历">
+        <div class="bn-stop">
+          <div class="bn-track"><i></i></div>
+          <div class="bn-stage"><h2>全职实习</h2><time>2026 年 7 月至 9 月初</time></div>
+          <p>旧关重排后，原来的解法还能走通。复测时，我还要检查有没有一条更早打开的捷径。</p>
+        </div>
+        <div class="bn-stop">
+          <div class="bn-track"><i></i></div>
+          <div class="bn-stage"><h2>外包合作</h2><time>2026 年 10 月至 12 月</time></div>
+          <p>第 319 关里，一辆绿车满载离站，车位也没减少。沿着验关记录往回查，恰好是这一步用掉了胜路。</p>
+        </div>
+      </div>
+    </section>
+    <section class="bn-demo bn-section" id="bn-demo" aria-label="第 55 关的交互式案例">
+      <div class="bn-demo-title">
+        <div>
+          <div class="bn-kicker"><i></i>01　关卡设计<span>/</span>第 55 关</div>
+          <h2>四组乘客，两种出车顺序</h2>
+        </div>
+        <div class="bn-mode" role="group" aria-label="显示隐藏的车色">
+          <button type="button" data-mode="blind" aria-pressed="true">玩家视角</button>
+          <button type="button" data-mode="review" aria-pressed="false">复盘视角</button>
+        </div>
+      </div>
+      <div class="bn-sim">
+        <div class="bn-board">
+          <div class="bn-info">
+            <div class="bn-riders"><span>红色乘客 <b data-count>4</b> 组</span><div data-people aria-hidden="true"></div></div>
+            <div class="bn-free"><svg class="bn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 17V7.5h3.2a3 3 0 0 1 0 6H10"/></svg>空位 <b data-slots>3</b><span>/ 4</span></div>
+          </div>
+          <div class="bn-canvas">
+            <svg class="bn-road" viewBox="0 0 500 393" aria-hidden="true"></svg>
+            <div class="bn-units" role="group" aria-label="四个站台车位和五辆待发巴士的局部示意"></div>
+          </div>
+          <div class="bn-legend">
+            <span><svg viewBox="0 0 24 24" class="bn-ico" aria-hidden="true"><path d="M4 5v14M20 5v14M4 15h16M4 7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4M4 18h16m-13-7h2m6 0h2"/></svg>已载 / 容量（组）</span>
+            <span class="bn-hint">问号车移除阻挡后显色</span>
+          </div>
+        </div>
+        <div class="bn-narrative">
+          <div class="bn-context">同样的五辆车，只改变红色长车的出场顺序。</div>
+          <div class="bn-choices" role="group" aria-label="出车路线">
+            <button type="button" data-path="A" aria-pressed="true"><b>A</b>先发长车</button>
+            <button type="button" data-path="B" aria-pressed="false"><b>B</b>暂留长车</button>
+          </div>
+          <div class="bn-note" aria-live="polite" aria-atomic="true">
+            <div class="bn-moment"></div>
+            <h3></h3>
+            <p></p>
+          </div>
+          <div class="bn-playback">
+            <div class="bn-steps" role="group" aria-label="跳到指定步骤"></div>
+            <div class="bn-actions">
+              <button type="button" class="bn-skip" data-act="prev" aria-label="上一步">
+                <svg class="bn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+              </button>
+              <button type="button" class="bn-main" data-act="play"><svg class="bn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></svg><span>播放路线</span></button>
+              <button type="button" class="bn-skip" data-act="next" aria-label="下一步">
+                <svg class="bn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bn-foot">
+        <span>原型局部回放 · 每组 4 人</span>
+        <button type="button" class="bn-analysis" aria-expanded="false" aria-controls="bn-outcomes">对照两条路线<svg viewBox="0 0 24 24" class="bn-ico" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <div id="bn-outcomes" hidden>
+        <div class="bn-results">
+          <article><h3>A　先发长车</h3><div class="bn-end" data-end="A" role="img" aria-label="四个车位占满，两辆红车分别载有四组和零组乘客"></div><p>长车接走四组乘客，还差两组。短车随后进站，一组也接不到。沿这条路线继续，四个车位都在等客。</p></article>
+          <article><h3>B　暂留长车</h3><div class="bn-end" data-end="B" role="img" aria-label="短车和橙色长车都已离站，红色长车进站后还空着一个车位"></div><p>短车正好坐满。补进来的乘客又让橙色长车离站。此时再派红色长车，仍有一个空位，后续路线可以通关。</p></article>
+        </div>
+        <p class="bn-find">两辆红车互不挡路，却在争同一批乘客。等短车露出颜色，乘客可能早已坐上了长车。再玩一次，玩家就有理由把长车留在场内，给短车留出刚好够坐满的四组乘客。</p>
+        <p class="bn-caption">两条路线取自微调前的关卡原型。图中只重绘了与这五手有关的车辆，结果按原客序离线回放。</p>
+      </div>
+      <section id="bn-layout" class="bn-layout" aria-labelledby="bn-rearrange">
+        <div class="bn-minor"><span>车辆重排</span><i></i><small>方法示意</small></div>
+        <h3 id="bn-rearrange">一条提前打开的捷径</h3>
+        <p class="bn-lead">重排旧关时，先按原来的顺序试走，再试着把中段的关键车提前开出去。下面三组车阵里，红车何时能走，取决于橙车停在哪里。</p>
+        <div class="bn-plans">
+          <figure>
+            <div data-plan="0"></div>
+            <figcaption><b>原始布局</b><span>先开橙车，红车才能向上驶出。</span></figcaption>
+          </figure>
+          <figure>
+            <div data-plan="1"></div>
+            <figcaption aria-live="polite"><b>视觉重排</b><span></span></figcaption>
+          </figure>
+          <figure>
+            <div data-plan="2"></div>
+            <figcaption><b>难度调整</b><span>青车挡住橙车，红车出场前多了一步准备。</span></figcaption>
+          </figure>
+        </div>
+        <div class="bn-move">
+          <span>换造型要保留出车顺序。调难度时，才有意改变开路的时机。</span>
+          <button class="bn-plain" type="button" data-extra="move" aria-pressed="false">
+            <svg viewBox="0 0 24 24" class="bn-ico" aria-hidden="true"><path d="M3 8h17l-4-4m5 12H4l4 4"/></svg>
+            <span>再挪一次橙车</span>
+          </button>
+        </div>
+      </section>
+    </section>
+    <section class="bn-mechanics bn-section" id="bn-mechanics" aria-labelledby="bn-mech-title">
+      <div class="bn-kicker"><i></i>02　机制与教学<span>/</span>全职实习</div>
+      <h2 id="bn-mech-title">从一条规则到第一关</h2>
+      <p class="bn-lead">实习期间与项目组策划共同梳理机制规则，负责教学关设计，并与程序同事核对实际表现。以转向车为例，第一关先让玩家看清车头掉转。下一关在出口旁加一辆车，同样一次掉头就会改变出车顺序。</p>
+      <div class="bn-mech-list" role="group" aria-label="选择机制示意">
+        <button type="button" data-mech="0" aria-pressed="true"><i></i><span>转向车</span></button>
+        <button type="button" data-mech="1" aria-pressed="false"><i></i><span>升降舱</span></button>
+        <button type="button" data-mech="2" aria-pressed="false"><i></i><span>运输带</span></button>
+        <button type="button" data-mech="3" aria-pressed="false"><i></i><span>救护车</span></button>
+      </div>
+      <div class="bn-mech-box">
+        <div class="bn-mech-scene">
+          <div class="bn-testing" role="group" aria-label="转向触发条件对照">
+            <button type="button" data-trigger="0" aria-pressed="false">仅转向车驶出</button>
+            <button type="button" data-trigger="1" aria-pressed="true">任意车驶出</button>
+          </div>
+          <div class="bn-mech-label" hidden></div>
+          <div class="bn-stage-art" role="img" aria-label="机制示意图"></div>
+          <div class="bn-scene-act">
+            <span aria-live="polite"></span>
+            <button type="button" class="bn-main" data-extra="moveMech"></button>
+          </div>
+        </div>
+        <div class="bn-test-copy" aria-live="polite">
+          <h3></h3><p></p>
+          <dl>
+            <dt>首次教学</dt><dd></dd>
+            <dt>后续练习</dt><dd></dd>
+            <dt>验收关注</dt><dd></dd>
+          </dl>
+        </div>
+      </div>
+      <div class="bn-caption">四个场景均为教学示意，采用简化规则。转向车的两项设置用于比较不同触发条件。</div>
+    </section>
+    <section class="bn-review bn-section" id="bn-review" aria-labelledby="bn-review-title">
+      <div class="bn-kicker"><i></i>03　验关复盘<span>/</span>外包合作</div>
+      <h2 id="bn-review-title">失败之后的下一次尝试</h2>
+      <p class="bn-lead">两关都要为后车留出乘客。验关反馈里，第 318 关每次重开都有新思路。到了第 319 关，即使已经知道后面会卡在哪里，仍然说不清前面该留哪辆车。</p>
+      <div class="bn-retry" id="bn-local-retry">
+        <div class="bn-retry-copy">
+          <div class="bn-label">第 318 关　·　局部改选</div>
+          <h3>前 44 手都可以保留</h3>
+          <p>第 3 局走到这里，只能发碧车或橙车。站里有两辆粉车在等客，站外有 3 组碧色乘客和 16 组橙色乘客。两种选择都能让新补进来的粉色乘客坐满那两辆车。</p>
+          <p>差别在于刚派出的车能不能一起走。离线回放中，第 45 手改派橙车，再沿第 4 局的路线继续，跳过已派出的黄车，就能通关。</p>
+        </div>
+        <div class="bn-retry-play">
+          <div class="bn-switch" role="group" aria-label="第 318 关第 45 手的选择">
+            <button type="button" aria-pressed="true" data-retry="0">实玩 · 发碧车</button>
+            <button type="button" aria-pressed="false" data-retry="1">离线 · 改发橙车</button>
+          </div>
+          <div class="bn-switch-track" role="img" aria-label="第 45 手的车位变化"></div>
+          <div class="bn-retry-result" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="bn-decision" id="bn-319">
+        <div class="bn-label">第 319 关　·　一次误导性的反馈</div>
+        <h3>第 34 手，绿车满载离站</h3>
+        <p class="bn-lead">刚解锁的绿车载走六组乘客。客流接着补上，眼前各色乘客的数量都和出车前一样，车站也依然空着两位。等后面的问号长车显出绿色，才看见先前那六组乘客的去向。</p>
+        <div class="bn-green-test">
+          <div class="bn-green-logic">
+            <div class="bn-switch" role="group" aria-label="第 11 局关键走法">
+              <button type="button" data-green="0" aria-pressed="true">先发绿车</button>
+              <button type="button" data-green="1" aria-pressed="false">暂留绿车</button>
+            </div>
+            <div class="bn-green-seq" aria-live="polite"></div>
+            <p class="bn-green-note"></p>
+          </div>
+          <div class="bn-green-slice">
+            <div class="bn-capacity-label"><span>长车显色时可分到的乘客</span><b></b></div>
+            <div class="bn-green-bus" role="img" aria-label="车窗表示可分配的乘客组数"></div>
+            <div class="bn-caption">每扇车窗代表一组乘客</div>
+          </div>
+        </div>
+        <div class="bn-timeline">
+          <div class="bn-minor"><span>三次相同的选择</span><i></i><small>验关记录与离线复核</small></div>
+          <div class="bn-rail-head" aria-hidden="true"><span>局次</span><span>发出绿车</span><span>长车显色</span><span>本局结束</span></div>
+          <div class="bn-lines"></div>
+          <p class="bn-caption">离线回放中，三局都从第 34 手起无法通关。右栏标出此后仍能操作的手数。显色时点来自原型回放，结局来自验关记录。</p>
+          <p class="bn-lead bn-inference">第 318 关的前两局也分别多走了 18 手和 17 手。区别在于，那批橙色乘客还能提醒玩家下一局换辆车试试。第 319 关里，绿车满载离站，连空位都没少，很难让人想到要重试这一手。</p>
+        </div>
+        <aside class="bn-contrast">
+          <div class="bn-big"><strong>0</strong><em>/</em><span>480</span><small>模拟中选中绿车的次数</small></div>
+          <div><h4>自动试走漏掉了这一步</h4><p>把第 11 局退回第 34 手前，用不同权重的自动策略重新选车。469 次选紫车，11 次选红车。验关人三次点开的那辆绿车，一次也没有被选中。</p><p class="bn-follow">复测时，先重走真人愿意尝试的路线，再让工具检查从哪一步起已经无法挽回。</p></div>
+        </aside>
+      </div>
+      <div class="bn-lab" id="bn-319-lab">
+        <div class="bn-label">第 319 关　·　离线副本实验</div>
+        <h3>从提前显色到留出退路</h3>
+        <p class="bn-lead">固定第 11 局的前 33 手，仍然先发绿车，再发紫车和粉车。分别改变长车的线索、当前上客顺序和后续客流，观察同一条路还能走多远。</p>
+        <div class="bn-lab-sheet">
+          <div class="bn-lab-controls" role="group" aria-label="三个可独立切换的试改条件">
+            <button type="button" data-bit="1" role="switch" aria-checked="false">
+              <span><b>提前显示长车颜色</b><small>出手前就能看见两辆绿车</small></span><i></i>
+            </button>
+            <button type="button" data-bit="2" role="switch" aria-checked="false">
+              <span><b>调整眼前的乘客顺序</b><small>延后补入三组绿色乘客</small></span><i></i>
+            </button>
+            <button type="button" data-bit="4" role="switch" aria-checked="false">
+              <span><b>调整后续的客流</b><small>把后段的三组蓝色乘客提前</small></span><i></i>
+            </button>
+          </div>
+          <div class="bn-lab-results" aria-live="polite">
+            <div class="bn-lab-name"></div>
+            <div class="bn-lab-seq"></div>
+            <div class="bn-lab-explain"></div>
+          </div>
+        </div>
+        <div class="bn-cost" id="bn-319-cost">
+          <h4>多了两种补救选择，也削弱了提前留客的要求</h4>
+          <p>保留第 11 局的前 33 手，再依次发出绿、紫、粉车。原型里，下一手能选的五辆车都救不回这一局。在离线副本里同时开启三项调整后，选蓝车或红车都还能接回通关路线。</p>
+          <p>代价出现在第 34 手。原来三辆车里只有一辆能保留胜路，调整后三辆都可以。玩家即使没想到要给后面的长车留客，也还有机会通关。</p>
+          <p class="bn-cost-limit">这只是离线试改。玩家能否读懂线索，还需要请没玩过这关的人试走。</p>
+        </div>
+        <details class="bn-evidence">
+          <summary>查看复测范围与下一步验证<span aria-hidden="true"></span></summary>
+          <div>
+            <p>三项调整全部开启后，原有的 121 条通关记录仍能通关。40 条原失败记录中，37 条仍然失败，另外 3 条走到原终点时还能继续操作。</p>
+            <p>下一轮盲测可以固定两处客流调整，只切换长车是否提前显色，观察新玩家会不会主动把绿车留下。</p>
+            <p class="bn-caption">结果取自原型的离线副本。工具按实际车色查找续路，无法判断玩家有没有注意到线索。未据此推算玩家通过率。</p>
+          </div>
+        </details>
+      </div>
+      <a class="yx-note yx-major" href="../bubble/index.html#level-47" id="related-case" data-via="case" data-back-label="返回巴士第 319 关">
+ <span class="yx-topic">延伸阅读 · Bubble Puzzle 第 47 关</span>
+ <strong>把失误放回三次撤销之内</strong>
+ <span class="yx-note-text">每一关只有三次撤销机会。第 4 发选错之后，玩家能否及时发现问题，取决于后面的弹药如何排列。</span>
+ <span class="yx-go">查看关卡调整过程 <i aria-hidden="true">→</i></span>
+</a>
+    </section>
+    <section class="bn-pace bn-section" id="bn-pace" aria-labelledby="bn-pace-title">
+      <div class="bn-pace-top">
+        <div>
+          <div class="bn-kicker"><i></i>04　难度判断<span>/</span>第 330 关</div>
+          <h2 id="bn-pace-title">保留开路的节奏</h2>
+          <p class="bn-lead">《纸飞机》的通关局里，有 15 次出车前只剩一个空位。验关人却觉得，每次开路都能得到下一步的线索，玩起来很顺。关卡最终从原定的 D4 调到 D3，保留了这段连续开路的体验。</p>
+        </div>
+        <div class="bn-plane" role="img" aria-label="纸飞机航迹，目标难度 D4，按 D3 验收通过"></div>
+      </div>
+      <div class="bn-flight">
+        <div class="bn-four" role="group" aria-label="第 330 关通关记录第 35 至 38 手">
+          <button type="button" data-flight="0" aria-pressed="true"><i></i><span>第 35 手</span><b>橙车借位</b></button>
+          <button type="button" data-flight="1" aria-pressed="false"><i></i><span>第 36 手</span><b>黄车离站</b></button>
+          <button type="button" data-flight="2" aria-pressed="false"><i></i><span>第 37 手</span><b>碧车开路</b></button>
+          <button type="button" data-flight="3" aria-pressed="false"><i></i><span>第 38 手</span><b>红车接力</b></button>
+        </div>
+        <div class="bn-pace-reading" aria-live="polite">
+          <div class="bn-bay-shot">
+            <div class="bn-end bn-pace-bays" role="img" aria-label="第 35 手后的四个车位"></div>
+            <div class="bn-bay-log"><span></span><span></span></div>
+          </div>
+          <div><b></b><p></p></div>
+        </div>
+      </div>
+      <p class="bn-caption">第 3 局通关记录 · 车位变化按离线回放重绘</p>
+    </section>
+    <section class="bn-delivery bn-section" id="bn-delivery" aria-labelledby="bn-delivery-title">
+      <div class="bn-kicker"><i></i>05　工作分工<span>/</span>制作与交付</div>
+      <h2 id="bn-delivery-title"><span id="bn-79-80">把相邻的几关放在一起看</span></h2>
+      <p class="bn-lead">第 79 关用了车库，第 80 关换成转向车。画面不同，玩家做的事却很像，都是清开横排，再用竖车接到下一排。第 80 关因此弃用。此后复查一批关卡，会把关键走法也排在一起比较。</p>
+      <ol class="bn-process" aria-label="从设计到交付的工作流程">
+        <li>确定目标</li><li>配置关卡</li><li>试走路线</li><li>收集反馈</li><li>调整复测</li><li>整理交付</li>
+      </ol>
+      <dl class="bn-ownership" id="project-roles">
+        <div><dt>个人负责</dt><dd>设定关卡目标，安排车阵和乘客顺序，亲自试走，判断哪些方案需要保留、调难或返工。</dd></div>
+        <div><dt>项目协作</dt><dd>实习期间与策划同事完善机制需求，和程序同事核对表现。外包阶段结合验关反馈复查路线与难度。</dd></div>
+        <div><dt>AI 辅助</dt><dd>生成候选配置，核对数据，搜索通关路线，按同一版本回放操作并整理记录。难度与体验结合实际试玩判断。</dd></div>
+      </dl>
+      <div class="yx-credit"><a id="profile-link" data-via="roles" href="../index.html#ai-scope">个人简介与项目分工 <span aria-hidden="true">→</span></a></div>
+    </section>
+    <div class="yx-end" id="project-end" role="navigation" aria-label="继续阅读">
+ <a class="yx-next next-bubble" id="next-project" data-via="end" href="../bubble/index.html">
+  <img src="../assets/media/folio-bubble.webp" width="220" height="148" alt="">
+  <span class="yx-hints"><span class="yx-index">下一个项目 <b>03 / 05</b> · 游戏与工具</span>
+   <strong>Bubble Puzzle</strong>
+   <span class="yx-teaser">同样消掉六颗红球，两种选择留下不同的残局。项目包含 50 个关卡，并配有关卡编辑器与逐发推演工具。</span>
+  </span>
+  <span class="yx-forward" aria-hidden="true">→</span>
+ </a>
+ <div class="yx-tail"><a class="yx-previous" href="../color-jump/index.html" id="previous-project" data-via="end"><span aria-hidden="true">← </span>上一个项目 · Color Jump</a><span></span><a href="../index.html#works-02" data-directory id="end-index">项目目录</a><a class="yx-top" href="#overview">回到顶部 ↑</a></div>
+</div>
+  </div>
+</main>
+<script>/*! 颜旭 · 游戏策划作品集 | norman0721.github.io | YX-b531e33a5e0521e5 */
+(()=>{if(!function t(e){try{let t=window;for(;;){if(t.location.origin!==e||typeof t.origin==="string"&&t.origin!==e)return false;if(t===t.parent)return true;t=t.parent}}catch{return false}}("https://norman0721.github.io"))return;(()=>{const t=document.getElementById("yx-bus55");const e=e=>t.querySelector(e);const n=e=>Array.from(t.querySelectorAll(e));const a=(t,e)=>Array.from({length:t},(t,n)=>e(n)).join("");const o=(t,e,n,a,o,s,r="")=>'<rect x="'+t+'" y="'+e+'" width="'+n+'" height="'+a+'" rx="'+o+'" fill="'+s+'" '+r+"/>";const s=(t,e,n,a)=>'<circle cx="'+t+'" cy="'+e+'" r="'+n+'" fill="'+a+'"/>';const r=(t,e,n,a,o)=>'<ellipse cx="'+t+'" cy="'+e+'" rx="'+n+'" ry="'+a+'" fill="'+o+'"/>';const i=(t,e,n="")=>'<path d="'+t+'" fill="'+e+'" '+n+"/>";const c=(t,e,n=1,a="")=>i(t,"none",'stroke="'+e+'" stroke-width="'+n+'" stroke-linecap="round" stroke-linejoin="round" '+a);const f=(t,e,n,a="",o="")=>'<g transform="translate('+t+" "+e+") "+a+'" '+o+">"+n+"</g>";const l=(t,e,n,a=0)=>'<linearGradient id="bn-'+t+'" x1="0" x2="'+a+'" y1="0" y2="1"><stop stop-color="'+e+'"/><stop offset="1" stop-color="'+n+'"/></linearGradient>';const d=t=>"url(#bn-"+t+")";const p={ruby:["#cb4129","#a83021","#ef6242","#f79768","#81301c"],sun:["#e09a23","#c8781d","#ffbd36","#ffe693","#a36122"],pine:["#22816d","#195e57","#419e7f","#8fc8a5","#144a41"]};const b={skyline:true,grain:10,anim:true};const u=()=>{const t="#fff0cc",n="#233f3c",u=d("glass"),m="#fff8e3";const h=(t,e,n,a=1,o=false)=>f(332+t-e,104+(t+e)*.5,n,"scale("+(o?-a:a)+" "+a+")");const g=(t,e=0)=>f(332,104+e,t,"matrix(1 .5 -1 .5 0 0)");const y=(t,e,n,a,s,r,i,c)=>f(t,e,o(0,-s,n,s,0,i),"skewY(26.56505)")+f(t+n,e+n*.5,o(0,-s,a,s,0,c),"matrix(-1 .5 0 1 0 0)")+f(t+a,e-a*.5-s,o(0,0,n,a,0,r),"matrix(1 .5 -1 .5 0 0)");function M(e,r){const[l,b,h,g,y]=p[e],M=60,v=54;const x=t=>f(t,-6,s(0,0,11,"#203131")+s(0,0,7.4,"#685e4e")+s(0,0,5.8,"#f2dfc3")+s(0,0,3.2,"#424f4a")+s(-1,-2,1.05,m));const w=c("M4 -61H"+(r-4),m,2.5);const k=o(0,-61,r,51,6,l)+o(0,-59,r,31,3,t)+o(0,-57,r,28,3,n)+o(1,-26,r-2,3,1,h)+o(0,-17,r-1,6,1,b)+o(1,-12,r-2,2,1,y)+w+a(r>140?6:4,t=>{const e=r>140?6:4,n=(r-38)/e;return o(4+t*n,-54,n-2.2,21.5,2,u)+i("M"+(6+t*n)+" -52h"+n*.58+"l-7 18h-"+n*.52+"Z","#d9f7eb",'opacity=".1"')})+o(r-32,-56,23,42,1.8,n)+a(2,t=>o(r-30+10.5*t,-53,8.4,33,1,u)+o(r-30+10.5*t,-24,8.4,2,0,"#99a39a"))+o(r-7,-54,6,22,1,u)+x(27)+x(r-47)+c("M17 -24H"+(r-52),g,.9)+o(1.3,-25,3,5,1,"#ffe6b2")+o(6,-22,8,4,1,"#f48157")+o(r-8,-22,7,4,1,m)+a(4,t=>o(48+t*3,-22.5,1.4,6,.3,y))+f(r*.53,-20,i("M0 -3q-5-2-4 2Q-3 1 0 0Q-3 6 0 5Q3 5 1 0Q7 1 6 -2Q6 -4 1-1Q3-6 0-6Q-3 -6 0 -3",t),"scale(.76)");const H=o(0,-61,v,51,4,b)+o(0,-60,v,33,3,"#f3dfb7")+o(1,-57,v-2,30,4,n)+o(4,-49,v-8,19.5,1.9,u)+i("M9 -48H29L18 -31H4Z M34 -48h6L29 -31h-6Z","#ccf1e4",'opacity=".16"')+c("M20 -31l-12 -5m31 5-12-5","#203938",1.2)+o(14,-55.6,26,5,1.3,"#112b29")+o(17,-54.7,7,3,.6,"#f6aa34")+a(5,t=>o(26+2.3*t,-54.4,1.5,2.2,0,"#ffda7d"))+o(1,-26,v-2,3,1,h)+o(1,-13.5,v-2,3.2,1.3,y)+o(2,-21,11,5,1.5,t)+o(v-13,-21,11,5,1.5,t)+o(2,-21,3.5,5,.8,"#ffb032")+o(v-5.5,-21,3.5,5,.8,"#ffb032")+o(16,-21,22,3,.5,y)+o(21,-16,12,4,.6,"#f6bd41")+c("M-4 -45V-50H1M53 -50H58V-45",n,1.5)+o(-6,-47,4,8,1,n)+o(56,-47,4,8,1,n);const Q=o(0,0,r,v,4,m)+o(2,2,r-4,v-4,3,d("roof"))+o(3,3,r-6,3,1.5,h)+o(4,v-5,r-8,3,1.2,g)+o(18,13,r*.32,29,3,"#d0bc99")+o(16,11,r*.32,28,3,"#fdf7dd")+a(7,t=>o(20+t*(r*.32-7)/7,15,1.45,19,.4,"#b3bda9"))+o(r*.66,18,22,19,2.5,"#cbbca0")+o(r*.65,16,22,19,2.5,"#fff8e1")+o(r*.65+3,18,16,14,2,"#91a99d")+i("M"+(r*.65+3)+" 18h12l-8 14h-4Z","#b9c8b7")+o(r-7,6,4,v-12,1,g);return f(0,0,o(-7,-8,r+25,v+15,11,"#304134",'opacity=".21"')+o(-1,-1,r+7,v+3,8,"#1b322c",'opacity=".31"'),"matrix(1 .5 -1 .5 0 0)")+f(0,-7,o(3,3,r-6,v-6,5,"#253931"),"matrix(1 .5 -1 .5 0 0)")+f(-v,v*.5,k,"skewY(26.56505)")+f(r,r*.5,H,"matrix(-1 .5 0 1 0 0)")+f(0,-61,Q,"matrix(1 .5 -1 .5 0 0)")}const v=(t=0)=>{const e=[["#95ae64","#48765a","#bfd47f"],["#508b6e","#30614e","#90b784"],["#d5a540","#ab7034","#f2c260"],["#72a885","#41755e","#9bbf72"]][t];const[n,a,s]=e;return r(7,0,21,8,"#3d5c3d30")+o(-2.6,-35,5.2,36,1.4,"#825b38")+i("M-1 -51l2 5 1 46H-1Z","#5c4f36")+c("M0 -15L-11 -26M0 -18L10 -35","#655033",2)+i("M-1 -16C-18 -16 -25 -27 -19 -42C-17 -50 -15 -63 -8 -69Q0 -77 8 -70C15 -66 19 -52 22 -42Q30 -15 -1 -16Z",a)+i("M-3 -19C-19 -19 -27 -32 -20 -49Q-15 -74 1 -73Q14 -72 16 -47C20 -33 11 -20 -3 -19Z",n)+i("M-20 -34Q-21 -65 -4 -71Q4 -74 9 -68Q-7 -64 -9 -43Q-15 -33 -20 -34Z",s)+c("M0 -16V-47M0 -30l-8 -7M0 -37l5 -6",a,1.4)+i("M-17 -42q6 -1 3 -6q-4 1-3 6m5-11q4 0 3 -6q-6 1-3 6m16 8q5 1 5-4q-5-2-5 4",s)};const x=(t="#83a859")=>i("M-27 0a11 11 0 0 1 14 -14a15 15 0 0 1 27 4Q28 -15 26 0Z",t)+c("M-14 0l-6-7m6 7 3-5m10 5-1 -12m1 7 6-6","#355b48",1.4);function w(t,e=false){return r(3.5,0,8,2.9,"#232e3330")+c("M-2 -10v10M2 -10V-1",n,2.8)+o(-4.7,-17,9.4,12,3,t)+o(2,-15,3,10,1.3,"#312b2135")+c("M-5 -13l-1.5 6m12-6 .8 5","#dd9164",1.7)+s(.6,-21,5.4,"#efb27c")+i("M-5 -20Q-6 -27 0 -27Q6-27 6-22L4-20 0-22 -3-19-3-15Q-7-18-5-20",n)+(e?o(-5.6,-28,11,6,2.5,"#f1b333")+r(1,-23,8,2,"#ffd068"):"")}const k=r(7,0,16,5,"#42584235")+o(-2.5,-91,5,91,1,n)+o(-5,-12,10,12,1,"#355449")+o(-10,-58,20,26,2,"#f7e8bd",'stroke="#386052" stroke-width="2"')+o(-7,-54,14,4,1,"#d85830")+a(3,t=>o(-7,-47+t*4,14,1.8,.4,"#8c9b86"))+s(2,-85,23,"#755a36")+s(0,-87,23,"#235944")+s(0,-87,20,"#fff2ca")+s(0,-87,17.5,"#216151")+'<text x="0" y="-80.5" fill="#fff4cf" font-size="19" font-weight="760" text-anchor="middle" font-family="Georgia,serif">55</text>';const H=y(0,0,78,30,4,"#e3cf9f","#b4a575","#958864")+f(24,-16,o(0,-45,74,42,0,"#85aa9d",'opacity=".78"')+c("M3 -44v42M36 -44v42M71 -44v42","#255b50",3),"skewY(26.56505)")+y(7,-3,56,10,6,"#f6ae53","#ad6841","#915b38")+c("M0 -1V-52M77 37V-13","#205543",3.8)+y(-5,-50,88,39,5,"#467d65","#1e5348","#2f6053")+f(34,-74.5,a(8,t=>o(t*10+5,2,1.7,35,1,"#80ab83")),"matrix(1 .5 -1 .5 0 0)")+f(15,-44,o(0,-8,43,10,1,"#fff3c9")+o(2,-5.5,4,4,1,"#d54b33")+a(5,t=>o(9+t*6.5,-5,4,3,1,n)),"skewY(26.56505)");const Q=["<defs>",l("glass","#315a5a","#709394"),l("roof","#fffcde","#f0dfbe",1),l("sun","#f5bc54","#f4d788"),l("hill","#98ba92","#b6c9a0"),l("tile","#f0dda9","#d4ba89",.65),l("park","#d3d998","#aaba76",.42),'<radialGradient id="bn-ellipse"><stop stop-color="#4b6f4a" stop-opacity=".28"/><stop offset="1" stop-color="#697345" stop-opacity="0"/></radialGradient>','<linearGradient id="bn-wash"><stop offset=".08" stop-color="black"/><stop offset=".22" stop-color="white"/><stop offset=".83" stop-color="white"/><stop offset=".99" stop-color="black"/></linearGradient>','<mask id="bn-town"><rect width="660" height="286" fill="url(#bn-wash)"/></mask>',"</defs>",'<g mask="url(#bn-town)" opacity="'+(b.skyline?1:0)+'">',s(460,104,71,d("sun")),f(0,0,i("M95 224Q110 119 171 149L215 155Q295 113 363 133Q429 107 469 140Q565 82 670 122V243H123Z","#98bd9a",'opacity=".55"')+i("M366 172Q462 112 520 138Q602 83 650 123L650 222H400Z","#88b4a3",'opacity=".61"')),...[[149,24,46],[178,39,66],[218,24,23],[260,24,53],[466,19,32],[489,38,72],[532,18,53],[554,32,81],[589,28,56],[620,46,61],[670,44,90]].map(([t,e,n],s)=>{const r=t<300?167:194;return f(t,r,o(0,-n,e,n,2,s%3?"#b8cbb4":"#d3dbbd")+o(3,-n-6,e*.6,7,0,"#c5d4bc")+a(Math.floor(n/11),t=>o(4,-n+6+t*11,e-8,3,.8,"#8eaa98",'opacity=".42"')),"",'opacity=".82"')}),i("M88 231Q111 176 187 176Q218 128 265 161Q359 144 406 186Q511 142 562 166Q600 115 664 165L694 257 103 238Z",d("hill")),...[[83,100,.58],[300,59,.74],[530,69,.92],[568,89,.46]].map(([t,e,n])=>f(t,e,i("M0 0Q3 -11 19 -11Q23 -30 45 -26Q58 -27 65 -13Q82 -15 90 -5Q111 -5 114 0Z","#fffbee"),"scale("+n+")",'opacity=".9"')),c("M199 69q9-3 13 5q3-11 14-12m-53 23q8 0 10 5q2-7 10-8m59 6q7 0 10 6q4-8 11-7","#4e735c",2.2),"</g>",r(341,307,325,152,d("ellipse")),g(o(0,0,331,317,29,"#627447",'opacity=".12"'),19),g(o(0,0,331,317,29,"#9b9662"),13),g(o(0,0,331,317,29,"#c2b47c"),8),g(o(0,0,331,317,29,"#f3e4bf"),3),g(o(0,0,331,317,29,d("tile"))+o(4,4,323,309,25,d("park"))+o(19,27,292,253,18,"#f0e3c2")+o(25,33,280,236,13,"#c1b69b")+o(25,35,280,236,13,"#758c7e")+c("M30 171H300M214 42V259","#f7f1d6",2.4,'stroke-dasharray="12 10" opacity=".8"')+c("M39 116H198V43M46 182H201V253M227 219V52H292M289 205v38h-58","#f7eed3",2,'opacity=".76"')+o(32,122,164,35,8,"#d3c8ac")+o(32,119,164,35,8,"#f9edcc")+o(30,273,183,29,12,"#eee1b8")+a(7,t=>o(213+t*7.5,257,4.4,25,.4,"#fff6d7"))+a(6,t=>o(189+t*6.2,123,3.4,32,.5,"#fff9d9"))+a(3,t=>o(64+t*46,274,2,26,0,"#d9cba0"))+i("M244 231h9v-14h5v14h9l-12 11Z M155 161h16v-4l8 6.5-8 6v-4h-16Z","#efe9ca")+c("M193 33h87m24 177v28m-146 28h33","#ecca71",3.5,'stroke-dasharray="8 6"')),h(29,24,v(1),.95),h(40,18,v(0),.68),h(110,13,v(0),.74),h(144,17,v(3),1.02),h(182,16,v(1),.72),h(203,15,v(2),.55),h(228,14,x(),.75),h(259,17,v(3),1.3),h(290,16,v(0),.85),h(13,64,v(0),.83),h(14,90,v(2),1.02),h(15,117,x(),.82),h(72,51,M("sun",128),.84),h(13,149,v(1),.9),h(55,149,H,.83),h(136,142,w("#d44930"),.86),h(151,142,w("#e9a944",true),.9),h(166,142,w("#357f6a"),.86),h(243,67,M("pine",138),.95,true),h(315,67,v(3),.73),h(315,95,x(),.7),h(16,206,v(0),1.12),h(16,237,v(3),.82),h(16,259,x("#e6ad49"),.85),h(49,184,M("ruby",153),1.1),h(64,287,k,.92),...[[106,285,"#ce452d",true],[120,284,"#ce452d"],[134,287,"#ce452d"],[148,286,"#ce452d",true],[169,289,"#dea033"],[185,285,"#267868"]].map(([t,e,n,a])=>h(t,e,w(n,a),.97)),h(44,299,x(),.63),h(82,309,x("#608862"),.61),h(315,162,v(0),1.09),h(313,189,v(2),.7),h(315,228,v(1),.82),h(313,253,v(3),.66),h(282,296,v(0),1.08),h(309,280,x(),.9),h(260,304,x("#659556"),.86),h(211,305,x("#7a9b51"),.63),...[[341,447,1],[462,383,.58],[76,320,.48],[570,332,.75]].map(([t,e,n])=>f(t,e,c("M0 0l-6-9M3-2l2-10M8 0l7-6","#779452",2),"scale("+n+")"))];e(".bn-cover svg").innerHTML=Q.join("");e(".bn-grain").style.opacity=String(b.grain/100)};u();const m=e(".bn-units");const h=e(".bn-road");const g=[94,198,302,406];const y={L:{name:"红色长车",color:"red",cap:6,x:117,y:245},Q:{name:"青色短车",color:"aqua",cap:4,x:250,y:231},O:{name:"橙色短车",color:"orange",cap:4,x:250,y:333},K:{name:"橙色长车",color:"orange",cap:6,x:383,y:236},S:{name:"红色短车",color:"red",cap:4,x:383,y:339},P:{name:"紫色长车",color:"purple",cap:6}};const M={red:["#a63020","#d7462c","#ff8b65","#882316"],yellow:["#ac7811","#edb631","#fff68b","#875a11"],blue:["#225c93","#4285bf","#91bdec","#244e79"],green:["#256448","#478b5a","#99c778","#27563d"],pink:["#a1476a","#d57691","#ffbac8","#803954"],white:["#a5b2a2","#f4eacf","#fffdf1","#fff5da"],aqua:["#11707a","#2199a2","#75ded8","#105963"],purple:["#624575","#9167a3","#d2a6db","#523965"],orange:["#b95b13","#ee9124","#ffcf6d","#94450a"],hidden:["#515e5a","#73827b","#bbc6b3","#354a43"]};const v={A:["L","Q","O","K","S"],B:["Q","O","K","S","L"]};const x={red:4,spots:[null,"P4",null,null]};const w={A:[x,{red:0,spots:["L4","P4",null,null]},{red:0,spots:["L4","P4","Q2",null]},{red:0,spots:["L4","P4","Q2",null],out:["O"]},{red:0,spots:["L4","P4","Q2",null],out:["K"]},{red:0,spots:["L4","P4","Q2","S0"]}],B:[x,{red:4,spots:["Q2","P4",null,null]},{red:4,spots:["Q2","P4",null,null],out:["O"]},{red:4,spots:["Q2","P4","K4",null]},{red:0,spots:["Q2","P4",null,null],out:["S","K"]},{red:0,spots:["Q2","P4","L0",null]}]};const k={A:[["站台还空着三个车位","红色长车随时可以出发。眼前的四组乘客能坐满大半辆车，右侧的短车还藏在橙车后面。"],["长车先接走四组乘客","长车能坐六组，还差两组。它留在站里等客，空位从三个减到两个。"],["青车也要等客","两组乘客坐上青车，车后那辆橙色短车可以出发了。站里只剩最后一个空位。"],["橙色短车满载离站","短车接走了四组橙色乘客，刚占用的车位又空了出来。红色长车还在等。"],["问号车露出了红色","橙色长车坐满离站，后面的短车才显出红色。它恰好能坐四组，原先的红色乘客却已全部坐上长车。"],["两辆红车都在等客","短车进站后接不到乘客，长车还差两组。四个车位全部占满，这条路线停在了这里。"]],B:[["先把红色长车留在场内","同样是三个空位，这次先让中间的青车出发。四组红色乘客暂时留在站台上。"],["青车让出了通道","青车接到两组乘客，留在站里。它身后的橙色短车有了出口，四组红色乘客还在原地。"],["橙色短车满载离站","四组橙色乘客让短车直接离站，站里依然有两个空位。下一辆出发的是右侧的橙色长车。"],["短车的颜色揭晓了","橙色长车接到四组乘客，暂时占用一个车位。它身后是一辆能坐四组的红色短车。"],["一辆进站，两辆离开","四组红色乘客正好坐满短车。补进来的乘客又填满了橙色长车，两辆车先后离开，腾出两个车位。"],["长车进站，还剩一个空位","红色长车现在才进站。即使它暂时接不到人，剩下的车位仍能接下一辆车。这条路线可以继续走到通关。"]]};function H(){const t="#faf4d9",n="#dce5d4";const r=(t,e,n,a)=>{const[o,r,c]=a===1?["#b8ce74","#80a562","#52765b"]:a===2?["#f9d879","#d6a43f","#ac7e34"]:["#81af87","#548b71","#346857"];return f(t,e,s(5,6,n+1,"#142f2c40")+s(0,0,n,c)+s(-1.9,-2,n*.91,r)+i("M-10 3Q-14 -13 6 -10Q-6 -7 -10 3",o,'opacity=".87"')+s(-n*.34,-n*.41,n*.31,o)+s(n*.28,-n*.56,n*.14,o))};h.innerHTML=["<defs>"+l("asphalt","#54716a","#71897c",.07)+l("lane","#819589","#698576",.5)+"</defs>",o(0,0,500,393,0,d("asphalt")),o(0,0,500,9,0,"#364f49")+o(0,0,500,6,0,"#ddcc9e"),a(20,t=>o(t*25,0,14,5,0,t%2?"#f7ecd2":"#e5b14f")),...g.map((e,a)=>o(e-44,15,88,105,9,"#263e382d")+c("M"+(e-44)+" 116V24q0-7 7-7h74q7 0 7 7v92",n,2.6,'opacity=".84"')+o(e-45,108,8,10,1,t)+o(e+37,108,8,10,1,t)),o(0,132,500,45,0,"#486660")+c("M-6 154H510","#d6dfcb",2,'stroke-dasharray="18 16" opacity=".72"')+a(6,e=>o(6,134+e*7,31,4.8,.3,t)+o(463,134+e*7,31,4.8,.3,t))+o(0,177,500,216,0,d("lane"))+i("M0 178H44Q58 178 58 195V393H0Z M500 178H456Q442 178 442 195V393H500Z","#dccda8")+i("M0 182H39Q53 182 53 196V393H0Z M500 182H461Q447 182 447 196V393H500Z","#adc382")+i("M0 7H27V104Q27 124 0 123Z M500 7H473V104Q473 124 500 123Z","#ddceae")+i("M0 7H23V101Q23 119 0 119Z M500 7H477V101Q477 119 500 119Z","#9fb279")+c("M184 192V389M316 192V389","#dde3c7",2.2,'opacity=".76" stroke-dasharray="11 13"')+c("M67 191V390M433 191V390",t,1.5,'opacity=".71"'),...[117,250,383].map(e=>i("M"+(e-10)+" 188l10-9 10 9h-7v8h-6v-8Z",t,'opacity=".86"')),...[[-1,37,17,1],[10,61,16,0],[0,98,14,2],[498,30,19,0],[496,61,14,1],[497,94,16,1],[20,205,18,0],[19,235,14,1],[13,271,21,1],[35,307,14,2],[5,327,19,0],[27,367,22,1],[483,208,21,1],[466,238,13,2],[489,269,21,0],[483,300,13,1],[470,336,21,1],[496,372,20,0]].map(t=>r(...t)),'<g opacity=".22">'+a(16,e=>s(12+e%3*13,211+e*43%182,1.5,t)+s(459+e%3*14,198+e*39%168,1.8,t))+"</g>"].join("");const p=s(4.5,4,3.4,"currentColor")+o(.5,8.2,8,9.8,3.4,"currentColor")+o(1.8,14,2.3,7.5,1.1,"currentColor")+o(5,14,2.3,7.5,1.1,"currentColor");e("[data-people]").innerHTML=a(4,()=>'<svg aria-hidden="true" viewBox="0 0 43 23">'+a(4,t=>f(t*11,0,p))+"</svg>")}H();function Q(t,e,n){const[s,r,c,f]=M[t],l=e?97:76;const d="#263c3f",p="#fff2ca";const b=54;const u=o(6,6,48,l-1,9,"#1228224a")+o(3,7,48,l-6,9,"#24352fde")+o(2,13,50,10,3,d)+o(2,l-23,50,10,3,d)+o(3,0,48,l-3,8,s)+o(4,1,46,l-7,7,r)+o(5,3,44,l-15,6,c)+o(6,7,42,l-14,5,r)+o(7,7,40,12,4,d)+o(8,9,38,6,2,"#4f7273")+i("M11 9H25L20 15H8ZM30 9H36L31 15H25Z","#9cbcb1")+o(7,4,8,3,1,p)+o(39,4,8,3,1,p)+o(0,14,5,7,2,s)+o(49,14,5,7,2,s)+o(5,22,44,l-37,4,d)+o(8,18,38,l-31,4,c)+o(9.5,22,35,l-35,4,r)+o(10,l-17,34,6,1.8,d)+o(13,l-16,28,3,1,"#547271")+o(7,l-10,8,3,1,"#fee0a2")+o(39,l-10,8,3,1,"#fee0a2")+o(21,l-8,12,2,1,"#fff4d3")+a(e?4:3,t=>o(5,25+t*(e?14:11),2.5,e?11:8,1,"#77958f")+o(46,25+t*(e?14:11),2.5,e?11:8,1,"#77958f"))+(e?a(3,t=>o(18,25+t*2.8,18,1.4,.7,s)+o(18,l-27+t*2.8,18,1.4,.7,s)):"")+o(7,l*.5-11,40,24,4,f,'opacity=".92"')+(n?i("M16 1L27-7 38 1Z","#ffe8a5"):"");return'<svg viewBox="0 0 '+b+" "+l+'" aria-hidden="true">'+u+"</svg>"}const L={path:"A",step:0,mode:"blind",compare:false,playing:false};const C={move:false,mech:0,trigger:1,dispatch:false,retry:0,green:0,mask:0,flight:0,scope:false};function q(t,e){const n=y[t],i=n.cap===6?36:27,c=(42-i)/2;const[l,d,p,b]=M[e?"hidden":n.color];return'<svg viewBox="0 0 42 22" aria-hidden="true">'+f(c,1,r(i/2,18,i*.52,1.75,"#4337281f")+o(0,1,i,15,3,l)+o(.7,0,i-1.4,14,2.5,d)+o(1.1,.5,i-2.2,1.1,.55,p)+o(1.3,2.6,i-2.6,6.4,1.2,"#283e3d")+a(n.cap===6?5:4,t=>o(2.1+t*(i-4)/(n.cap===6?5:4),3.4,(i-4)/(n.cap===6?5:4)-.85,4.6,.5,"#96b6ad"))+o(i-11,3.2,4.3,10.6,.4,"#3a5049")+o(i-4,11,3,2,1,"#fff9df")+o(1.6,11,i-15,1.4,.7,"#fff0c8")+a(2,t=>s(t===0?5:i-6,15.8,3.1,"#263733")+s(t===0?5:i-6,15.8,1.3,"#eddfbf"))+(e?s(i/2,8,6,b)+'<text x="'+i/2+'" y="11.8" text-anchor="middle" font-size="11" font-weight="650" fill="#fffdeb">?</text>':""))+"</svg>"}for(const t of n("[data-end]")){t.innerHTML=w[t.dataset.end][5].spots.map(t=>{if(!t)return"<div></div>";const e=y[t[0]];return'<div><div class="bn-unit">'+Q(e.color,e.cap===6,false)+'<span class="bn-cap">'+t[1]+"/"+e.cap+"</span></div></div>"}).join("")}const Z=window.matchMedia("(prefers-reduced-motion: reduce)");const A=()=>b.anim&&!Z.matches;const V=(t,e,n)=>'<svg viewBox="0 0 '+t+" "+e+'" aria-hidden="true">'+n+"</svg>";const S=(t,e,n=0,a="#fff6d7",o=1)=>f(t,e,i("M-6 -1H-11L0-11 11-1H6V10H-6Z",a),"rotate("+n+") scale("+o+")");const E=(t,e,n,a=0,o=1,s=false,r="",i="")=>{const c=Q(n,s,false);const l=c.slice(c.indexOf(">")+1,c.lastIndexOf("</svg>"));const d=s?97:76;const p=r||S(0,0,0,"#fffbdd",.57);return f(t,e,f(-27,-d/2,l)+p,"rotate("+a+") scale("+o+")",i)};function T(t,e,n=false){const i=e?49:35;const[c,l,d,p]=M[n?"hidden":t];return f(-i/2,-14,r(i/2,26,i*.48,2,"#222c2228")+o(0,1,i,22,4,c)+o(.5,1,i-1,20,3.5,l)+o(1,1,i-2,2,1,d)+o(1.5,4,i-3,10,1.8,"#25403b")+a(e?6:4,t=>o(2.5+t*((i-4)/(e?6:4)),5,(i-4)/(e?6:4)-1.2,7,1,"#a3bfb4"))+o(i-14,5,6,16,.7,"#34504d")+o(i-12,6,3,8,1,"#86a59c")+o(2,16,i-18,1.7,.7,"#fdf7d8")+o(i-5,17,4,3,.5,"#fff3be")+a(2,t=>s(t===0?7:i-8,22,4.3,"#273a34")+s(t===0?7:i-8,22,1.95,"#f6e6bf"))+(n?s(i/2,11,9,p)+'<text x="'+i/2+'" y="16" font-size="14" font-family="system-ui" font-weight="700" text-anchor="middle" fill="#fffcdb">?</text>':""))}const N=(t,e,n)=>f(t,e,o(-2,-28,4,29,.6,"#385947")+s(0,-30,11,"#fff7d8")+s(0,-30,9,"#2c634f")+'<text x="0" y="-26" font-family="Georgia" font-size="11" font-weight="700" text-anchor="middle" fill="#fff6e2">'+n+"</text>");const B=i("M-4 -12H4V-4H12V4H4V12H-4V4H-12V-4H-4Z","#cb4b32");const P=(t,e)=>f(t,e,o(-10,-11,20,22,1.4,"#005a43")+o(-7,-7,14,3,.4,"#cbe3b0")+o(-6,0,12,3,.4,"#f7c761"));function Y(t,e,a){n(t).forEach(t=>t.setAttribute("aria-pressed",String(Number(t.dataset[e])===a)))}function j(t){if(A())t.animate([{opacity:.45,transform:"translateY(3px)"},{opacity:1,transform:"translateY(0)"}],{duration:235,easing:"ease-out"})}const O='stroke-dasharray="7 8"';const I=(t,e,n)=>f(t,e,r(3,5,18,17,"#22483944")+s(0,0,18,"#598962")+s(-2,-2,15,"#83a967")+s(-6,-7,8,"#b2c879")+s(5,4,5,"#789957"),"scale("+n+")");function K(t=false){const r=C.move;n("[data-plan]").forEach((e,n)=>{if(t&&n!==1)return;const i=n===1&&r,l=n===2;const d=[132,i?225:155,152][n],p=[258,239,241][n],b=[146,158,67][n];const u=[o(0,0,330,213,0,"#657e72"),o(0,0,330,16,0,"#4d665e"),...[16,315].map(t=>o(t-21,0,42,213,0,"#9db17d")+o(t+(t===16?18:-21),0,5,213,0,"#e9d8ad")),a(6,t=>o(98+t*12,0,7,15,0,"#f4edd0")),...[[12,10,.9],[26,41,1],[10,153,1.12],[17,187,.79],[315,39,1.11],[302,172,.9],[328,201,1.25]].map(t=>I(...t)),c("M52 112H279","#d5dfc5",1.8,O+' opacity=".53"'),c("M132 114V24",i?"#ffef96":"#fff3dc",4,'stroke-dasharray="6 7"'),S(132,27,0,i?"#ffef96":"#fff2d4",.88),c("M"+(d+41)+" 70H284","#fff4d9",2.4,O),S(282,70,90,"#fff2d4",.71),l?S(p,23,0,"#fff2d4",.68):"",E(132,156,"red",0,.95),E(p,b,"aqua",l?0:180,.86),E(d,70,"orange",90,.91,true,"",'data-orange="true"'),!i?c("M115 101h34","#ffdf90",4):"",l?c("M209 55v30","#ffdf90",4):"",i?f(95,51,s(0,0,13,"#fcf6d0")+c("M-6 0l4 5L7 -5","#377950",3)):""].join("");e.innerHTML=V(330,213,u);e.setAttribute("role","img");e.setAttribute("aria-label",l?"青车先挡住橙车，橙车又挡住红车":i?"橙车右移后，红车可以直接从上方离开":"橙车横向挡住红车的出口");if(t&&A())e.querySelector("[data-orange]").animate([{translate:(i?"-70":"70")+"px 0"},{translate:"0 0"}],{duration:380,easing:"ease-in-out"})});const i=e('[data-plan="1"]').parentElement;i.classList.toggle("bn-fault",r);i.querySelector("figcaption b").textContent=r?"重排后出现捷径":"视觉重排";i.querySelector("figcaption span").textContent=r?"原路线依然可行，红车现在也能第一步就走。":"橙车稍向右移，依然挡着红车的出口。";const l=e('[data-extra="move"]');l.setAttribute("aria-pressed",String(r));l.querySelector("span").textContent=r?"移回橙车":"再挪一次橙车"}function G(){const t=[f(40,32,T("red",true))+c("M19 14C32 1 64 4 70 22M70 22l-8 -5M70 22l1-10","var(--spruce)",2.4),i("M7 36l31-9 33 9-30 10Z","#9cba8c")+i("M7 36v6l34 11v-7Z","#5e8261")+i("M41 46l30-10v6l-30 11Z","#397356")+f(39,24,T("aqua",false))+c("M69 12v17m-5-5 5 5 5-5","var(--spruce)",2.2),o(5,35,70,13,6,"#33564f")+a(7,t=>s(12+9.5*t,41,3.3,"#c7d2b2"))+f(39,24,T("orange",true)),f(39,32,T("white",true))+f(26,30,B,"scale(.55)")+o(32,14,14,6,2,"#d64831")+c("M39 8V3M27 12l-4-4m28 4 4-4","#d78731",2.3)];n("[data-mech] i").forEach((e,n)=>e.innerHTML=V(80,55,t[n]))}const z=[{heading:"转向发生在哪一步",intro:"普通车的离场也能触发转向时，原先可以直接开出的红车，可能在下一手转向有阻挡的一侧。",lesson:"只摆一辆转向车和一辆可直接开走的普通车，让前后两次朝向都看得清楚。",drill:"再用一辆青车挡住左侧，比较先开黄车与先开红车的区别。",check:"分别复测成功驶出与受阻回退，对照其余转向车的朝向和可用出口。",act:"开出黄车"},{heading:"最后一辆车与下一层",intro:"上层只剩一辆车时，发出它既要占用车位，也会带来新的可选车辆。下层信息出现的时机直接影响下一步。",lesson:"上层只留一辆车，先让玩家完整看到上下层的切换。",drill:"在舱外增加另一辆可选车，比较立即切层和先腾出车位的代价。",check:"核对末车离开、切层动画和下层可点击的先后，检查上层是否还在挡路。",act:"开出上层末车",label:"升降舱 · 上下层切换"},{heading:"一辆离带，后车补位",intro:"停放在运输带上的车辆会随着队列移动。头车离开后，原本靠后的车可以占据新的位置。",lesson:"先留出清楚的出口，只看一辆车离带后其余车辆怎样移动。",drill:"让出口旁出现另一辆车，观察换位前后的路线差异。",check:"检查不同位置的离带轨迹、后车补位以及车辆经过转角时的间距。",act:"开出青车",label:"车辆运输带 · 队列补位"},{heading:"救护车的剩余步数",intro:"本例假设每成功开出一辆普通车就消耗一步。救护车前的阻挡还在，余量却随着其他车辆离场而减少。",lesson:"先让一次成功出车对应一次计数变化，把数字放在救护车旁。",drill:"再增加一辆不挡路的车，让玩家权衡先接乘客还是先为救护车让路。",check:"在余量为 1 时对照成功出车、受阻点击和等待，逐项核实扣减事件。",act:"开出黄车",label:"救护车 · 步数规则示意"}];function R(t=false){const r=C.mech,i=C.dispatch,l=!!(i&&C.trigger),d=z[r];Y("[data-mech]","mech",r);Y("[data-trigger]","trigger",C.trigger);e(".bn-testing").hidden=r!==0;e(".bn-mech-label").hidden=r===0;e(".bn-mech-label").textContent=d.label||"";e(".bn-test-copy h3").textContent=d.heading;e(".bn-test-copy p").textContent=r===0&&!C.trigger?"只有转向车成功驶出，其他转向车才会掉头。开走普通黄车，红车仍朝右，原先的出口也照常可用。":d.intro;n(".bn-test-copy dd").forEach((t,e)=>t.textContent=[d.lesson,d.drill,d.check][e]);const p=e(".bn-stage-art");const b=o(0,0,450,242,0,"#607f74")+a(13,t=>c("M"+t*38+" 0v242","#f6f4d4",.8,'opacity=".11"'))+a(7,t=>c("M0 "+t*38+"h450","#f6f4d4",.8,'opacity=".11"'))+o(0,0,450,9,0,"#dfd6b3")+o(0,233,450,10,0,"#dfd6b3")+a(12,t=>o(40*t,0,20,9,0,"#e8b855")+o(40*t+20,233,20,9,0,"#e8b855"))+I(9,16,1.3)+I(40,9,.8)+I(433,229,1.27)+I(447,188,.88);const u=(t,e)=>c("M"+t+" "+e+"V15","#fdf1cd",2.5,O)+S(t,24,0,"#fff0c1",.81);const m=(t,e,n=true)=>f(t,e,o(-24,-38,48,76,8,"none",'stroke="#dbeacc" stroke-width="1.8" stroke-dasharray="5 5" opacity=".71"')+S(0,0,0,"#ccd8b8",.7),n?"":"rotate(90)");const h=E(262,73,"yellow",0,.91,false,"",'data-mech-car="yes"');let g="",y="";if(r===0){g=u(262,69)+(!i?h:m(262,73))+c("M46 165H412","#d9e5d0",2.5,O)+E(85,159,"aqua",0,1.13,false)+c(l?"M171 164H124":"M294 164H411",l?"#ffb68d":"#f6f4cb",4,'stroke-dasharray="7 6"')+(l?c("M123 145v38","#ffd58b",5)+S(143,164,-90,"#f8bb7e",.82):S(408,164,90,"#fff5d7",.87))+E(229,164,"red",l?-90:90,1.13,true,"",'data-turning="yes"')+f(186,101,c("M-17 19Q-3 -2 21 6M21 6l-9-8M21 6l-11 5","#f7deb1",2.7));y=!i?"红车朝右，出口畅通":l?"红车转向，左侧受阻":"朝向未变，仍能右行"}else if(r===1){const t=o(98,30,255,181,16,"#344d46")+o(102,33,247,166,14,i?"#779986":"#95aa86")+o(115,44,221,144,10,"none",'stroke="#e9efca" stroke-width="2" stroke-dasharray="9 5"')+a(4,t=>s(t%2?337:112,t>1?189:42,4,"#ede4bf"));g=t+f(0,0,i?E(174,117,"red",0,1.1)+E(272,117,"orange",180,1.1):E(224,116,"aqua",0,1.12,true),"",'data-elev="yes"')+f(59,120,a(3,t=>S(0,(t-1)*30,i?180:0,"#ffebba",.86)))+f(391,120,a(3,t=>S(0,(t-1)*30,i?180:0,"#ffebba",.86)));y=i?"下层两辆车露出":"上层还剩一辆车"}else if(r===2){g=o(38,35,374,171,82,"#384e49")+o(47,44,356,153,76,"none",'stroke="#a3b5a4" stroke-width="8" stroke-dasharray="4 8"')+o(99,94,252,52,26,"#728e7c")+c("M183 121h77m-13-9 13 9-13 9","#f2ebc9",3.7)+f(0,0,E(i?318:215,66,"orange",90,.83)+E(i?215:112,66,"red",90,.83),"",'data-belt="yes"')+(i?m(112,66,false):E(318,66,"aqua",90,.83))+a(4,t=>S(122+69*t,176,-90,"#ccd8c4",.8))+S(428,66,90,"#ffecbb",.92);y=i?"橙车补到青车原位":"青车在队首"}else{g=u(262,71)+(i?m(262,73):h)+c("M118 169H395","#f0e8cc",3,O)+E(208,169,"white",90,1.13,true,B)+o(234,140,9,25,2,"#d2422c")+o(234,167,9,24,2,"#358ab0")+E(335,166,"aqua",0,1.08)+c("M291 147v42","#ffca6d",5)+f(77,159,s(0,0,35,"#fff1cc")+s(0,0,29,i?"#af3b25":"#235a46")+'<text font-size="32" font-weight="700" fill="#fff8df" font-family="Georgia,serif" text-anchor="middle" y="11">'+(i?1:2)+"</text>");y=i?"剩 1 步，青车仍挡路":"剩 2 步，青车仍挡路"}p.innerHTML=V(450,242,b+g);p.setAttribute("aria-label",d.heading+"。"+y);e(".bn-scene-act span").textContent=y;e(".bn-scene-act button").textContent=i?"回到出车前":d.act;if(t&&A()){if(r===0&&C.trigger){const t=p.querySelector("[data-turning]");const e=t=>"translate(229px,164px) rotate("+t+"deg) scale(1.13)";t.animate([{transform:e(i?90:-90)},{transform:e(i?-90:90)}],{duration:440,easing:"ease-in-out"})}if(r===2)p.querySelector("[data-belt]").animate([{translate:(i?-103:103)+"px 0"},{translate:"0 0"}],{duration:425,easing:"ease-in-out"});if(r===1)p.querySelector("[data-elev]").animate([{opacity:.1,translate:"0 22px"},{opacity:1,translate:"0 0"}],{duration:400,easing:"ease-out"});if(i&&r!==1){const t=p.querySelector("svg");t.insertAdjacentHTML("beforeend",r===2?E(318,66,"aqua",90,.83):h);const e=t.lastElementChild;e.animate([{translate:"0 0"},{translate:r===2?"180px 0":"0 -160px"}],{duration:330,easing:"ease-in",fill:"forwards"}).onfinish=()=>e.remove()}}}const D=(t,e,n,a=false)=>{if(!t)return"<div></div>";const o=a?"":'<span class="bn-cap">'+n+"/"+e+"</span>";const s=Q(t,e>4,false);return'<div><div class="bn-unit">'+s+o+"</div></div>"};const W=t=>'<div class="bn-end" aria-hidden="true">'+t.map(t=>t?D(t,6,0,true):"<div></div>").join("")+"</div>";function J(){Y("[data-retry]","retry",C.retry);const t=C.retry===1;const n=["pink",null,"pink",null],a=t?[null,null,null,null]:[null,"aqua",null,null];e(".bn-switch-track").innerHTML="<div><strong>第 44 手后</strong>"+W(n)+"</div>"+'<svg class="bn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>'+"<div><strong>第 45 手后</strong>"+W(a)+"</div>";e(".bn-switch-track").setAttribute("aria-label","出车前两辆粉车在站。"+(t?"改发橙车，四个车位全部腾空。":"发碧车，两辆粉车离开，碧车仍占一位。"));e(".bn-retry-result").textContent=t?"橙车接走 10 / 10 组，四位全空，后续可通关。":"碧车只接到 3 / 6 组，留站等客。第 51 手失败。"}function F(){const t=C.green===1;Y("[data-green]","green",C.green);const n=t?10:4;e(".bn-green-seq").innerHTML=t?"离线改选<span>·</span>紫车<span>→</span>粉车":"第 11 局<span>·</span>绿车<span>→</span>紫车<span>→</span>粉车";e(".bn-green-note").textContent=t?"沿用前 33 手，先让紫车和粉车出场。长车显色时，绿色乘客恰好够它坐满。":"紫车和粉车开出后，问号长车在第 36 手显色。它需要十组乘客，此时只剩四组。";e(".bn-capacity-label b").textContent=n+" / 10 组";const l=e(".bn-green-bus");l.setAttribute("aria-label","十组座位，当前有"+n+"组绿色乘客可供长车使用");const d=[r(246,147,222,9,"#2539231d"),c("M7 146H478","#a59e83",1.7),i("M8 145q4-21 17-18q-2-17 18-14q12-19 24 8Q88 118 90 146Z","#95ad77"),N(34,132,"34"),c("M25 145v-21m0 12-9-7m9 2 9-11","#4b7652",2),i("M363 146q0-22 27-17q11-14 20-4Q414 109 446 116Q476 110 477 146Z","#7c995d"),o(52,32,401,101,17,"#214837"),o(49,28,401,101,15,"#2c7754"),i("M49 48Q49 26 66 26H428Q450 26 450 48Z","#529868")+o(93,19,72,9,3,"#b4b499")+o(339,23,33,5,1,"#788d6f"),o(56,41,390,53,6,"#1b3d32"),o(51,91,398,6,0,"#ffebb5"),...[108,390].map(t=>s(t,127,21,"#233d37")+s(t,127,14,"#475850")+s(t,127,9.8,"#efdfb7")+s(t,127,4,"#567366")),o(50,111,11,10,2,"#ff9f61")+o(437,106,13,8,1,"#fff7bf"),o(397,46,24,69,1,"#193b34")+o(400,48,8,60,1,"#709a89")+o(411,48,8,60,1,"#709a89"),o(425,46,18,39,1,"#97b7a0")+c("M444 62h12v16","#354942",3)+o(453,71,8,16,2,"#315346"),o(185,102,107,8,4,"#4f9061")+a(5,t=>o(59+5*t,101,3,14,.5,"#215641")),a(10,t=>{const e=t<n;return f(61+t*33.4,46,o(0,0,30.3,39,2.3,e?"#ffedc4":"#759987")+(e?s(15,12.4,7.1,"#2e794b")+i("M3 38V32Q3 21 15 21Q27 21 27 32V38Z","#338356")+i("M4 35Q4 25 13 24Q7 27 7 35Z","#73ac68"):c("M9 22h12","#c0d0b2",2.7)))}),f(150,6,a(3,t=>c("M"+10*t+" 5h6","#aaa68b",1.5)),"",'opacity=".6"')];l.innerHTML=V(490,161,d.join(""))}function U(){const t=[[8,37,49,"失败"],[11,36,46,"失败"],[14,36,45,"重开"]];e(".bn-lines").innerHTML=t.map(([t,e,n,a])=>'<div class="bn-rail-row"><strong>第 '+t+" 局</strong><span>第 34 手</span><span>第 "+e+" 手</span><span>"+n+" 手"+a+"<small>又走了 "+(n-34)+" 手</small></span></div>").join("")}const X=[[false,2,6,1,0],[true,2,6,1,0],[false,1,3,1,0],[true,1,3,1,0],[false,2,6,3,2],[true,2,6,3,2],[false,1,3,3,2],[true,1,3,3,2]];function $(){n("[data-bit]").forEach(t=>t.setAttribute("aria-checked",String(!!(C.mask&Number(t.dataset.bit)))));const[t,a,o,s,r]=X[C.mask];const i=t?"长车显色":"长车隐藏",l=o===6;const d=V(70,38,f(35,20,T("green",true,!t),"scale(1.32)"));const p=V(70,38,f(35,20,T("green",false),"scale(1.32)")+(l?c("M55 6h9m-4-4 4 4-4 4","var(--green)",1.9):""));const b=V(70,38,c("M4 19H27Q34 19 38 13L45 7H64","var(--green)",2.3)+c("M26 19Q34 19 39 25L45 31H64","var(--green)",2.3)+(r?c("M58 2l6 5-6 5M58 26l6 5-6 5","var(--green)",2.3):c("M59 2l8 10M59 12l8-10M59 26l8 10M59 36l8-10","var(--ginger)",2.5)));const u=(t,e,n)=>"<div>"+t+"<b>"+e+"</b><small>"+n+"</small></div>";e(".bn-lab-name").textContent=(C.mask===0?"原型":C.mask===7?"三项同时调整":"试改副本")+"　·　第 34 手有 "+s+" / 3 种选择保留胜路";e(".bn-lab-seq").innerHTML=u(d,i,"选择之前")+u(p,o+" / 6 组",l?"满载 · 余 2 位":"等客 · 余 1 位")+u(b,r+" / 5 辆","后续可补救");const m=t?"先看得到两辆绿车。":"长车仍是问号。";let h;if(r)h=l?"绿车照样满载，代价依然不明显。接着派紫车、粉车后，五辆车中有两辆能保住胜路。":"绿车留站等客，马上能看出占位的代价。接着派紫车、粉车后，可选蓝车或红车补救。";else h=l?"绿车坐满离站，车位没有减少。接着派紫车、粉车后，五辆候选车都救不回这一局。":"绿车还差三组，立即占去一位。代价提前出现，但此后五种选择仍然都无法通关。";e(".bn-lab-explain").textContent=m+h;e(".bn-lab-seq").setAttribute("aria-label",i+"，绿车接走"+o+"组，余"+a+"个车位，后续五种选择中有"+r+"种能接回通关。")}function _(){e(".bn-plane").innerHTML=V(330,189,s(209,83,64,"#efcc79")+i("M73 66Q75 53 91 52Q102 29 130 48Q145 47 150 66Z","#fff9e7",'opacity=".83"')+i("M222 128Q226 111 248 114Q265 86 289 110Q310 108 319 128Z","#fff6dd",'opacity=".9"')+c("M35 141C101 186 165 123 127 101C89 78 79 143 135 143Q187 140 214 75","#ba683d",2.5,'stroke-dasharray="6 7"')+i("M150 62L288 13 222 115 206 84 197 110 187 81Z","#774729",'opacity=".17" transform="translate(1 6)"')+i("M146 63L287 11 221 114 196 82Z","#fffdf0",'stroke="#b8975b" stroke-width="1"')+i("M146 63L287 11 184 79Z","#fae5ae")+i("M184 79L287 11 197 82 191 109Z","#bd7345")+i("M197 82L191 109 208 95Z","#9f5434")+s(35,140,25,"#b77745")+s(208,149,29,"#285a4a")+'<g text-anchor="middle" font-family="Georgia,serif" font-size="21" font-weight="700" fill="#fff6d9"><text x="35" y="147">D4</text><text x="208" y="156">D3</text></g>');n("[data-flight] i").forEach((t,e)=>t.innerHTML=V(72,37,f(36,19,T(["orange","yellow","aqua","red"][e],false),"scale(1.28)")))}function tt(t=false){const n=C.flight;Y("[data-flight]","flight",n);const a=n===3;const o=e(".bn-pace-bays");const s=t&&A();const r=s&&n>0;o.innerHTML=D(a&&!s?null:"orange",4,0)+D("orange",6,0)+D("orange",4,0)+D(r?["","yellow","aqua","red"][n]:null,4,4);o.setAttribute("aria-label","第 "+(35+n)+" 手后有"+(a?"两辆橙车在等客，还空着两位。":"三辆橙车在等客，还空着一位。"));e(".bn-bay-log span:first-child").textContent=["橙车进站等客","黄车满载离站","碧车满载离站","红车、橙车离站"][n];e(".bn-bay-log span:last-child").textContent="第 "+(35+n)+" 手后余 "+(a?2:1)+" 位";if(s){const t=o.children[0].firstElementChild;if(n===0)t.animate([{translate:"0 135%"},{translate:"0 0"}],{duration:420,easing:"ease-out"});if(r){const e=o.children[3].firstElementChild;e.animate([{translate:"0 145%",offset:0,easing:"ease-out"},{translate:"0 0",offset:.26},{translate:"0 0",offset:.72,easing:"ease-in"},{translate:"0 -145%",offset:1}],{duration:1290,fill:"forwards"}).onfinish=()=>e.remove();if(a){const e=t.querySelector(".bn-cap");const n=t.animate([{filter:"brightness(1)"},{filter:"brightness(1.2)"},{filter:"brightness(1)"}],{duration:390,delay:425});n.onfinish=()=>e.textContent="4/4";t.animate([{translate:"0 0"},{translate:"0 -145%"}],{duration:360,delay:1300,easing:"ease-in",fill:"forwards"}).onfinish=()=>t.remove()}}}const i=[["先借一个车位","眼前没有橙色乘客，仍然先送橙车进站。它让出了一条通往黄车的路。"],["用最后一位接黄车","站台上有 18 组黄色乘客。黄车接走四组，马上腾出车位。刚开的出口又放出一辆碧车。"],["同一个空位再用一次","四组碧色乘客刚好坐满一辆车。碧车离站后，红车有了出口，也有了进站的位置。"],["等客的橙车也走了","红车接走四组乘客，补进来的四组橙色乘客，正好坐满第 35 手派出的那辆车。站里重新空出两位。"]];e(".bn-pace-reading b").textContent=i[n][0];e(".bn-pace-reading p").textContent=i[n][1]}function et(){K();R();J();F();$();tt();e(".bn-evidence").open=C.scope}const nt=()=>v[L.path];const at=()=>w[L.path][L.step];const ot=()=>L.mode==="review"||nt().slice(0,L.step).includes("K");const st=()=>nt()[L.step];const rt=m.parentElement;let it=[];const ct=(t,e)=>it.push(setTimeout(e,t));const ft=()=>{it.forEach(t=>clearTimeout(t));it=[];n("[data-people] svg").forEach(t=>t.getAnimations().forEach(t=>t.cancel()))};const lt=(t,e)=>({key:t[0],taken:Number(t[1]),dest:e});const dt=(t,e)=>({key:t,taken:y[t].cap,dest:e});const pt=t=>t.dest===undefined?[y[t.key].x,y[t.key].y]:[g[t.dest],68];const bt=(t,e)=>{const[n,a]=pt(t),o=y[t.key].cap===6?97:76;e.style.left=(n-27)/5+"%";e.style.top=(a-o/2)/3.93+"%";e.style.height=o/3.93+"%"};const ut=(t,e=false,n=false)=>{const a=document.createElement("div");const o=y[t.key];a.className="bn-unit";a.dataset.car=t.key;const s=e?"?":t.dest===undefined?o.cap:t.taken+"/"+o.cap;a.innerHTML=Q(e?"hidden":o.color,o.cap===6,n)+'<span class="bn-cap'+(e?" bn-question":"")+'">'+s+"</span>";if(n){a.style.filter="drop-shadow(0 0 2px #fff1b5) drop-shadow(0 0 3px #ffec9e)";const t=document.createElement("button");t.type="button";t.className="bn-dispatch";t.setAttribute("aria-label","发出"+o.name);t.dataset.act="dispatch";a.append(t)}bt(t,a);m.append(a);return a};function mt(t=false){ft();const a=at(),o=L.step,s=nt().slice(0,o),r=s.at(-1);const i=w[L.path][o-1];const c=t&&i&&A()&&rt.clientWidth>0;const f=a.spots.filter(t=>t===null).length;const l=!ot();m.replaceChildren();m.setAttribute("aria-label","站内依次为"+a.spots.map(t=>t?y[t[0]].name+"已载"+Number(t[1])+"组，共"+y[t[0]].cap+"组":"空位").join("、")+"。"+(l?"右侧短车颜色尚未揭晓。":""));const d=t=>{e("[data-slots]").textContent=t};const p=t=>{e("[data-count]").textContent=t;e("[data-people]").classList.toggle("bn-none",t===0)};d(c?i.spots.filter(t=>t===null).length:f);p(c?i.red:a.red);if(c){ct(360,()=>d(f-(a.out?.length||0)));if(a.red!==i.red)ct(545,()=>p(a.red));if(a.out)a.out.forEach((t,e)=>ct(1030+e*270,()=>d(f-a.out.length+1+e)))}e(".bn-hint").textContent=L.mode==="review"?"复盘时提前显示车色":o===0?"点击高亮的巴士出车":l?"问号车解锁后显色":"短车已显色";if(c&&i.red!==a.red){n("[data-people] svg").forEach((t,e)=>t.animate([{transform:"translateY(0)",opacity:1},{transform:"translateY(10px)",opacity:0},{transform:"translateY(0)",opacity:.2}],{delay:290+e*47,duration:340,fill:"backwards"}))}const b=t=>{const e=document.createElement("span");e.className="bn-park";e.textContent="P";e.style.left=g[t]/5+"%";e.style.top="17.2%";m.append(e)};const u={};for(let t=0;t<4;t++){const e=a.spots[t];if(!e)b(t);else u[e[0]]=ut(lt(e,t))}for(const t of["L","Q","O","K","S"]){if(s.includes(t))continue;const e=ut({key:t},t==="S"&&l,st()===t);if(c&&t==="S"&&r==="K"&&L.mode==="blind"){const n=ut({key:t},true,false);n.setAttribute("aria-hidden","true");const a=n.animate([{opacity:1},{opacity:0}],{delay:245,duration:265,fill:"forwards"});a.onfinish=()=>n.remove();e.animate([{transform:"scale(.91)"},{transform:"scale(1.04)"},{transform:"scale(1)"}],{delay:230,duration:390})}}if(o===5){const t=L.path==="A";const e=document.createElement("div");e.className="bn-finish"+(t?" bn-stuck":"");e.innerHTML="<strong>"+(t?"满位，无法再出车":"留有一位，后续可通关")+"</strong>"+'<button class="bn-control" type="button" data-path="'+(t?"B":"A")+'"><svg class="bn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17l-4-4m5 12H4l4 4"/></svg>看路线 '+(t?"B":"A")+" 的结果</button>";m.append(e);if(c)e.animate([{opacity:0,transform:"translateY(4px)"},{opacity:1,transform:"translateY(0)"}],{delay:465,duration:160,fill:"backwards"})}if(c){const t=i.spots.indexOf(null),e=g[t],n=y[r];const o=rt.clientWidth/500;const s=u[r]||ut(dt(r,t));s.style.zIndex="4";const c=(n.x-e)*o,f=(n.y-68)*o;const l=[{transform:"translate("+c+"px,"+f+"px)",offset:0},{transform:"translate("+c+"px,"+Math.min(95*o,f*.62)+"px)",offset:.37},{transform:"translate("+.35*c+"px,"+84*o+"px) rotate("+Math.sign(c)*-13+"deg)",offset:.62},{transform:"translate(0,0)",offset:1}];s.animate(l,{duration:490,easing:"ease-in-out",fill:"backwards"});const d=s.querySelector("span");d.animate([{opacity:.05},{opacity:1}],{delay:375,duration:110,fill:"backwards"});if(a.out){a.out.forEach((t,e)=>{const n=i.spots.findIndex(e=>e&&e[0]===t);const a=t===r?s:ut(dt(t,n));a.setAttribute("aria-hidden","true");if(t!==r){const t=a.querySelector("span");t.textContent="4/6";a.animate([{transform:"translateY(0)"},{transform:"translateY(2px)"},{transform:"translateY(0)"}],{delay:655,duration:210});const e=document.createElement("span");e.className="bn-cap";e.textContent="6/6";e.animate([{opacity:0},{opacity:1}],{delay:650,duration:75,fill:"backwards"});t.animate([{opacity:1},{opacity:0}],{delay:650,duration:75,fill:"forwards"});a.append(e)}const c=a.animate([{translate:"0 0"},{translate:"0 -"+131*o+"px"}],{delay:775+e*270,duration:385,easing:"ease-in",fill:"forwards"});c.onfinish=()=>a.remove()})}}}const ht=e(".bn-steps");ht.innerHTML=a(6,t=>'<button class="bn-control" type="button" data-step="'+t+'" aria-label="'+(t===0?"回到起点":"第 "+t+" 步")+'"><span>'+(t||"起点")+"</span></button>");const gt=e('[data-act="play"]');const yt=e('[data-act="prev"]'),Mt=e('[data-act="next"]');let vt;const xt=()=>{clearTimeout(vt);L.playing=false};function wt(){const t=L.step===5,e=L.playing;gt.querySelector("span").textContent=e?"暂停":t?"重播路线":L.step?"继续播放":"播放路线";gt.querySelector("svg").innerHTML=e?o(5,4,4,16,1.3,"currentColor")+o(15,4,4,16,1.3,"currentColor"):t?c("M3 10a9 9 0 1 1 1.2 7M3 4v6h6","currentColor",2):i("M6 4 20 12 6 20Z","currentColor");yt.disabled=L.step===0;Mt.disabled=t;n("[data-step]").forEach(t=>{const e=Number(t.dataset.step);t.toggleAttribute("data-done",e<L.step);if(e===L.step)t.setAttribute("aria-current","step");else t.removeAttribute("aria-current")});ht.style.setProperty("--progress",L.step*20+"%")}const kt=t=>n(".bn-choices [data-"+t+"],.bn-mode [data-"+t+"]").forEach(e=>e.setAttribute("aria-pressed",String(e.dataset[t]===L[t])));const Ht=()=>{e("#bn-outcomes").hidden=!L.compare;e(".bn-analysis").setAttribute("aria-expanded",String(L.compare))};function Qt(t=false){Ht();kt("path");kt("mode");const a=L.step,o=L.path;const s=k[o][a];const r=a===0?"第 26 手前":"第 "+(a+25)+" 手";const i=a===0?"起始局面":y[nt()[a-1]].name+"进站";e(".bn-moment").textContent=r+"　/　"+i;e(".bn-note h3").textContent=s[0];e(".bn-note p").textContent=L.mode==="review"&&!nt().slice(0,a).includes("K")&&a===0?"右后方的短车恰好能坐下四组红色乘客。实际出车时，要等橙色长车开走才能看清短车的颜色。":s[1];if(a===5)e(".bn-moment").textContent=r+"　/　"+(o==="A"?"车位占满":"仍可继续");if(L.mode==="review"&&a>0&&nt()[a-1]==="K"){e(".bn-note h3").textContent="红色短车有了出口"}n("[data-step]").slice(1).forEach((t,e)=>{const n=nt()[e],a=n==="S"&&!ot();const o=t.querySelector("svg");if(o)o.remove();t.insertAdjacentHTML("afterbegin",q(n,a));t.setAttribute("aria-label","第 "+(e+1)+" 步，"+(a?"问号短车":y[n].name))});wt();mt(t)}function Lt(){const t=e(".bn-sim");const n=t.getBoundingClientRect();const a=e(".yx-head");const o=getComputedStyle(a).position==="sticky"?a.offsetHeight:0;const s=window.innerHeight-o-20;if(n.height<=s+1){if(n.top<o+8||n.bottom>window.innerHeight-8)t.scrollIntoView({block:"nearest",behavior:A()?"smooth":"instant"})}else{const t=e(".bn-board").getBoundingClientRect();const a=e(".bn-playback").getBoundingClientRect().bottom;if(a-t.top<=s&&n.height<window.innerHeight+180&&(t.top<o+6||n.bottom>window.innerHeight-6)){const e=t.top-o-9;if(Math.abs(e)>5)window.scrollBy({top:e,behavior:A()?"smooth":"instant"})}}}function Ct(t){const e=L.step;xt();L.step=Math.max(0,Math.min(5,t));Qt(e+1===L.step);Lt()}function qt(){if(!L.playing)return;L.step=Math.min(L.step+1,5);if(L.step===5)xt();Qt(true);if(L.playing)vt=setTimeout(qt,L.step===4?3350:2800)}document.addEventListener("portfolio:chapter",()=>{if(L.playing){xt();wt()}});e(".bn-evidence").addEventListener("toggle",t=>{if(t.target.open!==C.scope){if(L.playing){xt();wt()}C.scope=t.target.open}});t.addEventListener("click",n=>{const a=n.target.closest("button");if(!a||a.disabled||!t.contains(a))return;const o=a.dataset;if(o.go==="demo"){window.folioJourney?.go("#bn-demo");return}if(a.matches(".bn-analysis")){L.compare=!L.compare;if(L.playing){xt();wt()}Ht();if(L.compare)e("#bn-outcomes").scrollIntoView({behavior:A()?"smooth":"instant",block:"nearest"});return}if(o.extra||o.mech!==undefined||o.trigger!==undefined||o.retry!==undefined||o.green!==undefined||o.bit||o.flight!==undefined){if(L.playing){xt();wt()}if(o.extra==="move"){C.move=!C.move;K(true)}if(o.mech!==undefined&&C.mech!==Number(o.mech)){C.mech=Number(o.mech);C.dispatch=false;R();j(e(".bn-stage-art"))}if(o.trigger!==undefined){C.trigger=Number(o.trigger);R();j(e(".bn-stage-art"))}if(o.extra==="moveMech"){C.dispatch=!C.dispatch;R(true)}if(o.retry!==undefined){C.retry=Number(o.retry);J();j(e(".bn-switch-track"))}if(o.green!==undefined){C.green=Number(o.green);F();j(e(".bn-green-bus"))}if(o.bit){C.mask^=Number(o.bit);$();j(e(".bn-lab-seq"))}if(o.flight!==undefined){C.flight=Number(o.flight);tt(true);j(e(".bn-pace-reading>div:last-child"))}return}if(o.step!==undefined){Ct(Number(o.step));return}if(o.mode||o.path){xt();if(o.mode)L.mode=o.mode;if(o.path)L.path=o.path;Qt();if(o.path)Lt();return}if(o.act==="prev")Ct(L.step-1);if(o.act==="next"||o.act==="dispatch"){Ct(L.step+1);if(o.act==="dispatch"&&n.detail===0)(e('[data-act="dispatch"]')||gt).focus({preventScroll:true})}if(o.act==="play"){if(L.playing){xt();wt()}else{L.playing=true;if(L.step===5){L.step=0;Qt();vt=setTimeout(qt,1100)}else qt();Lt()}}});ht.addEventListener("keydown",t=>{const n=t.key;if(!["ArrowLeft","ArrowRight","Home","End"].includes(n))return;t.preventDefault();Ct(n==="Home"?0:n==="End"?5:L.step+(n==="ArrowLeft"?-1:1));e('[data-step="'+L.step+'"]').focus({preventScroll:true})});document.addEventListener("visibilitychange",()=>{if(document.hidden&&L.playing){xt();wt()}});if("IntersectionObserver"in window){const t=new IntersectionObserver(([t])=>{if(!t.isIntersecting&&L.playing){xt();wt()}},{rootMargin:"96px 0px"});t.observe(e(".bn-sim"))}G();U();_();et();Qt();window.folioCase={read:()=>({path:L.path,step:L.step,mode:L.mode,compare:L.compare,...C,scope:e(".bn-evidence").open}),restore(t){xt();if(["A","B"].includes(t.path))L.path=t.path;if(["blind","review"].includes(t.mode))L.mode=t.mode;if(Number.isInteger(t.step)&&t.step>=0&&t.step<=5)L.step=t.step;L.compare=t.compare===true;for(const[e,n]of Object.entries({mech:3,trigger:1,retry:1,green:1,mask:7,flight:3})){if(Number.isInteger(t[e])&&t[e]>=0&&t[e]<=n)C[e]=t[e]}for(const e of["move","dispatch","scope"])C[e]=t[e]===true;et();Qt()}}})()})();</script>
+</body>
+</html>

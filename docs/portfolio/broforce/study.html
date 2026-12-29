@@ -1,0 +1,3388 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>武装原型 · 游戏系统拆解案</title><style>*{box-sizing:border-box}html{--navy:#172733;--red:#ad3923;--paper:#fffef9;--muted:#526470;--orange:#ffc15b;color:var(--navy);font:16px/1.75 "PingFang SC","Hiragino Sans GB","Microsoft Yahei",Arial,sans-serif;background:#e5e9e9}
+body,h1,h2,h3,p,blockquote,ul{margin:0}a{text-decoration:none;color:#016877}a:hover{text-decoration:underline}main{margin-left:315px;padding:22px}aside{position:fixed;inset:0 auto 0 0;width:315px;background:var(--navy);color:white;display:flex;flex-direction:column;padding:24px 16px 0;z-index:5}
+.logo{color:var(--orange);font:900 26px Arial;padding-left:6px;letter-spacing:.04em}.logo small{font:600 15px "PingFang SC";color:white}.tools{margin:18px 3px 0}.tools div{display:flex;align-items:center;margin:10px 0;gap:5px}input{background:white;padding:11px;outline:0;border:0;border-radius:4px;width:100%;font-size:15px}input:focus{outline:2px solid var(--orange)}button{border:none;background:#38515f;color:white;border-radius:3px;cursor:pointer;padding:5px 10px}button:hover{background:#6b3533}#counter{font-size:13px;color:#c6d3d8;flex:1}
+nav{overflow:auto;padding-bottom:40px;scrollbar-width:thin}nav a{display:block;font-size:14px;color:#e3e9e7;padding:6px 7px;line-height:1.4}nav em{font:12px monospace;color:#9fb3c0;margin-right:13px}nav a.active{background:#374b55;box-shadow:inset 3px 0 var(--orange)}.group div{font-size:14px;font-weight:bold;color:var(--orange);margin:16px 5px 6px}mark{background:#ffe180;scroll-margin:100px}mark.current{color:white;background:var(--red)}#mobile{display:none}
+.sheet{background:var(--paper);max-width:930px;margin:0 auto 20px;padding:4% 5%;box-shadow:0 4px 15px #152e3610;position:relative;scroll-margin-top:10px}
+header,footer,.eyebrow,.base{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.08em;font-weight:600}
+header{border-top:4px solid var(--navy);padding-top:10px;color:var(--red)}header span,footer{color:var(--muted)}footer{margin-top:34px;border-top:1px solid #aeb9bc;padding-top:9px}
+.prose h2{font-size:1.82em;line-height:1.35;margin:.86em 0 .74em;letter-spacing:-.02em}.prose h3{font-size:1.15em;color:var(--red);line-height:1.45;margin:1.12em 0 .42em}
+.prose p,.prose ul,.prose ol{margin:.68em 0;text-align:justify}.prose strong{font-weight:700;color:#10212b}ul{padding-left:1.45em}li{margin:.35em 0}li::marker{color:var(--red)}
+blockquote{background:#f7edd9;border-left:4px solid #d89b34;padding:.62em 1em;font-size:.94em;margin-top:1em}blockquote p{margin:0!important}
+table{width:100%;border-collapse:collapse;line-height:1.52;font-size:.91em;margin:1.05em 0;overflow-wrap:anywhere}th,td{padding:.56em .62em;text-align:left;border-bottom:1px solid #d1d9d8}th{background:var(--navy);color:white;font-weight:600}td{vertical-align:top}tr:nth-child(even){background:#eff3f1}td:first-child{font-weight:600;color:#273c47;min-width:5em;max-width:15em}th:first-child{white-space:nowrap}.ch11 td:first-child,.ch07 td:first-child{min-width:2em}.ch11 td:nth-child(2){width:33%}.ch11 td:nth-child(3){width:14%}.ch11 td{padding:.78em .6em}.ch05 td,.ch05 th{padding:.36em .6em}.ch04 h3{border-top:1px solid #d2dbd9;padding-top:.68em;margin-top:.8em}.ch04 h3+p{margin:.4em 0}.ch04 h2+p{color:var(--muted);font-size:.85em}.cite{font-size:.79em;font-weight:600;padding:0 .12em;white-space:nowrap}tr:target{background:#ffe1a2}tr{scroll-margin-top:50px}
+pre{background:#f0f4f3;text-align:center;padding:.6em;margin:1em 0;line-height:1.24;overflow:auto}code{font:1em Menlo,monospace}
+.cover{background:var(--navy);color:#fffdf1;padding:5%}.eyebrow,.base{color:#b5c3ca}.title{margin:6% 0 2%}.title small{font:900 2.1em Arial;letter-spacing:.12em;color:var(--orange)}.title h1{font-size:clamp(56px,7vw,92px);line-height:1.23;letter-spacing:.04em}.title h2{font-size:2em;letter-spacing:.17em;font-weight:500}.cover svg{width:100%;margin:3% 0}.statement{font-size:1.25em;line-height:1.6;font-weight:500}.stats{display:flex;margin:6% 0 7%;border-top:2px solid #85949c;padding-top:3%;font-size:.85em}.stats div{flex:1}.stats b{display:block;color:var(--orange);font:800 2.3em Arial}
+.toc a{display:grid;grid-template-columns:8% 31% 55% 6%;align-items:center;line-height:1.45;padding:1.03em 0;border-top:1px solid #c7d2d1}.toc b{color:var(--red)}.toc span{color:var(--muted);font-size:.85em}.toc em{text-align:right;font-style:normal;font-weight:700}
+@media screen and (max-width:1000px){#mobile{display:block;position:fixed;right:10px;top:9px;z-index:7;padding:10px;background:var(--red)}aside{display:none;width:min(90vw,360px)}body.open aside{display:flex}main{margin:0;padding:0}.sheet{padding:46px 5vw 28px;scroll-margin-top:0}.prose{font-size:15px}.prose h2{font-size:1.55em}header,footer,.eyebrow,.base{font-size:10px}.toc a{grid-template-columns:10% 78% 12%}.toc span{grid-row:2;grid-column:2}table{display:block;overflow-x:auto}td{min-width:8em}th{min-width:6em}.title h2{font-size:1.5em}.stats{font-size:11px}.statement{font-size:1em}pre{text-align:left;font-size:11px}}
+@page{size:A4;margin:0}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}html{background:white;font-size:16px}aside,#mobile{display:none}main{padding:0;margin:0}.sheet{margin:0;padding:15mm 17mm;box-shadow:none;width:210mm;height:296.8mm;break-after:page;overflow:visible}.sheet:last-child{break-after:auto}header{height:9mm}footer,.base{position:absolute;bottom:12mm;left:17mm;right:17mm}footer{height:8mm;margin:0}.prose{font-size:16px;line-height:1.73}.cover{padding-top:18mm}.title{margin:16mm 0 4mm}.title h1{font-size:90px}.cover svg{margin:10mm 0}.stats{margin-top:11mm}.statement{font-size:22px}.index .prose{line-height:1.6}.ch11 .prose{line-height:1.62}tr:target,mark,mark.current{background:inherit;color:inherit}}
+[hidden]{display:none!important}
+.prose p{text-align:left}.ch04 strong{white-space:nowrap}
+#compare{width:100%;font:600 14px "PingFang SC";color:var(--navy);background:var(--orange);padding:9px;margin-bottom:8px}
+dialog{width:min(94vw,925px);max-height:90vh;padding:0 4% 30px;background:var(--paper);color:var(--navy);border:none;border-radius:5px;font-size:15px}
+dialog::backdrop{background:rgba(13,25,33,.78)}body:has(dialog[open]){overflow:hidden}
+dialog .bar{position:sticky;top:0;background:var(--paper);padding:16px 0 12px;display:flex;align-items:center;justify-content:space-between;z-index:1}dialog select,dialog input{font-size:15px;background:white;border:1px solid #a8b4b9;padding:8px;border-radius:3px;min-width:0;width:100%;color:var(--navy)}
+dialog .fields,#versus{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}
+dialog article{padding:15px;background:#eaf0ee;border-top:4px solid #08756f;overflow-wrap:anywhere}dialog article+article{background:#f7eddb;border-color:var(--red)}dialog article p{margin:10px 0}dialog article a{font-weight:700}dialog .caption{color:#536369;font-size:13px}dialog h3{font-size:20px}dialog small{color:#4b5963}
+#roster>div{display:grid;grid-template-columns:1.1fr 1fr auto auto;gap:8px;padding:9px 0;border-bottom:1px solid #d4dedf;align-items:center}#roster span{font-size:12px}#roster a{font-weight:bold;overflow-wrap:anywhere}.ch04 h3{scroll-margin:80px}.ch04 h3:target{background:#ffebbe}
+@media screen and (max-width:620px){dialog{font-size:13px;padding:0 12px 18px}dialog article{padding:8px}dialog h3{font-size:16px}dialog #versus,dialog .fields{gap:6px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#roster>div{grid-template-columns:1fr auto auto}#roster span{display:none}dialog select,dialog input{font-size:13px;padding:5px}}
+@media print{dialog{display:none!important}.ch04 h3:target{background:none}}
+.lab{margin:24px 0 10px;padding:20px 24px;border:1px solid #c8d8cf;background:#f3f6f1;font-size:.95em}.lab h3{margin:0}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}.controls output{float:right;font-weight:bold}.lab input{padding:0;accent-color:#18766a}.bars div{padding:6px 10px;margin:8px 0;background:linear-gradient(90deg,#b0d8ce var(--v),white var(--v));font-weight:600}.bars div+div{background:linear-gradient(90deg,#f8cb82 var(--v),white var(--v))}.bars b{float:right}.lab button{padding:8px 12px}.ranges{width:100%;display:block;margin:.7em 0}.ch02 pre{text-align:left}
+@media print{.lab{display:none!important}}
+@media screen and (max-width:620px){.controls{grid-template-columns:1fr}.lab{padding:16px}}
+th a.cite{color:#ffe0a1;font-size:1em}
+.ch05 .prose td:first-child{min-width:4em}.ch05 .prose th{white-space:nowrap}
+.ch05 .prose table:has(th:nth-child(7)) th{white-space:normal}
+@media screen and (max-width:620px){.ch05 .prose td:first-child{min-width:7em}}
+/* Mobile reading view. The source tables remain intact for print. */
+#lab{scroll-margin-top:54px}
+button.read-columns{display:none}
+@media screen and (max-width:780px){
+ .sheet [id^=ref],.sheet [id^=bro],.sheet mark{scroll-margin-top:56px}
+ .sheet .prose table[data-brief]{display:table;table-layout:fixed}
+ .sheet .prose table[data-brief] :is(td,th){width:auto!important;min-width:0!important;white-space:normal!important}
+ .sheet .prose table[data-brief] :is(td,th):first-child{width:30%!important}
+ .sheet button.read-columns{display:flex;align-items:center;justify-content:center;color:#076865;background:transparent;font:inherit;line-height:1.3;border:1px solid #b7cac7;border-radius:4px;cursor:pointer;min-height:38px;font-size:13px;padding:4px 11px;margin:1.4em 0 .6em auto}
+ .sheet .prose table[data-lines]{display:block;position:relative;overflow:visible;margin-top:0}
+ .sheet .prose table[data-lines] thead{display:block;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;position:absolute;white-space:nowrap}
+ .sheet .prose table[data-lines] tbody,.sheet .prose table[data-lines] tr{display:block}
+ .sheet .prose table[data-lines] tr{background:#f3f6f5;margin:0 0 14px;break-inside:avoid}
+ .sheet .prose table[data-lines] tbody tr td{display:grid;grid-template-columns:29% minmax(0,1fr);gap:10px;text-align:left;min-width:0;max-width:none;width:100%;padding:10px;border:none;border-bottom:1px solid #d9e2e0;line-height:1.56;box-sizing:border-box;font-size:14px;font-weight:400;background:transparent}
+ .sheet .prose table[data-lines] tr td::before{content:attr(data-title);font-size:12px;font-weight:600;color:#3d6669;line-height:1.56;display:block}
+ .sheet .prose table[data-lines] tbody tr td:first-child{font-weight:650;background:#1c3340;color:white;border-bottom:none}
+ .sheet .prose table[data-lines] tr td:first-child::before{color:#c0d9d6}
+ .sheet .prose table[data-lines] tr td:first-child a{color:#f6deb4}
+ .sheet .prose table[data-lines] tbody tr td.long-key{display:block}
+ .sheet .prose table[data-lines] tr td.long-key::before{margin:0 0 3px}
+ .sheet .prose table[data-normal]{max-width:100%;margin-top:0}
+ .sheet .prose table[data-lines] tr td span.field{min-width:0;overflow-wrap:anywhere}
+}
+@media screen and (max-width:480px){
+ .sheet header,.sheet .eyebrow{margin-top:10px}
+ .sheet .prose h2{word-break:normal;overflow-wrap:anywhere}
+ #mobile{padding:9px 13px}
+}
+
+.sheet-ribbon{display:none}
+@media screen and (max-width:1000px){
+ .sheet-ribbon{display:flex;position:sticky;top:0;height:44px;align-items:center;justify-content:space-between;gap:4px;background:#f2f5f3;border-bottom:1px solid #c9d5d3;padding:0 5vw;z-index:8}
+ .sheet-ribbon .pages{display:flex;align-items:center;gap:2px}
+ .sheet-ribbon output{font:600 13px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.01em;color:#324b58;min-width:70px;text-align:center}
+ .sheet-ribbon button{display:inline-flex;align-items:center;justify-content:center;color:var(--navy);background:none;line-height:1.1;padding:0;width:40px;height:40px;font-size:22px}
+ .sheet-ribbon .pages{margin-left:-12px}
+ .sheet-ribbon button:disabled{opacity:.27;cursor:default}
+ .sheet-ribbon #mobile{position:static;display:inline-flex;width:auto;height:34px;border-radius:4px;color:white;background:#a33925;font-size:13px;padding:0 12px}
+ .sheet{padding-top:22px;scroll-margin-top:44px}
+ .sheet header,.sheet .eyebrow{margin-top:0}
+ aside{inset:44px 0 0 0;width:min(100vw,400px);box-shadow:8px 18px 35px #11232a55;padding-top:16px}
+ aside .tools{margin-top:12px}
+ .open .sheet-ribbon button:not(#mobile){visibility:hidden}
+ .open .sheet-ribbon .pages{margin-left:0}
+ .open .sheet-ribbon output{min-width:0}
+ .open .sheet-ribbon .pages button{display:none}
+ .open .sheet-ribbon output::before{content:'当前页　'}
+}
+@media screen and (max-width:350px){
+ .sheet-ribbon output{min-width:61px;font-size:12px}
+ .sheet-ribbon button{width:35px}
+}
+</style><body><button id="mobile">目录 / 搜索</button><aside><a class="logo" href="#p01">BROFORCE <small>拆解案</small></a><div class="tools"><input id="q" type="search" placeholder="搜索全文，如  飞轮、机甲" aria-label="搜索全文"><div><span id="counter">58 个专题</span><button id="prev" aria-label="上一个结果">↑</button><button id="next" aria-label="下一个结果">↓</button><button id="clear">清除</button></div><button id="compare">对照角色　A / B</button></div><nav><a href="#p02">总目录</a><div class="group"><div>01　全局结构</div><a href="#p03"><em>03</em>一枪改写三件事</a><a href="#p04"><em>04</em>从战役地图到一次命中</a><a href="#p05"><em>05</em>系统依赖图与阅读索引</a></div><div class="group"><div>02　操作与战斗</div><a href="#p06"><em>06</em>移动就是瞄准</a><a href="#p07"><em>07</em>同一颗键为什么能做这么多事</a><a href="#p08"><em>08</em>主武器、特殊技与近战的分工</a><a href="#p09"><em>09</em>从伤害数值到击杀门槛</a><a href="#p10"><em>10</em>受击、控制与尸体</a><a href="#p11"><em>11</em>射程实验　隔着几格就该换打法</a></div><div class="group"><div>03　地形与救援</div><a href="#p12"><em>12</em>一块地同时承担五个功能</a><a href="#p13"><em>13</em>爆炸是一条带延迟的事件链</a><a href="#p14"><em>14</em>同一座岗楼的四条路线</a><a href="#p15"><em>15</em>救援、换人和额外生命</a><a href="#p16"><em>16</em>失败的粒度决定了敢不敢冒险</a><a href="#p17"><em>17</em>一段关卡的节奏怎样被打断又恢复</a></div><div class="group"><div>04　角色图鉴</div><a href="#p18"><em>18</em>从水平线到范围控制</a><a href="#p19"><em>19</em>延迟、突进与反冲</a><a href="#p20"><em>20</em>火力准备与特殊移动</a><a href="#p21"><em>21</em>身体数量与攻击方向</a><a href="#p22"><em>22</em>时间、尸体与弹道</a><a href="#p23"><em>23</em>武器也能改变路径</a><a href="#p24"><em>24</em>充能、替身与载具</a><a href="#p25"><em>25</em>Forever 新增六人</a></div><div class="group"><div>05　角色池与资源</div><a href="#p26"><em>26</em>解锁曲线在教玩家什么</a><a href="#p27"><em>27</em>特殊技库存参考　1 至 21</a><a href="#p28"><em>28</em>特殊技库存参考　22 至 41</a><a href="#p29"><em>29</em>同一名角色在六种地形里能做什么</a></div><div class="group"><div>06　敌人、机关与载具</div><a href="#p30"><em>30</em>敌人从什么时候开始危险</a><a href="#p31"><em>31</em>人类阵营的分工</a><a href="#p32"><em>32</em>异形与地狱为何改变打法</a><a href="#p33"><em>33</em>机器、增援与陷阱</a><a href="#p34"><em>34</em>夺取机甲与召唤坦克</a></div><div class="group"><div>07　战役与首领</div><a href="#p35"><em>35</em>战役地图与流程索引</a><a href="#p36"><em>36</em>01 至 03　先学会改变交火角度</a><a href="#p37"><em>37</em>04 至 06　装备的价值跨越遭遇</a><a href="#p38"><em>38</em>07　Megacockter 如何让玩家停火</a><a href="#p39"><em>39</em>08 至 10　拆哪里比打多少更重要</a><a href="#p40"><em>40</em>11 至 14　安全区开始自行消失</a><a href="#p41"><em>41</em>15 与尾声　终战如何连续改换目标</a><a href="#p42"><em>42</em>首领战的胜利条件对照</a></div><div class="group"><div>08　支线与模式</div><a href="#p43"><em>43</em>六个秘密行动与补给循环</a><a href="#p44"><em>44</em>肌肉神殿与两种结局</a><a href="#p45"><em>45</em>同一套规则怎样变成不同模式</a><a href="#p46"><em>46</em>合作里的四种共享成本</a><a href="#p47"><em>47</em>对抗、竞速与 Ironbro 的不同解题方式</a><a href="#p48"><em>48</em>17 项 Steam 成就怎样重新组织玩法</a></div><div class="group"><div>09　视听、叙事与创作</div><a href="#p49"><em>49</em>界面把信息分到哪里</a><a href="#p50"><em>50</em>像素、音乐与夸张暴力的节拍</a><a href="#p51"><em>51</em>叙事怎样藏在规则里</a><a href="#p52"><em>52</em>关卡编辑器揭示的设计层次</a><a href="#p53"><em>53</em>用两次测试看清一关的结构</a><a href="#p54"><em>54</em>从真实修复记录反查系统接口</a></div><div class="group"><div>10　综合复盘</div><a href="#p55"><em>55</em>一次救援如何牵动整局</a><a href="#p56"><em>56</em>如何用实机复核这些判断</a><a href="#p57"><em>57</em>最终判断与证据边界</a></div><div class="group"><div>11　资料索引</div><a href="#p58"><em>58</em>核心资料与战役</a><a href="#p59"><em>59</em>机制、编辑器与合作</a><a href="#p60"><em>60</em>模式、支线与表现</a></div></nav></aside><main><section class="sheet cover" id="p01"><div class="eyebrow">GAME DESIGN　 /　 01 <span>PC　 ·　 FOREVER</span></div><div class="title"><small>BROFORCE</small><h1>武装原型</h1><h2>游戏系统拆解案</h2></div>
+<svg viewBox="0 0 640 246" role="img" aria-label="三条路线分别攀上高台，爆破穿墙和挖地道，通向同一出口">
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="18" height="18" fill="#334552"/></pattern><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffc15b"/></marker></defs>
+<path fill="url(#grid)" d="M0 160H140V80H240V100H300V160H420V60H540V140H640V240H0Z"/>
+<g stroke="#ffc15b" stroke-width="3" stroke-linejoin="round" fill="none" marker-end="url(#tip)"><path d="M20 145H80L140 55H280L340 105L420 35H520L590 120"/><path stroke-dasharray="6 5" d="M80 145H370L420 112H534L590 120"/><path stroke-dasharray="3 5" d="M80 145L130 210H520L590 120"/></g>
+<g fill="#f56143"><rect x="70" y="136" width="18" height="18"/><rect x="583" y="113" width="16" height="16"/></g>
+<g fill="#f8f4e9" font-size="14" font-weight="bold"><text x="172" y="38">01　攀越</text><text x="308" y="135">02　破墙</text><text x="256" y="198">03　下掘</text><text x="564" y="96">撤离</text></g></svg>
+<div class="statement">同一座岗楼，三种进攻方向。<br>换一个人，重新决定第一枪打在哪里。</div>
+<div class="stats"><div><b>41</b>可用角色</div><div><b>15</b>主线区域</div><div><b>10</b>支线挑战</div><div><b>17</b>Steam 成就</div></div>
+<div class="base">独立策划分析　 /　 含完整剧透 <span>版本 1.0　 ·　 2026.12</span></div></section><section class="sheet index" id="p02"><header><b>阅读导航　 /　 CONTENTS</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>目录</h2><p>从第 03 页开始通读，或按问题进入。页码包括封面与本页。网页目录可检索全文、对照角色。第 15 页的网页算例可调参数。</p><div class="toc"><a href="#p03"><b>01</b><strong>全局结构</strong><span>同时影响一关的六种时间尺度</span><em>03</em></a><a href="#p06"><b>02</b><strong>操作与战斗</strong><span>移动、按键语境、武器、伤害和状态</span><em>06</em></a><a href="#p12"><b>03</b><strong>地形与救援</strong><span>空间变化、物件连锁、生命与检查点</span><em>12</em></a><a href="#p18"><b>04</b><strong>角色图鉴</strong><span>按解锁顺序逐人查阅动作与取舍</span><em>18</em></a><a href="#p26"><b>05</b><strong>角色池与资源</strong><span>累计门槛、特殊技库存与资料差异</span><em>26</em></a><a href="#p30"><b>06</b><strong>敌人、机关与载具</strong><span>人类、异形、地狱、机关和驾驶</span><em>30</em></a><a href="#p35"><b>07</b><strong>战役与首领</strong><span>15 个主线区域、尾声与首领战</span><em>35</em></a><a href="#p43"><b>08</b><strong>支线与模式</strong><span>秘密行动、神殿、多人、难度与成就</span><em>43</em></a><a href="#p49"><b>09</b><strong>视听、叙事与创作</strong><span>界面、声音、喜剧和编辑器</span><em>49</em></a><a href="#p55"><b>10</b><strong>综合复盘</strong><span>决策推演、录像复核与设计结论</span><em>55</em></a><a href="#p58"><b>11</b><strong>资料索引</strong><span>35 个外部来源及其适用范围</span><em>58</em></a></div><blockquote>想先抓住全作的设计主线，可先读“一枪改写三件事”，再看“同一座岗楼的四条路线”和“一次救援如何牵动整局”。</blockquote></div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>02　 /　 60</span></footer></section><section class="sheet ch01" id="p03"><header><b>01　 /　 全局结构</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>一枪改写三件事</h2><p><strong>把一座楼打掉半边，火箭兵死了，通往笼子的楼梯也没了，楼上那只原本看不见你的狗却有了直达你的路。</strong> 这是一段推演。它解释了《武装原型》为什么能让一把威力巨大的枪，在下一秒成为玩家最想换掉的东西。</p>
+<h3>三条贯穿全作的判断</h3>
+<p><strong>① 面朝哪里，就得先走到哪里。</strong> 多数常规枪械沿朝向射击。敌人只高一个台阶，玩家就可能需要起跳、凿墙、等敌人靠近，或换一种攻击轨迹。横版平台动作直接参与瞄准，走位同时决定输出角度和挨打概率。</p>
+<p><strong>② 开笼是一次带代价的奖励。</strong> 普通单人战役里，救人通常让你多一次机会，也会换掉当下的角色。笼前有把能隔墙解决炮台的武器时，先打再救，比直冲奖励点更有价值。换到近战后，同一截楼梯会变成需要重新阅读的地形。<a class="cite" href="#ref04">[04]</a><a class="cite" href="#ref05">[05]</a></p>
+<p><strong>③ 能改变地形的东西都在参与关卡设计。</strong> 敌方炮火也能替你开洞。玩家可以破坏预设路线，设计者仍可通过落脚点、补给位置、追击和任务条件控制风险。创意总监 Evan Greenwood 明确谈过团队接受玩家自行挖路的取舍。<a class="cite" href="#ref03">[03]</a></p>
+<h3>本书的边界</h3>
+<p>研究对象为 Free Lives 开发、Devolver Digital 发行的 PC《Broforce》，以 2015 正式版及 2023 年 Forever 内容更新为基准。含结局剧透。独立作品 The Expendabros、模组、早期原型和主机独占差异不计入本篇角色池。<a class="cite" href="#ref01">[01]</a><a class="cite" href="#ref02">[02]</a></p>
+<blockquote>
+<p>读法　方括号编号指向卷末来源。规则来自公开资料，分析和情境推演为本文判断。没有运行客户端、读取源码或逐帧实测。文中“窗口”“状态”等词用于描述可观察行为。攻略有冲突的地方保留差异。</p>
+</blockquote>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>03　 /　 60</span></footer></section><section class="sheet ch01" id="p04"><header><b>01　 /　 全局结构</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>从战役地图到一次命中</h2><p>同一次操作可能同时影响几种时间尺度。想看清游戏的节奏，可以沿着下面的链从外向内走，再沿着失败和奖励的方向返回。</p>
+<p><strong>战役选区 → 区域内关段 → 检查点之间 → 遭遇 → 动作与命中 → 场景重排 → 再选路</strong></p>
+<table>
+<thead>
+<tr>
+<th>范围</th>
+<th>玩家读什么</th>
+<th>解决什么</th>
+<th>下一次还带走什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>档案与长期目标</td>
+<td>角色剪影、解锁进度、成就</td>
+<td>继续推主线还是补救援</td>
+<td>可用角色、已学会的技巧</td>
+</tr>
+<tr>
+<td>世界地图</td>
+<td>可进入目标、威胁提示、支线</td>
+<td>推进区域或挑战特定能力</td>
+<td>区域进度及新增奖励选项</td>
+</tr>
+<tr>
+<td>关段</td>
+<td>开场角色、地形方向、终点</td>
+<td>找一条能把人送走的路</td>
+<td>过关进度，通常重新发牌</td>
+</tr>
+<tr>
+<td>旗到旗</td>
+<td>可救人数、补给、地形缺口</td>
+<td>先保险还是先保武器</td>
+<td>复活位置、当前机会与战场后果</td>
+</tr>
+<tr>
+<td>一次遭遇</td>
+<td>枪口、红桶、头顶重物、退路</td>
+<td>先消灭谁，是否绕行</td>
+<td>警戒、变形后的地面和尸体</td>
+</tr>
+<tr>
+<td>单个动作</td>
+<td>朝向、起跳点、投射轨迹</td>
+<td>何时按、何时松、何时停火</td>
+<td>位置、速度、剩余特殊技</td>
+</tr>
+</tbody></table>
+<h3>正常通关与三种中断</h3>
+<p>常规段落常见顺序为进入、触旗、处理终点头目、登上撤离直升机。途中小兵可以留下。Boss 段、追逐、脚本结算和自定义关另看目标，不能把击杀数当成统一进度条。<a class="cite" href="#ref04">[04]</a><a class="cite" href="#ref08">[08]</a><a class="cite" href="#ref13">[13]</a></p>
+<ul>
+<li><strong>死亡还有机会</strong>　最近有效复活点把玩家送回战场。此时优先看原路是否还通。</li>
+<li><strong>本段机会耗尽</strong>　普通模式回到本关起点或适用的强检查点。此前踩过的小旗不保证保留。<a class="cite" href="#ref09">[09]</a></li>
+<li><strong>Ironbro 名单耗尽</strong>　损失跨关积累，最终影响整次战役。角色池从“可能抽到什么”变成“还剩下谁”。<a class="cite" href="#ref10">[10]</a></li>
+</ul>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>04　 /　 60</span></footer></section><section class="sheet ch01" id="p05"><header><b>01　 /　 全局结构</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>系统依赖图与阅读索引</h2><table>
+<thead>
+<tr>
+<th>系统</th>
+<th>读取的状态</th>
+<th>产生的变化</th>
+<th>最容易漏掉的依赖</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>移动与交互</td>
+<td>地面、墙、朝向、邻近对象</td>
+<td>速度、位置、抓握与投掷</td>
+<td>墙一旦消失，跳跃方案也失效</td>
+</tr>
+<tr>
+<td>武器与伤害</td>
+<td>角色、蓄力、距离、目标类型</td>
+<td>伤害、冲量、状态、残留物</td>
+<td>同一把枪挖土和打车的效率不同</td>
+</tr>
+<tr>
+<td>地形与爆炸</td>
+<td>材料、支撑、可燃物、开放面</td>
+<td>缺口、坠物、新射线</td>
+<td>击杀后仍要躲落物</td>
+</tr>
+<tr>
+<td>救援与复活</td>
+<td>笼、角色池、同伴、旗</td>
+<td>换人、机会、重返战场</td>
+<td>奖励会重写下一步操作</td>
+</tr>
+<tr>
+<td>角色与补给</td>
+<td>当前动作组、特技库存</td>
+<td>临时或持续的例外能力</td>
+<td>同一箱弹药的边际收益不同</td>
+</tr>
+<tr>
+<td>敌人与载具</td>
+<td>可达路径、警觉、武器、驾驶者</td>
+<td>压制、追逐、增援、可夺装备</td>
+<td>打掉载具和夺走载具的收益不同</td>
+</tr>
+<tr>
+<td>关段与首领</td>
+<td>空间、脚本、阶段、弱点</td>
+<td>转场、锁区、目标切换</td>
+<td>有时打脚下比打本体有效</td>
+</tr>
+<tr>
+<td>战役与支线</td>
+<td>区域进度、限定人物、挑战条件</td>
+<td>新遭遇、道具与表现动作</td>
+<td>支线可改变主线工具箱</td>
+</tr>
+<tr>
+<td>多人和对抗</td>
+<td>人数、镜头、存活状态</td>
+<td>救回、协作、干扰或胜负</td>
+<td>同伴的爆炸会改变所有人的路</td>
+</tr>
+<tr>
+<td>视听与界面</td>
+<td>事件密度、方向、危险倒计时</td>
+<td>注意、预警、确认、笑点</td>
+<td>表现越强，越可能丢失角色</td>
+</tr>
+<tr>
+<td>创作与重玩</td>
+<td>地块、对象、触发、通关条件</td>
+<td>关卡、战役、分享与重试</td>
+<td>允许挖路后也要能触发终点</td>
+</tr>
+</tbody></table>
+<h3>一个判断标准</h3>
+<p>把每一行右边的后果接回左边。例如<strong>打断支撑 → 机枪阵地下落 → 原先上层的射线消失 → 下面笼前出现新威胁 → 玩家决定晚点救人</strong>。如果拆解只写到机枪伤害或爆炸半径，便遗漏了真正改变下一次输入的部分。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>05　 /　 60</span></footer></section><section class="sheet ch02" id="p06"><header><b>02　 /　 操作与战斗</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>移动就是瞄准</h2><p><strong>没有自由准星时，把敌人和枪口放在同一高度，本身就是一道题。</strong> 以通用动作名描述，键位以玩家绑定为准。特殊角色会改写部分动作。<a class="cite" href="#ref06">[06]</a><a class="cite" href="#ref16">[16]</a><a class="cite" href="#ref17">[17]</a></p>
+<table>
+<thead>
+<tr>
+<th>动作</th>
+<th>触发与结果</th>
+<th>高手多看一步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>行走、转身</td>
+<td>左右移动决定常规开火方向</td>
+<td>先退到掩体边再反向点射，别把退路打空</td>
+</tr>
+<tr>
+<td>冲刺</td>
+<td>同方向快速双按或用冲刺绑定，提高水平速度</td>
+<td>留助跑区，过窄台时主动刹车</td>
+</tr>
+<tr>
+<td>跳跃</td>
+<td>带着水平速度离地，越过缺口或射线</td>
+<td>上升沿能开枪，下降沿也可能撞上下一排子弹</td>
+</tr>
+<tr>
+<td>贴墙、蹬墙、翻沿</td>
+<td>接触竖面反复借力，到边缘翻上</td>
+<td>翻上去的瞬间从墙后变成暴露，先看对面枪口</td>
+</tr>
+<tr>
+<td>梯子与滑索</td>
+<td>梯子串联楼层，滑索沿线快速穿场</td>
+<td>滑索离开点可早可晚，固定线路有被预判的风险</td>
+</tr>
+<tr>
+<td>蹲下与低姿态</td>
+<td>降低轮廓，部分投掷改为沿地滚出</td>
+<td>越过沙包和滚入脚边是两条不同弹道</td>
+</tr>
+<tr>
+<td>特殊移动</td>
+<td>鞭荡、飞行、反冲、突刺、瞬移</td>
+<td>抵达后先找回程路径，救人可能立刻换掉能力</td>
+</tr>
+</tbody></table>
+<h3>量化一次跨沟</h3>
+<p>社区以“同高、无攀边、跨过多少格空地”替代角色速度。默认人物步跳约过 4 格，冲刺约 6 格。<a class="cite" href="#ref06">[06]</a> 对 5 格沟，普通跳从稳定解变成需要攀边或额外动量的解。若左边起跳台被炸掉两格，原先的冲刺方案也会失效。</p>
+<p><strong>边界</strong>　格数是特定测法下的距离估计，不是每秒速度。高差、碰顶、边缘判定、角色特性和离开滑索时的惯性都会改变结果。观察失败时，先分清是够不到、抓不到，还是落地位置被火力覆盖。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>06　 /　 60</span></footer></section><section class="sheet ch02" id="p07"><header><b>02　 /　 操作与战斗</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>同一颗键为什么能做这么多事</h2><p>近战兼作情境交互。对玩家而言，需要记的是“旁边有什么、自己按多久、此刻是谁”。以下按场景列出可能动作，不推定程序的判定先后。<a class="cite" href="#ref06">[06]</a><a class="cite" href="#ref16">[16]</a><a class="cite" href="#ref23">[23]</a></p>
+<table>
+<thead>
+<tr>
+<th>局面</th>
+<th>输入意图</th>
+<th>结果与代价</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>独自面对薄墙</td>
+<td>短按近战</td>
+<td>刀、拳、镐等削掉局部材料。射程短，通常更能控制洞口</td>
+</tr>
+<tr>
+<td>小兵贴脸</td>
+<td>攻击或长按投掷</td>
+<td>近战直接解决，也可把人扔向第二名敌人；特定角色另有专属动作</td>
+</tr>
+<tr>
+<td>地面留有尸体</td>
+<td>抓取再抛</td>
+<td>把过去一次命中换成下一次击倒，尸体被粉碎后机会消失</td>
+</tr>
+<tr>
+<td>手雷落地</td>
+<td>靠近后打回</td>
+<td>将倒计时中的危险变成反击，赶不上时撤离更稳</td>
+</tr>
+<tr>
+<td>站上可夺机甲</td>
+<td>交互进入</td>
+<td>从脆弱步兵切到大体积载具，改用载具武器与资源</td>
+</tr>
+<tr>
+<td>队友就在面前</td>
+<td>双方配合击掌</td>
+<td>短暂减慢局面，换来观察与配合时间</td>
+</tr>
+<tr>
+<td>身为 The Brofessional</td>
+<td>近战寻找穿越目标</td>
+<td>可越过局部障碍刺杀，不能按通用抓投来规划</td>
+</tr>
+</tbody></table>
+<h3>投掷的完整价值链</h3>
+<p>先看能否搬动，再看落点。小兵撞到另一人时双方受影响，摔倒还会带来短暂失能。把自爆兵砸进敌群，落地又成为一次爆炸。把同样的动作对着厚墙使用，通常得不到挖洞收益。维生素强化投掷后，原本安全的接应位置也要后移。<a class="cite" href="#ref06">[06]</a></p>
+<h3>为什么会误操作</h3>
+<p>刚要把手雷送回去，队友同时靠近，画面又被爆炸遮住。此时玩家很难分清按键晚、目标超出范围、换人后动作不同，还是附近出现了别的交互。复盘时应固定人物和位置，逐个加入对象。仅凭一次录像无法断言游戏的输入优先级。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>07　 /　 60</span></footer></section><section class="sheet ch02" id="p08"><header><b>02　 /　 操作与战斗</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>主武器、特殊技与近战的分工</h2><p>常规主武器和近战可反复使用，主武器仍可能有弹巢、蓄力或起转限制。特殊技多按库存消耗，少数按回收、充能、顺序或状态运作。<a class="cite" href="#ref05">[05]</a><a class="cite" href="#ref06">[06]</a><a class="cite" href="#ref16">[16]</a></p>
+<table>
+<thead>
+<tr>
+<th>攻击轨迹</th>
+<th>适合解决的几何题</th>
+<th>最怕什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>水平直射</td>
+<td>长廊、齐高窗口、从薄墙打出射孔</td>
+<td>台阶高差，第一具尸体或物件挡线</td>
+</tr>
+<tr>
+<td>散射锥</td>
+<td>贴身多目标，跳起擦过不同高度</td>
+<td>远处弹丸分散，误碰边缘油桶</td>
+</tr>
+<tr>
+<td>慢速重弹</td>
+<td>拆掉一层墙、重创固定目标</td>
+<td>先撞近景，飞行途中目标位移</td>
+</tr>
+<tr>
+<td>抛物线</td>
+<td>从低处越墙、往坑里清场</td>
+<td>顶板太低、反弹回自己一侧</td>
+</tr>
+<tr>
+<td>黏附与遥爆</td>
+<td>先布置，等目标走到同一点</td>
+<td>引爆时机、落点被搬走或炸开</td>
+</tr>
+<tr>
+<td>回旋与反弹</td>
+<td>房间转角、回程二次覆盖</td>
+<td>拆墙后失去反射面，回收困难</td>
+</tr>
+<tr>
+<td>追踪与标记</td>
+<td>分散敌人、身处不同楼层的威胁</td>
+<td>瞄准期自身仍需安全位置</td>
+</tr>
+<tr>
+<td>近身弧斩与突进</td>
+<td>利用出手带位移穿过交火区</td>
+<td>终点悬空、撞上自爆目标、招式结束被夹</td>
+</tr>
+<tr>
+<td>范围状态</td>
+<td>让多个敌人暂时无法有效还击</td>
+<td>机器、特殊敌人可能不吃同一种效果</td>
+</tr>
+</tbody></table>
+<h3>一次射击分六步看</h3>
+<p><strong>准备 → 出手 → 传播 → 接触 → 后效 → 恢复。</strong> 机枪的问题可能出在起转。榴弹的问题多在传播。电击的收益往往在目标死后才出现。电锯的危险会一直持续到恢复移动控制。</p>
+<p>遇到“武器打起来很弱”的评价，先记录从敌人进入可见范围到第一次有效命中的时间，再记打完后能否安全离场。把这两项和命中后的伤害拆开，才能解释为什么纸面伤害很高的角色在狭窄关里反而吃亏。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>08　 /　 60</span></footer></section><section class="sheet ch02" id="p09"><header><b>02　 /　 操作与战斗</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>从伤害数值到击杀门槛</h2><p>社区测试把目标分为一般单位、载具和地形三类。视觉上有生命的巨虫也可能更接近第三类。以下是理解门槛的近似样本，来源为普通难度攻略 <a class="cite" href="#ref06">[06]</a>，不能当作 Forever 内部参数表。</p>
+<table>
+<thead>
+<tr>
+<th>样本</th>
+<th align="right">参考耐久</th>
+<th>重要含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>普通兵 / 异形 / 重机枪兵</td>
+<td align="right">2 / 5 / 25</td>
+<td>能一枪打死普通兵的武器，未必能阻止扑来的第二个目标</td>
+</tr>
+<tr>
+<td>卡车 / 火箭坦克</td>
+<td align="right">20 / 40</td>
+<td>对人高伤害未必同样擅长拆车；分段载具另看命中部位</td>
+</tr>
+<tr>
+<td>泥土 / 岩石</td>
+<td align="right">5 / 12</td>
+<td>同距离挖洞，材料改变暴露时间</td>
+</tr>
+<tr>
+<td>Acid Crawler</td>
+<td align="right">150</td>
+<td>攻略归入地形类，须警惕外形与受击规则不一致</td>
+</tr>
+</tbody></table>
+<h3>算例一　Rambro 打近处的墙和人</h3>
+<p>按攻略近身普通命中每发对人约 2、对地形约 1，持续约 10 发/秒。取第一发在零时刻，忽略爆头、无敌间隔、射散、距离变化和目标移动。</p>
+<table>
+<thead>
+<tr>
+<th>目标</th>
+<th align="right">所需发数 = 耐久除以单发伤害后向上取整</th>
+<th align="right">从首发到末发</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>普通兵</td>
+<td align="right">1</td>
+<td align="right">约 0 秒</td>
+</tr>
+<tr>
+<td>重机枪兵</td>
+<td align="right">13</td>
+<td align="right">约 1.2 秒</td>
+</tr>
+<tr>
+<td>泥土单块</td>
+<td align="right">5</td>
+<td align="right">约 0.4 秒</td>
+</tr>
+<tr>
+<td>岩石单块</td>
+<td align="right">12</td>
+<td align="right">约 1.1 秒</td>
+</tr>
+</tbody></table>
+<h3>算例二　为什么远近可能改变打法</h3>
+<p>同份测试给出的 Rambro 远端对人约 1.5。普通兵从理论一发跨到两发，即便差值只有 0.5，也多出一次让敌人开火的机会。Brommando 的近处火箭对人、车、地形的记录分别约 40、21、20。能一下打通岩石，也更容易把原想保留的掩体一并拆掉。</p>
+<blockquote>
+<p>以上是按攻略读数手算的静止目标下限。实战优先看能发出几枪、哪些弹真正命中、洞开后谁先看见谁。切勿拿表中的时间直接推算通关用时。</p>
+</blockquote>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>09　 /　 60</span></footer></section><section class="sheet ch02" id="p10"><header><b>02　 /　 操作与战斗</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>受击、控制与尸体</h2><p><strong>敌人停下来、打偏了、开始逃跑，是三种不同的安全程度。</strong> 当任务只要求抵达出口，控制的收益可能已经够用。<a class="cite" href="#ref06">[06]</a><a class="cite" href="#ref18">[18]</a></p>
+<table>
+<thead>
+<tr>
+<th>效果</th>
+<th>目标出现什么变化</th>
+<th>能利用什么</th>
+<th>遗留风险</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>击退 / 击倒</td>
+<td>位置与站姿改变</td>
+<td>推下悬崖、撞击后排、争取转身时间</td>
+<td>把活敌人送到队友背后</td>
+</tr>
+<tr>
+<td>恐慌</td>
+<td>偏离原来行动、逃离来源</td>
+<td>把敌人赶进陷阱，冲破阵线</td>
+<td>逃跑方向难控，带火者会移动火源</td>
+</tr>
+<tr>
+<td>致盲</td>
+<td>仍可能开火，瞄准受扰</td>
+<td>让敌阵自己承受火力</td>
+<td>近距离爆炸依然危险</td>
+</tr>
+<tr>
+<td>眩晕</td>
+<td>暂时停止行动</td>
+<td>跨过火力线或贴身抢先手</td>
+<td>结束时仍站在原来的射线上</td>
+</tr>
+<tr>
+<td>燃烧</td>
+<td>持续伤害并可能传播</td>
+<td>用移动单位把火带到后方</td>
+<td>灰桶后来才着火，原路返回遇爆</td>
+</tr>
+<tr>
+<td>电击连锁</td>
+<td>满足条件的目标死亡后波及周围</td>
+<td>把密集敌群变成多次范围伤害</td>
+<td>孤立重敌不提供相同收益</td>
+</tr>
+<tr>
+<td>冻结</td>
+<td>暂时固定一片区域的单位</td>
+<td>延迟接敌，重排处理顺序</td>
+<td>控制结束前没有通过就要再战</td>
+</tr>
+</tbody></table>
+<h3>一具尸体还值什么</h3>
+<p><strong>完整倒地</strong>可能保留投掷、猎犬取食、血清复活或连招目标。<strong>断头</strong>会改变部分亡灵的再次起身。<strong>粉碎</strong>常直接删除尸体交互；某些投弹手被粉碎仍会留下手雷。死亡、失去威胁和对象消失是三个时刻。<a class="cite" href="#ref06">[06]</a></p>
+<h3>玩家一侧的例外</h3>
+<p>通常一次有效致命命中就结束当前角色。双人组合可先损失一人，金属形态改变常规受击，全息装置可替换受击后的落点，圣水或蓄能可带来自救。检查“无敌”时要把枪弹、爆炸、压砸、地图下界分开看。Brominator 的金属形态仍能因坠落死亡，甚至有相应成就。<a class="cite" href="#ref05">[05]</a><a class="cite" href="#ref22">[22]</a></p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>10　 /　 60</span></footer></section><section class="sheet ch02" id="p11"><header><b>02　 /　 操作与战斗</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>射程实验　隔着几格就该换打法</h2><p>同一位玩家站在一条水平长廊上，敌人在前面。除了横向距离，先把掩体、高差、移动和爆炸外缘拿掉。下图按社区普通难度估计值 <a class="cite" href="#ref06">[06]</a> 整理，每一格表示主攻大约能覆盖一个地块，不代表有效击杀距离。</p>
+<svg class="ranges" role="img" aria-label="十二种主攻的近似射程，单位为格" viewBox="0 0 665 300"><g transform="translate(0,0)"><text x="2" y="17" font-size="15" fill="#203746">Brade</text><rect x="132" y="2" width="27" height="18" fill="#b84228"/><rect x="162" y="2" width="27" height="18" fill="#e4ece8"/><rect x="192" y="2" width="27" height="18" fill="#e4ece8"/><rect x="222" y="2" width="27" height="18" fill="#e4ece8"/><rect x="252" y="2" width="27" height="18" fill="#e4ece8"/><rect x="282" y="2" width="27" height="18" fill="#e4ece8"/><rect x="312" y="2" width="27" height="18" fill="#e4ece8"/><rect x="342" y="2" width="27" height="18" fill="#e4ece8"/><rect x="372" y="2" width="27" height="18" fill="#e4ece8"/><rect x="402" y="2" width="27" height="18" fill="#e4ece8"/><rect x="432" y="2" width="27" height="18" fill="#e4ece8"/><rect x="462" y="2" width="27" height="18" fill="#e4ece8"/><rect x="492" y="2" width="27" height="18" fill="#e4ece8"/><rect x="522" y="2" width="27" height="18" fill="#e4ece8"/><rect x="552" y="2" width="27" height="18" fill="#e4ece8"/><rect x="582" y="2" width="27" height="18" fill="#e4ece8"/><text font-size="16" fill="#203746" x="621" y="17">1</text></g><g transform="translate(0,25)"><text x="2" y="17" font-size="15" fill="#203746">B. A.</text><rect x="132" y="2" width="27" height="18" fill="#b84228"/><rect x="162" y="2" width="27" height="18" fill="#b84228"/><rect x="192" y="2" width="27" height="18" fill="#b84228"/><rect x="222" y="2" width="27" height="18" fill="#b84228"/><rect x="252" y="2" width="27" height="18" fill="#e4ece8"/><rect x="282" y="2" width="27" height="18" fill="#e4ece8"/><rect x="312" y="2" width="27" height="18" fill="#e4ece8"/><rect x="342" y="2" width="27" height="18" fill="#e4ece8"/><rect x="372" y="2" width="27" height="18" fill="#e4ece8"/><rect x="402" y="2" width="27" height="18" fill="#e4ece8"/><rect x="432" y="2" width="27" height="18" fill="#e4ece8"/><rect x="462" y="2" width="27" height="18" fill="#e4ece8"/><rect x="492" y="2" width="27" height="18" fill="#e4ece8"/><rect x="522" y="2" width="27" height="18" fill="#e4ece8"/><rect x="552" y="2" width="27" height="18" fill="#e4ece8"/><rect x="582" y="2" width="27" height="18" fill="#e4ece8"/><text font-size="16" fill="#203746" x="621" y="17">4</text></g><g transform="translate(0,50)"><text x="2" y="17" font-size="15" fill="#203746">Brodell</text><rect x="132" y="2" width="27" height="18" fill="#b84228"/><rect x="162" y="2" width="27" height="18" fill="#b84228"/><rect x="192" y="2" width="27" height="18" fill="#b84228"/><rect x="222" y="2" width="27" height="18" fill="#b84228"/><rect x="252" y="2" width="27" height="18" fill="#b84228"/><rect x="282" y="2" width="27" height="18" fill="#b84228"/><rect x="312" y="2" width="27" height="18" fill="#e4ece8"/><rect x="342" y="2" width="27" height="18" fill="#e4ece8"/><rect x="372" y="2" width="27" height="18" fill="#e4ece8"/><rect x="402" y="2" width="27" height="18" fill="#e4ece8"/><rect x="432" y="2" width="27" height="18" fill="#e4ece8"/><rect x="462" y="2" width="27" height="18" fill="#e4ece8"/><rect x="492" y="2" width="27" height="18" fill="#e4ece8"/><rect x="522" y="2" width="27" height="18" fill="#e4ece8"/><rect x="552" y="2" width="27" height="18" fill="#e4ece8"/><rect x="582" y="2" width="27" height="18" fill="#e4ece8"/><text font-size="16" fill="#203746" x="621" y="17">6</text></g><g transform="translate(0,75)"><text x="2" y="17" font-size="15" fill="#203746">Bro Hard</text><rect x="132" y="2" width="27" height="18" fill="#b78332"/><rect x="162" y="2" width="27" height="18" fill="#b78332"/><rect x="192" y="2" width="27" height="18" fill="#b78332"/><rect x="222" y="2" width="27" height="18" fill="#b78332"/><rect x="252" y="2" width="27" height="18" fill="#b78332"/><rect x="282" y="2" width="27" height="18" fill="#b78332"/><rect x="312" y="2" width="27" height="18" fill="#b78332"/><rect x="342" y="2" width="27" height="18" fill="#e4ece8"/><rect x="372" y="2" width="27" height="18" fill="#e4ece8"/><rect x="402" y="2" width="27" height="18" fill="#e4ece8"/><rect x="432" y="2" width="27" height="18" fill="#e4ece8"/><rect x="462" y="2" width="27" height="18" fill="#e4ece8"/><rect x="492" y="2" width="27" height="18" fill="#e4ece8"/><rect x="522" y="2" width="27" height="18" fill="#e4ece8"/><rect x="552" y="2" width="27" height="18" fill="#e4ece8"/><rect x="582" y="2" width="27" height="18" fill="#e4ece8"/><text font-size="16" fill="#203746" x="621" y="17">7</text></g><g transform="translate(0,100)"><text x="2" y="17" font-size="15" fill="#203746">Brominator</text><rect x="132" y="2" width="27" height="18" fill="#b78332"/><rect x="162" y="2" width="27" height="18" fill="#b78332"/><rect x="192" y="2" width="27" height="18" fill="#b78332"/><rect x="222" y="2" width="27" height="18" fill="#b78332"/><rect x="252" y="2" width="27" height="18" fill="#b78332"/><rect x="282" y="2" width="27" height="18" fill="#b78332"/><rect x="312" y="2" width="27" height="18" fill="#b78332"/><rect x="342" y="2" width="27" height="18" fill="#b78332"/><rect x="372" y="2" width="27" height="18" fill="#e4ece8"/><rect x="402" y="2" width="27" height="18" fill="#e4ece8"/><rect x="432" y="2" width="27" height="18" fill="#e4ece8"/><rect x="462" y="2" width="27" height="18" fill="#e4ece8"/><rect x="492" y="2" width="27" height="18" fill="#e4ece8"/><rect x="522" y="2" width="27" height="18" fill="#e4ece8"/><rect x="552" y="2" width="27" height="18" fill="#e4ece8"/><rect x="582" y="2" width="27" height="18" fill="#e4ece8"/><text font-size="16" fill="#203746" x="621" y="17">8</text></g><g transform="translate(0,125)"><text x="2" y="17" font-size="15" fill="#203746">Indiana</text><rect x="132" y="2" width="27" height="18" fill="#b78332"/><rect x="162" y="2" width="27" height="18" fill="#b78332"/><rect x="192" y="2" width="27" height="18" fill="#b78332"/><rect x="222" y="2" width="27" height="18" fill="#b78332"/><rect x="252" y="2" width="27" height="18" fill="#b78332"/><rect x="282" y="2" width="27" height="18" fill="#b78332"/><rect x="312" y="2" width="27" height="18" fill="#b78332"/><rect x="342" y="2" width="27" height="18" fill="#b78332"/><rect x="372" y="2" width="27" height="18" fill="#e4ece8"/><rect x="402" y="2" width="27" height="18" fill="#e4ece8"/><rect x="432" y="2" width="27" height="18" fill="#e4ece8"/><rect x="462" y="2" width="27" height="18" fill="#e4ece8"/><rect x="492" y="2" width="27" height="18" fill="#e4ece8"/><rect x="522" y="2" width="27" height="18" fill="#e4ece8"/><rect x="552" y="2" width="27" height="18" fill="#e4ece8"/><rect x="582" y="2" width="27" height="18" fill="#e4ece8"/><text font-size="16" fill="#203746" x="621" y="17">8</text></g><g transform="translate(0,150)"><text x="2" y="17" font-size="15" fill="#203746">Bro in Black</text><rect x="132" y="2" width="27" height="18" fill="#b78332"/><rect x="162" y="2" width="27" height="18" fill="#b78332"/><rect x="192" y="2" width="27" height="18" fill="#b78332"/><rect x="222" y="2" width="27" height="18" fill="#b78332"/><rect x="252" y="2" width="27" height="18" fill="#b78332"/><rect x="282" y="2" width="27" height="18" fill="#b78332"/><rect x="312" y="2" width="27" height="18" fill="#b78332"/><rect x="342" y="2" width="27" height="18" fill="#b78332"/><rect x="372" y="2" width="27" height="18" fill="#b78332"/><rect x="402" y="2" width="27" height="18" fill="#e4ece8"/><rect x="432" y="2" width="27" height="18" fill="#e4ece8"/><rect x="462" y="2" width="27" height="18" fill="#e4ece8"/><rect x="492" y="2" width="27" height="18" fill="#e4ece8"/><rect x="522" y="2" width="27" height="18" fill="#e4ece8"/><rect x="552" y="2" width="27" height="18" fill="#e4ece8"/><rect x="582" y="2" width="27" height="18" fill="#e4ece8"/><text font-size="16" fill="#203746" x="621" y="17">9</text></g><g transform="translate(0,175)"><text x="2" y="17" font-size="15" fill="#203746">Rambro</text><rect x="132" y="2" width="27" height="18" fill="#196955"/><rect x="162" y="2" width="27" height="18" fill="#196955"/><rect x="192" y="2" width="27" height="18" fill="#196955"/><rect x="222" y="2" width="27" height="18" fill="#196955"/><rect x="252" y="2" width="27" height="18" fill="#196955"/><rect x="282" y="2" width="27" height="18" fill="#196955"/><rect x="312" y="2" width="27" height="18" fill="#196955"/><rect x="342" y="2" width="27" height="18" fill="#196955"/><rect x="372" y="2" width="27" height="18" fill="#196955"/><rect x="402" y="2" width="27" height="18" fill="#196955"/><rect x="432" y="2" width="27" height="18" fill="#196955"/><rect x="462" y="2" width="27" height="18" fill="#196955"/><rect x="492" y="2" width="27" height="18" fill="#e4ece8"/><rect x="522" y="2" width="27" height="18" fill="#e4ece8"/><rect x="552" y="2" width="27" height="18" fill="#e4ece8"/><rect x="582" y="2" width="27" height="18" fill="#e4ece8"/><text font-size="16" fill="#203746" x="621" y="17">12</text></g><g transform="translate(0,200)"><text x="2" y="17" font-size="15" fill="#203746">Bro Dredd</text><rect x="132" y="2" width="27" height="18" fill="#196955"/><rect x="162" y="2" width="27" height="18" fill="#196955"/><rect x="192" y="2" width="27" height="18" fill="#196955"/><rect x="222" y="2" width="27" height="18" fill="#196955"/><rect x="252" y="2" width="27" height="18" fill="#196955"/><rect x="282" y="2" width="27" height="18" fill="#196955"/><rect x="312" y="2" width="27" height="18" fill="#196955"/><rect x="342" y="2" width="27" height="18" fill="#196955"/><rect x="372" y="2" width="27" height="18" fill="#196955"/><rect x="402" y="2" width="27" height="18" fill="#196955"/><rect x="432" y="2" width="27" height="18" fill="#196955"/><rect x="462" y="2" width="27" height="18" fill="#196955"/><rect x="492" y="2" width="27" height="18" fill="#e4ece8"/><rect x="522" y="2" width="27" height="18" fill="#e4ece8"/><rect x="552" y="2" width="27" height="18" fill="#e4ece8"/><rect x="582" y="2" width="27" height="18" fill="#e4ece8"/><text font-size="16" fill="#203746" x="621" y="17">12</text></g><g transform="translate(0,225)"><text x="2" y="17" font-size="15" fill="#203746">Brommando</text><rect x="132" y="2" width="27" height="18" fill="#196955"/><rect x="162" y="2" width="27" height="18" fill="#196955"/><rect x="192" y="2" width="27" height="18" fill="#196955"/><rect x="222" y="2" width="27" height="18" fill="#196955"/><rect x="252" y="2" width="27" height="18" fill="#196955"/><rect x="282" y="2" width="27" height="18" fill="#196955"/><rect x="312" y="2" width="27" height="18" fill="#196955"/><rect x="342" y="2" width="27" height="18" fill="#196955"/><rect x="372" y="2" width="27" height="18" fill="#196955"/><rect x="402" y="2" width="27" height="18" fill="#196955"/><rect x="432" y="2" width="27" height="18" fill="#196955"/><rect x="462" y="2" width="27" height="18" fill="#196955"/><rect x="492" y="2" width="27" height="18" fill="#196955"/><rect x="522" y="2" width="27" height="18" fill="#e4ece8"/><rect x="552" y="2" width="27" height="18" fill="#e4ece8"/><rect x="582" y="2" width="27" height="18" fill="#e4ece8"/><text font-size="16" fill="#203746" x="621" y="17">13</text></g><g transform="translate(0,250)"><text x="2" y="17" font-size="15" fill="#203746">Dirty Brorry</text><rect x="132" y="2" width="27" height="18" fill="#196955"/><rect x="162" y="2" width="27" height="18" fill="#196955"/><rect x="192" y="2" width="27" height="18" fill="#196955"/><rect x="222" y="2" width="27" height="18" fill="#196955"/><rect x="252" y="2" width="27" height="18" fill="#196955"/><rect x="282" y="2" width="27" height="18" fill="#196955"/><rect x="312" y="2" width="27" height="18" fill="#196955"/><rect x="342" y="2" width="27" height="18" fill="#196955"/><rect x="372" y="2" width="27" height="18" fill="#196955"/><rect x="402" y="2" width="27" height="18" fill="#196955"/><rect x="432" y="2" width="27" height="18" fill="#196955"/><rect x="462" y="2" width="27" height="18" fill="#196955"/><rect x="492" y="2" width="27" height="18" fill="#196955"/><rect x="522" y="2" width="27" height="18" fill="#196955"/><rect x="552" y="2" width="27" height="18" fill="#196955"/><rect x="582" y="2" width="27" height="18" fill="#e4ece8"/><text font-size="16" fill="#203746" x="621" y="17">15</text></g><g transform="translate(0,275)"><text x="2" y="17" font-size="15" fill="#203746">Burt Brommer</text><rect x="132" y="2" width="27" height="18" fill="#196955"/><rect x="162" y="2" width="27" height="18" fill="#196955"/><rect x="192" y="2" width="27" height="18" fill="#196955"/><rect x="222" y="2" width="27" height="18" fill="#196955"/><rect x="252" y="2" width="27" height="18" fill="#196955"/><rect x="282" y="2" width="27" height="18" fill="#196955"/><rect x="312" y="2" width="27" height="18" fill="#196955"/><rect x="342" y="2" width="27" height="18" fill="#196955"/><rect x="372" y="2" width="27" height="18" fill="#196955"/><rect x="402" y="2" width="27" height="18" fill="#196955"/><rect x="432" y="2" width="27" height="18" fill="#196955"/><rect x="462" y="2" width="27" height="18" fill="#196955"/><rect x="492" y="2" width="27" height="18" fill="#196955"/><rect x="522" y="2" width="27" height="18" fill="#196955"/><rect x="552" y="2" width="27" height="18" fill="#196955"/><rect x="582" y="2" width="27" height="18" fill="#196955"/><text font-size="16" fill="#203746" x="621" y="17">16</text></g></svg>
+<h3>把敌人从第六格移到第九格</h3>
+<p>第六格已经处于 Brodell 常规霰弹的边缘，主要问题是能打中几颗。敌人退到第九格，单靠多按几次已经没有用，必须前移或消耗空袭。Brominator 在第八格内还要支付起转时间，第九格即使提前转好也可能够不到。Bro in Black 勉强够到，但一次反冲就可能把第二枪推出有效范围。</p>
+<h3>加回一层薄墙</h3>
+<p>这时射程排序就失效了。长射程没办法自动绕墙，短射程喷火却可能快速水平开洞。把天花板也放回来，飞轮多出反弹面，鞭子多了移动点。再让目标换成机甲，穿透普通兵的收益又会下降。</p>
+<blockquote>
+<p>比较角色时最好同时记录首发能否触及、接近要付多少时间、第二发还有没有射线。图中只回答第一个问题。</p>
+</blockquote>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>11　 /　 60</span></footer></section><section class="sheet ch03" id="p12"><header><b>03　 /　 地形与救援</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>一块地同时承担五个功能</h2><p>把画面中所有能站立的地方想成点，能跑、跳、爬或乘载具抵达的关系当作线。玩家每次破坏都可能删点、加线，也可能让原本隔绝的敌我双方第一次相遇。这里用图来分析路线，不推断游戏内部寻路算法。<a class="cite" href="#ref03">[03]</a><a class="cite" href="#ref06">[06]</a><a class="cite" href="#ref08">[08]</a></p>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>完好时</th>
+<th>打穿后</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>承重</td>
+<td>支撑人物、桶或武器阵地</td>
+<td>对象可能下落，被砸中的下层先承受结果</td>
+</tr>
+<tr>
+<td>遮挡</td>
+<td>隔开武器与目标</td>
+<td>能从侧面射击，同时暴露自己</td>
+</tr>
+<tr>
+<td>路径</td>
+<td>作桥、起跳台、可抓的墙</td>
+<td>上路断裂，向下的捷径打开</td>
+</tr>
+<tr>
+<td>分群</td>
+<td>把两拨敌人隔开</td>
+<td>原本可以依次解决的敌人同时进入战斗</td>
+</tr>
+<tr>
+<td>保护目标</td>
+<td>让检查点、补给附近有稳定落点</td>
+<td>如果只保留目标，玩家仍可能摸不到它</td>
+</tr>
+</tbody></table>
+<h3>四种材料关系</h3>
+<p><strong>普通土石</strong>可以按厚度估计施工时间。<strong>钢制基础</strong>常放在关键点下，用来维持进度节点。<strong>独立箱桶和坠块</strong>有自己的运动过程，可以先推后打。<strong>会恢复的有机组织</strong>会把挖好的路重新封上，停火本身也有成本。<a class="cite" href="#ref06">[06]</a><a class="cite" href="#ref08">[08]</a><a class="cite" href="#ref10">[10]</a></p>
+<h3>破墙顺序比破坏总量重要</h3>
+<p>从下方往上开洞可能把重物放到头顶；从侧墙底部打掉一块可能让重敌跌进自己的水平射线；在胸口高度削出窄孔可以保留下面的路。三者消耗的地块接近，得到的行动空间完全不同。</p>
+<blockquote>
+<p>判断是不是好洞，先回答三句。洞另一边谁先能开火？脚下还能不能站？如果下一秒换成没有位移技的角色，能不能出来？</p>
+</blockquote>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>12　 /　 60</span></footer></section><section class="sheet ch03" id="p13"><header><b>03　 /　 地形与救援</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>爆炸是一条带延迟的事件链</h2><table>
+<thead>
+<tr>
+<th>物件或来源</th>
+<th>启动条件与反馈</th>
+<th>可利用窗口</th>
+<th>常见误判</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>红色爆桶</td>
+<td>受击迅速大范围爆炸</td>
+<td>开枪前推到边缘，或引敌射击</td>
+<td>把它当成长期掩体</td>
+</tr>
+<tr>
+<td>灰色爆桶</td>
+<td>受损后有延迟，爆炸范围相对较小</td>
+<td>受击后移开，等敌人靠近</td>
+<td>看上一轮爆炸停止就回头</td>
+</tr>
+<tr>
+<td>丙烷罐</td>
+<td>受击或倾倒后沿阀口朝向飞出，稍后爆炸</td>
+<td>看方向、借力、提早离罐</td>
+<td>只看起点，没看飞行终点</td>
+</tr>
+<tr>
+<td>箱子、坠块</td>
+<td>受推、下方支撑消失</td>
+<td>从侧面推动压敌，或制造竖井</td>
+<td>在下层等队友拆楼</td>
+</tr>
+<tr>
+<td>手雷 / 自爆兵</td>
+<td>可见物体逼近，随后引爆</td>
+<td>反投、打退、诱导提前起爆</td>
+<td>只看投弹者，忽略已出手的雷</td>
+</tr>
+<tr>
+<td>增援口</td>
+<td>部分据点可通过破坏下方地块摧毁</td>
+<td>切断持续增援，离开出口方向</td>
+<td>以为拆完立即安全，忽略最后落下的敌人</td>
+</tr>
+</tbody></table>
+<p>资料依据 <a class="cite" href="#ref06">[06]</a><a class="cite" href="#ref17">[17]</a><a class="cite" href="#ref20">[20]</a>。具体延迟受物体类型、火势和版本影响。支撑应按独立对象观察，不假设整张地图遵循统一建筑力学。</p>
+<h3>按因果重看一次死亡</h3>
+<p><strong>先手</strong>　击中右边红桶，爆炸打断上层平台。<br><strong>第一次传递</strong>　箱子掉下压死普通兵，也挡住地面火力。<br><strong>第二次传递</strong>　着火的小兵逃向灰桶，延迟危险转移至原本安全的后方。<br><strong>玩家反应</strong>　看见前方清空，回头取补给，被灰桶炸死。</p>
+<p>这是推演。死亡画面只能说明灰桶完成最后一击。真正能提前改的决定可能是开火前先拿补给，或开火后沿未受波及的上层继续走。若队友在后方，还要提前告知回撤通道已经改变。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>13　 /　 60</span></footer></section><section class="sheet ch03" id="p14"><header><b>03　 /　 地形与救援</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>同一座岗楼的四条路线</h2><p>下面是一张分析示意图，位置只表达相邻、遮挡与高差，不对应某一张原关卡。假设 A 为普通射手，目标是抵达出口 E，途中救人可选。</p>
+<pre><code class="language-text">                       H ─── B ─── E
+                    ┌───────┬───────┐
+           K        │   R   │       │
+     A ─── F ───────┤       │   C   │
+  ━━━━━━━━━━━━━━━━━━┷━━━━━━━┷━━━━━━━┷━━
+          D  · · · · · · · · · ·  ↑
+</code></pre>
+<p>F 检查点　K 可攀外墙　H 重机枪兵　B 红桶　R 普通兵　C 俘虏　D 可挖下层</p>
+<table>
+<thead>
+<tr>
+<th>解法</th>
+<th>操作顺序</th>
+<th>得到什么</th>
+<th>牺牲什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>抢楼顶</td>
+<td>踩旗，沿 K 上爬，趁 H 未开火先手，越过 B</td>
+<td>路径短，楼板保持完整</td>
+<td>上翻慢半拍就撞上扫射，放弃笼子</td>
+</tr>
+<tr>
+<td>拆支撑</td>
+<td>站在侧面削掉 H 的落脚点，等其落地再开火</td>
+<td>把不同高度变成同一水平问题</td>
+<td>落点可能堵住通向 C 的入口</td>
+</tr>
+<tr>
+<td>借爆炸</td>
+<td>先从安全角度打 B，再看楼顶还剩多少</td>
+<td>用一次命中清掉高威胁目标</td>
+<td>右侧平台或回程墙可能消失</td>
+</tr>
+<tr>
+<td>挖地道</td>
+<td>从 D 横挖至 C 下方，开竖口救人再上去</td>
+<td>避开正面火力，多一次机会</td>
+<td>时间长，换到短手后要重新规划出洞</td>
+</tr>
+</tbody></table>
+<h3>用三个改动检验判断</h3>
+<p><strong>把 A 换成 Seth</strong>，天花板和薄墙多了利用价值。<strong>把 C 移到 H 身后</strong>，救援成为正面接战的报酬。<strong>让追击从左侧逼近</strong>，长地道失去时间优势。改动都没有给敌人加血，却足以改变优先路线。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>14　 /　 60</span></footer></section><section class="sheet ch03" id="p15"><header><b>03　 /　 地形与救援</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>救援、换人和额外生命</h2><p>一次普通救援要分开看笼子、俘虏、玩家接触和奖励。远距离打破外壳与实际接到人是两个观察点。笼子旁还在爆炸时，别把已经打碎的铁栏算成到手的生命。<a class="cite" href="#ref04">[04]</a><a class="cite" href="#ref05">[05]</a><a class="cite" href="#ref08">[08]</a></p>
+<p><strong>发现俘虏 → 估算绕行 → 打开囚笼 → 接触救出 → 确认新角色与机会 → 重读当前地形</strong></p>
+<table>
+<thead>
+<tr>
+<th>决策时刻</th>
+<th>有利条件</th>
+<th>先别急的理由</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>看见笼子</td>
+<td>只剩一次机会，路上没有额外暴露</td>
+<td>下层在燃烧，回来要重新爬墙</td>
+</tr>
+<tr>
+<td>接近前</td>
+<td>当前角色的特殊技可以先清场</td>
+<td>范围武器会把回程落点毁掉</td>
+</tr>
+<tr>
+<td>触碰前</td>
+<td>当前角色不适合后续，换人也许改善局面</td>
+<td>当前角色刚好能打到高处弱点</td>
+</tr>
+<tr>
+<td>救出后</td>
+<td>多一次尝试，新动作组可能带来捷径</td>
+<td>按住原开火键可能直接射出一枚火箭</td>
+</tr>
+<tr>
+<td>多人有同伴阵亡</td>
+<td>让等待玩家回到游戏</td>
+<td>同伴回归的落点也需要提前清理</td>
+</tr>
+</tbody></table>
+<h3>算一笔值不值得绕路的账</h3>
+<p>设决策目标是通过下一段。以下概率全为例子。保留现角色直接打，成功率假定 75%。绕路救人有 90% 的机会安全到达。换人后第一次通过率假设 60%，失败后第二次在残余地形上有 50% 的机会通过。为简化，绕路死亡按本段失败。</p>
+<p><strong>救人路线 = 0.90 × (0.60 + 0.40 × 0.50) = 72%。</strong> 这次直接打略优。如果先消耗旧角色的空袭，使安全到笼的概率变为 98%，其余不变，结果为 78.4%，决策翻转。分界在 75% ÷ 80% = 93.75%。</p><div class="lab" id="lab"><h3>自己算一次　/　救援值不值得绕路</h3>
+<p>拖动任意一项，观察哪条路更占优。这些是教学假设，未使用玩家实测数据。</p>
+<div class="controls"></div>
+<div class="bars"><div>直接走<b></b></div><div>绕路救人<b></b></div></div>
+<p class="answer" aria-live="polite"></p>
+<button id="resetlab">还原示例</button> <button id="trylab">试试先用空袭</button></div>
+
+<blockquote>
+<p>算例描述的是条件概率。实战里第一条命会改地图，第二次机会的价值也随之变化。若目标是解锁人物、救回朋友或保住 Ironbro 名单，评价标准还会改变。</p>
+</blockquote>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>15　 /　 60</span></footer></section><section class="sheet ch03" id="p16"><header><b>03　 /　 地形与救援</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>失败的粒度决定了敢不敢冒险</h2><table>
+<thead>
+<tr>
+<th>层次</th>
+<th>保住什么</th>
+<th>还会失去什么</th>
+<th>玩家应当确认</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>角色内自救</td>
+<td>可能保留当前身份和位置</td>
+<td>消耗储能、分身或有效时间</td>
+<td>光环、装置或充能还在不在</td>
+</tr>
+<tr>
+<td>仍有额外生命</td>
+<td>本次推进，以及最近有效旗点的价值</td>
+<td>当前角色、位置和动作节奏</td>
+<td>复活后第一段路是否还连通</td>
+</tr>
+<tr>
+<td>普通关段重来</td>
+<td>已经完成的较早关段</td>
+<td>本次推进和一般小旗的保险</td>
+<td>开场人物变化，旧方案是否合适</td>
+</tr>
+<tr>
+<td>较强检查点</td>
+<td>特定长关的一部分推进</td>
+<td>仍要重打之后的遭遇</td>
+<td>带大型金属设施的旗与小旗有差别</td>
+</tr>
+<tr>
+<td>Ironbro 战役</td>
+<td>幸存名单还能继续承担后果</td>
+<td>死亡角色跨关退出，耗尽结束整次尝试</td>
+<td>还剩多少人、哪些能力无法再获得</td>
+</tr>
+</tbody></table>
+<p>旗点差异见社区说明 <a class="cite" href="#ref09">[09]</a>。Ironbro 的跨关死亡规则见 <a class="cite" href="#ref10">[10]</a>。旗的强度、重新读档、退出游戏、联网掉线是不同问题，不能从一次原地复活推断磁盘存档行为。</p>
+<h3>两种完全不同的失败循环</h3>
+<p><strong>同一轮里再来</strong>　一次失误可能已经打掉炮台、炸通地道，也可能让桥断了。重生后第一件事是看地图现状。前一条命的贡献可以为正，也可以为负。</p>
+<p><strong>整段重打</strong>　玩家记得炮台的位置，但这次手里变成了剑。真正保留下来的经验是“从右下方能接近炮台”，而不是“在这里按三次开火”。随机人物将位置记忆变成条件判断。</p>
+<h3>关卡公平性的底线</h3>
+<p>复活点需要可站、可观察、可离开。若玩家刚出现就面对持续射线，或回程只能由已经牺牲的飞行角色完成，额外生命的实际价值会接近零。检查点位置与其下方的钢结构因此属于同一道题。<a class="cite" href="#ref08">[08]</a></p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>16　 /　 60</span></footer></section><section class="sheet ch03" id="p17"><header><b>03　 /　 地形与救援</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>一段关卡的节奏怎样被打断又恢复</h2><p>下面将检查点之间的推进拆成六拍。它是一条<strong>分析时间线</strong>，没有给玩家规定必须用多少秒，也不要求每关按这个顺序出现。每一拍的结束都靠画面上的变化确认。</p>
+<table>
+<thead>
+<tr>
+<th>拍点</th>
+<th>画面出现的变化</th>
+<th>玩家在做的判断</th>
+<th>会让节奏断掉的原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>进场</td>
+<td>出现角色与第一处可站平台</td>
+<td>我能直接打到谁</td>
+<td>还没读出角色就中弹</td>
+</tr>
+<tr>
+<td>试探</td>
+<td>第一枪改变敌人的行动</td>
+<td>留下还是立即穿过</td>
+<td>看不清是只惊动一人还是整屋</td>
+</tr>
+<tr>
+<td>承诺</td>
+<td>跳离最后一块安全地面</td>
+<td>落地前先处理哪个威胁</td>
+<td>跳跃中地板突然消失</td>
+</tr>
+<tr>
+<td>释放</td>
+<td>爆炸、击退或一整排倒地</td>
+<td>现在能不能通过</td>
+<td>还有一颗延时炸弹藏在烟里</td>
+</tr>
+<tr>
+<td>重新判断</td>
+<td>笼、箱或断口进入视线</td>
+<td>换人还是按原计划走</td>
+<td>奖励让当前动作组改变，旧输入仍按着</td>
+</tr>
+<tr>
+<td>确认</td>
+<td>旗点、升旗、登机或转场</td>
+<td>本段风险已经结束多少</td>
+<td>演出开始和真正脱离危险有时间差</td>
+</tr>
+</tbody></table>
+<h3>三种关段如何重排六拍</h3>
+<p><strong>横向推进</strong>通常让玩家先观察，允许向左退一步。玩家能自己决定首枪什么时候打。消灭眼前枪口后，再靠近笼子，比较容易理解自己的每个决定。</p>
+<p><strong>竖向下落</strong>把承诺放到试探之前。角色跳下去才看见低处的敌人。能减速、滑翔或改变落点的能力价值上升。没有这些能力时，先挖侧孔看下层或诱使敌人提前反应，就能把观察移回起跳之前。</p>
+<p><strong>强制追逐</strong>把重新判断压到移动过程中。若每见一名敌人都停一拍，整体速度就会低于追赶者。此时强武器的定义变成“能否在原有跑动节奏里消除一个直接路障”。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>17　 /　 60</span></footer></section><section class="sheet ch04" id="p18"><header><b>04　 /　 角色图鉴</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>从水平线到范围控制</h2><p>累计救援数按社区更新表 <a class="cite" href="#ref05">[05]</a>，动作参考 <a class="cite" href="#ref06">[06]</a>。姓名后的数字为累计救援门槛。下文的场景和取舍为分析。</p>
+<h3>01　Rambro　／　初始</h3>
+<p>机枪持续平射，贴近易打出致命首发。小刀处理窄口。手雷站立抛出、蹲下滚出。 <strong>取舍</strong>　先用短点射开观察孔，隔墙向低处滚雷。一直按住开火可能把准备借用的桶提前引爆。它教玩家区分可重复火力与越障资源。</p>
+<h3>02　Brommando　／　1</h3>
+<p>主武器火箭正面开洞，特技齐射覆盖更宽，小刀可精修地面。 <strong>取舍</strong>　楼下斜对着重火力时，先拆支撑再处理下落目标。窄桥上改用刀，齐射可能同时删掉前路和退路。单看杀敌数容易高估这一轮收益。</p>
+<h3>03　B. A. Broracus　／　3</h3>
+<p>火焰喷射在近中距离持续覆盖，燃烧弹把火投到更远的位置，头槌处理贴脸。 <strong>取舍</strong>　让追兵进入狭口再扫射，前排恐慌还会改变后排站位。转身前确认带火敌人是否跑向身后的桶。不要拿短焰和长廊尽头的机枪换先手。</p>
+<h3>04　Brodell Walker　／　5</h3>
+<p>霰弹打近身扇面，踢击有击退。特殊技丢出信标，随后空袭从斜上方进入。 <strong>取舍</strong>　先看弹道上方有几层屋顶。厚楼板能替目标吃掉空袭，反过来也能用这轮轰炸造入口。信标落地后再决定躲哪可能太晚。</p>
+<h3>05　Bro Hard　／　8</h3>
+<p>双冲锋枪高频覆盖，枪托近击。闪光弹干扰一群目标。 <strong>取舍</strong>　先闪后冲，观察还有哪些枪在响。打偏的火箭仍能炸到地面。双枪适合在敌群恢复前压过去，远处有必须保住的机关时缩短连射。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>18　 /　 60</span></footer></section><section class="sheet ch04" id="p19"><header><b>04　 /　 角色图鉴</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>延迟、突进与反冲</h2><p>累计救援数按社区更新表 <a class="cite" href="#ref05">[05]</a>，动作参考 <a class="cite" href="#ref06">[06]</a>。姓名后的数字为累计救援门槛。下文的场景和取舍为分析。</p>
+<h3>06　MacBrover　／　11</h3>
+<p>主攻把炸药贴到人或墙上，拳击防身。特殊技用会吸引注意的火鸡炸弹聚敌。 <strong>取舍</strong>　先让人聚到同一楼板，再触发爆炸。冲刺与蹲姿会改变投放距离，近身遇突袭时很难等到延迟结算。把布置点放在下一波敌人的路上。</p>
+<h3>07　Brade　／　15</h3>
+<p>刀斩距离短，跑跳突出。近战键能扔刀，特殊技沿水平方向突进破障并可反弹来弹。 <strong>取舍</strong>　对准一排射手，先确定终点还有地板，再用突进穿线。若只差一个孤立目标，用飞刀保留位移次数。特技结束后的惯性比出手更值得看。</p>
+<h3>08　Bro Dredd　／　20</h3>
+<p>手枪弹道会修正，近战电击。导弹可手动引导绕开正面遮挡。 <strong>取舍</strong>　站在墙后把导弹绕进高窗，让弹体去做原本需要玩家完成的跳跃。发射前清掉背后近敌，操纵期间注意力会离开本体。</p>
+<h3>09　Bro in Black　／　25</h3>
+<p>小型能量枪产生强反冲和局部爆破，近战用刀，记忆装置使敌群暂时失去有效反应。 <strong>取舍</strong>　背抵安全墙可连续输出，背对悬崖时第一枪就可能改变落点。也可反向开枪借力。换人瞬间最该重新确认的就是后方余量。</p>
+<h3>10　Dirty Brorry　／　31</h3>
+<p>左轮威力高且能贯穿，每六发后自动换弹，拳击和燃烧瓶在空档仍有价值。 <strong>取舍</strong>　先数弹巢，再选择何时越过掩体。只剩一发时，可在安全处用掉它并等装填完成。无限总弹量仍会制造周期性的火力真空。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>19　 /　 60</span></footer></section><section class="sheet ch04" id="p20"><header><b>04　 /　 角色图鉴</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>火力准备与特殊移动</h2><p>累计救援数按社区更新表 <a class="cite" href="#ref05">[05]</a>，动作参考 <a class="cite" href="#ref06">[06]</a>。姓名后的数字为累计救援门槛。下文的场景和取舍为分析。</p>
+<h3>11　Brominator　／　37</h3>
+<p>转管机枪需要起转，持续开火带反冲。上勾拳或下砸补近身。金属形态加强承伤和控枪，移动受限。 <strong>取舍</strong>　先过坑再变身，把持续火力留给大型固定目标。提前变身可能连下一处高台都难够到。能顶着弹幕走不代表能在深坑里站住。</p>
+<h3>12　Brobocop　／　46</h3>
+<p>点放短连射，按住蓄出密集火力。近战用数据刺。特殊技移动准星标记，结算时多发追踪。 <strong>取舍</strong>　扫过多个楼层清零散目标，也能反复划过重敌集中火力。按标记时本体的安全由墙和距离保证。准星内的人越多，越容易漏掉身边的狗。</p>
+<h3>13　Indiana Brones　／　56</h3>
+<p>地面鞭击可穿过多个敌人，空中长按抓住上方地形，方向调摆幅和绳长。镐近战，左轮补远程。 <strong>取舍</strong>　同一输入在地面清路，在空中可能改成抓点。先留下一小截上沿再起跳。提前打空天花板会主动删掉最灵活的跨越手段。</p>
+<h3>14　Ash Brolliams　／　65</h3>
+<p>短管霰弹贴身爆发，电锯可以刺或扫。特技进入持续前冲的电锯状态，正面可挡回部分子弹。 <strong>取舍</strong>　看完走廊尽头再启动。狭长敌阵让持续推进发挥最大收益，尽头是断桥时，普通电锯反而更稳。特技主动放弃了随时停步的自由。</p>
+<h3>15　Mr. Anderbro　／　75</h3>
+<p>拳击把敌人变成抛射物，空中有方向机动，另有小刀。特技让进入领域的来弹转向。 <strong>取舍</strong>　对连续射手，等有子弹在途再开屏障。无远程弹体的冲撞、近身敌和地面缺口仍要自己处理。换角度让被打飞的人撞中后排。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>20　 /　 60</span></footer></section><section class="sheet ch04" id="p21"><header><b>04　 /　 角色图鉴</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>身体数量与攻击方向</h2><p>累计救援数按社区更新表 <a class="cite" href="#ref05">[05]</a>，动作参考 <a class="cite" href="#ref06">[06]</a>。姓名后的数字为累计救援门槛。下文的场景和取舍为分析。</p>
+<h3>16　Boondock Bros　／　87</h3>
+<p>一名玩家同时控制两人，双枪交叉覆盖，近战枪托或刀。两人都在时特技叫来父亲，损失一人时用于补回搭档。 <strong>取舍</strong>　阵容完整时释放能先压过危险区，留着则购买一次恢复可能。过窄台要同时观察两个身体，领先者安全时落后者可能仍在弹线上。</p>
+<h3>17　Brochete　／　99</h3>
+<p>投刀可钉飞敌人，近战重拳。特技扇形连续飞刀，方向可以旋转，出招中下落减缓。 <strong>取舍</strong>　面对上下错层的兵，先从最难接近的一端扫起。转向需要时间，别等敌人已经贴到反面才修正。空中展开还能延长选落点的时间。</p>
+<h3>18　Bronan the Brobarian　／　115</h3>
+<p>巨剑可蓄力，强击扩大覆盖并沿地送出冲击，近战勾拳或下砸。特技跃起砸地。 <strong>取舍</strong>　清理同层敌群前先看地面是否连贯。厚重平台让落地冲击很值，薄桥会把胜利换成坠落。蓄力应当在墙后开始。</p>
+<h3>19　Ellen Ripbro　／　132</h3>
+<p>脉冲枪对连续命中敏感，触发电击爆裂后可向周围扩散。小刀补位，特技放出大片火焰。 <strong>取舍</strong>　将射击固定在队伍中部的一人身上，触发后再转向。频繁左右换目标可能比不动打得更慢。对孤立机器应重新判断连锁价值。</p>
+<h3>20　Brocketeer　／　145</h3>
+<p>手枪与火箭拳配合，喷气移动扩展空中停留。特技升空后斜向俯冲，破坏着陆区。 <strong>取舍</strong>　先飞过正面火力，再从上方选角。低天花板会压缩俯冲几何；如果要保住救援平台，普通落地比强制砸下去更好。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>21　 /　 60</span></footer></section><section class="sheet ch04" id="p22"><header><b>04　 /　 角色图鉴</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>时间、尸体与弹道</h2><p>累计救援数按社区更新表 <a class="cite" href="#ref05">[05]</a>，动作参考 <a class="cite" href="#ref06">[06]</a>。姓名后的数字为累计救援门槛。下文的场景和取舍为分析。</p>
+<h3>21　Time Bro　／　160</h3>
+<p>连发步枪与踢击。特殊技拉长反应窗口，可以在同一轮敌方攻击内完成更多动作。 <strong>取舍</strong>　手雷即将落地、枪口刚举起时开，比清场后开更划算。先确定停下来的时间要用来去哪。慢动作结束，仍在途中飞行的威胁会继续结算。</p>
+<h3>22　Broniversal Soldier　／　175</h3>
+<p>三连发步枪、踢击。血清暂时强化自身，能让附近遗体重返战斗，并提供有条件的自救。 <strong>取舍</strong>　在尸体密集处用比空旷处收益高。搭档若用爆炸把遗体全部粉碎，等于提前花掉一份资源。回到常态前要离开交叉火力。</p>
+<h3>23　Colonel James Broddock　／　193</h3>
+<p>榴弹可按住预热，松开发射，蹲下近投，踢击解围。特技用集束炸弹扩大覆盖。 <strong>取舍</strong>　调整引信使弹体刚过墙就爆，减少敌人离开时间。蓄得太久会在自己附近炸开。低顶室内先估计反弹和落脚点。</p>
+<h3>24　Cherry Broling　／　222</h3>
+<p>枪腿主要向下射，空中开火能稍微托住身体，蹲下不能移动，射向转为水平。翻踢近身，火箭向下发射借反冲上升。 <strong>取舍</strong>　先取得高度再扫地面，把本来要跳过去的坑变成射击时间。站着与同层射手硬拼最吃亏。空中连续开火也在改变落地时刻。</p>
+<h3>25　Bro Max　／　249</h3>
+<p>火焰霰弹有近距穿透，拳击防身。回旋镖可穿过目标、反弹来弹并回收。 <strong>取舍</strong>　先掷出压制，再移动到预计回程线上。若追着回旋镖闯进火区，省下一份弹药却失去一条命。封闭房间要注意回转点。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>22　 /　 60</span></footer></section><section class="sheet ch04" id="p23"><header><b>04　 /　 角色图鉴</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>武器也能改变路径</h2><p>累计救援数按社区更新表 <a class="cite" href="#ref05">[05]</a>，动作参考 <a class="cite" href="#ref06">[06]</a>。姓名后的数字为累计救援门槛。下文的场景和取舍为分析。</p>
+<h3>26　The Brode　／　274</h3>
+<p>武士刀带方向动作，飞刀补射程。特殊拳前冲，命中后把目标打飞并延时爆开。 <strong>取舍</strong>　先决定把敌人送到哪里，再选择从哪侧接触。未命中的冲刺也会留下动作空档，跨坑时不能只算成功命中后的位移。</p>
+<h3>27　Double Bro Seven　／　300</h3>
+<p>消音手枪与拳击。特殊道具依次为酒杯、喷气背包、手表激光、伪装。 <strong>取舍</strong>　真正资源是序列位置。为下一座高台提前用掉酒杯，或为穿越驻军准备面罩。四次库存不能理解为四次任意选用，伪装也不保证对异形有效。</p>
+<h3>28　The Brodator　／　326</h3>
+<p>长矛蓄力可串起多个敌人，扎入墙体可作踏脚点。腕刃近击，狩猎状态隐蔽接近并攻击。 <strong>取舍</strong>　面对竖井先在对墙插矛，站上后再向更高位置射。用地形制造新平台的能力有时比杀伤珍贵。别让同伴紧接着拆掉承矛墙。</p>
+<h3>29　Broheart　／　350</h3>
+<p>大剑挥斩能反弹部分弹体，近战键把剑掷出，丢剑后改用拳并可拾回。战吼加速并制造恐慌。 <strong>取舍</strong>　剑扔过深沟后，能否取回取决于后续路线。先借战吼贴近再决定是否投剑。对不会马上逃离的重敌预留后手。</p>
+<h3>30　The Brofessional　／　374</h3>
+<p>消音手枪，近战可穿越局部障碍刺杀。特殊技借搭档狙击，沿选定方向处理目标。 <strong>取舍</strong>　敌人密集的薄墙后可以成为入口。越墙击杀前先看另一侧是否有落脚点。普通抓投经验在此不能直接套用。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>23　 /　 60</span></footer></section><section class="sheet ch04" id="p24"><header><b>04　 /　 角色图鉴</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>充能、替身与载具</h2><p>累计救援数按社区更新表 <a class="cite" href="#ref05">[05]</a>，动作参考 <a class="cite" href="#ref06">[06]</a>。姓名后的数字为累计救援门槛。下文的场景和取舍为分析。</p>
+<h3>31　Broden　／　400</h3>
+<p>持续放电压制近中距离，电击终结能连锁。勾拳近身，特技横向飞撞把敌人一起带走。 <strong>取舍</strong>　先把冲撞末端对准空地或坑，再发动。把一列敌人推到同伴旁边可能比原阵形更糟。孤立目标失去连锁条件时，更要看贴身风险。</p>
+<h3>32　The Brolander　／　420</h3>
+<p>长剑起手，电拳辅助。攻击和补给可蓄能，存量影响机动、放电与复活。初登场时储能为空。 <strong>取舍</strong>　先在低风险小兵处攒能，再进入重火力区。清场与保命共用库存，最后一轮放电会压低容错。复活阈值见后页差异表。</p>
+<h3>33　Snake Broskin　／　440</h3>
+<p>双消音枪与球棒，下落时可滑翔。全息诱饵吸引注意，有效期内能主动换位或在受击时转移。 <strong>取舍</strong>　把装置投到安全的第二落点。丢在敌群中心虽然能吸引更多枪口，受击后却会把自己也送过去。位置比剩余时间更重要。</p>
+<h3>34　Tank Bro　／　460</h3>
+<p>重型火箭射程有限，近身勾拳或砸击。烟雾标记召来全队可驾驶的坦克。 <strong>取舍</strong>　先标出停车处，让同伴离开落区，再切换驾驶者。狭窄的竖向地图难发挥车体优势，留在步兵形态反而灵活。</p>
+<h3>35　Bro Lee　／　480</h3>
+<p>方向格斗与多向突进，可在空中连续改变方向。特技放慢场面并连续追击，落空会中断。 <strong>取舍</strong>　第一击选敌群边缘，沿密集目标向里走。尸体也可接续，提前清理太干净会留下断点。把最后落点安排在仍有地板的一侧。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>24　 /　 60</span></footer></section><section class="sheet ch04" id="p25"><header><b>04　 /　 角色图鉴</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>Forever 新增六人</h2><p>累计救援数按社区更新表 <a class="cite" href="#ref05">[05]</a>，动作参考 <a class="cite" href="#ref06">[06]</a> 与官方介绍 <a class="cite" href="#ref02">[02]</a>。姓名后的数字为累计救援门槛。下文的场景和取舍为分析。</p>
+<h3>36　Desperabro　／　500</h3>
+<p>双短霰弹与吉他击打，演奏诱使敌人跳舞，特技召乐手，转入攻击后同伴火力加入。 <strong>取舍</strong>　控制期间先让队友就位再开枪，过早结束演奏会浪费安全期。召来的火力还可能摧毁本想留下的通路。</p>
+<h3>37　Xebro　／　520</h3>
+<p>剑与近身轮击，战吼、翻身和弹跳飞轮扩展覆盖。飞轮在墙间反射后回到角色附近。 <strong>取舍</strong>　优先利用完整房间的内壁。若先轰掉侧墙，飞轮会在外面走更长的路。移动自身还能改变最后回程扫过的区域。</p>
+<h3>38　Demolition Bro　／　540</h3>
+<p>主攻弹跳炸弹可再次按键引爆，爆区呈十字。小刀精修，低温弹冻结一片区域。 <strong>取舍</strong>　敌人和炸弹刚好同轴时起爆。爆心的斜角和正上方风险不同。先冻再调位置可减少误差，注意爆炸还会改变自己的高度。</p>
+<h3>39　Broffy the Vampire Slayer　／　560</h3>
+<p>木桩远投与刺踢，圣水覆盖地面，对地狱敌人有效，光环表示短暂复活机会。 <strong>取舍</strong>　蹲姿把圣水留在接战处，比远抛后自己冲出去更稳。观察光环是否还在；沾过一次圣水不等于下半关都有保险。</p>
+<h3>40　Seth Brondle　／　580</h3>
+<p>酸液处理易腐蚀目标，爪击近身。能沿天花板行动并短距传送穿薄障碍，落点可杀敌。 <strong>取舍</strong>　从顶上绕开火力，找薄处进入。部分异形不怕酸，天花板也可能突然被队友炸断。先想好失去附着后会掉到哪里。</p>
+<h3>41　Burt Brommer　／　600</h3>
+<p>狙击步枪远射，近战可装炸药。特殊技先标记多个目标，再由一发重弹串联穿行。 <strong>取舍</strong>　按整条弹道检查风险，尤其是两目标中间的爆桶和脚下支撑。与 Brobocop 分发多弹相比，串联路径本身就是破坏来源。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>25　 /　 60</span></footer></section><section class="sheet ch05" id="p26"><header><b>05　 /　 角色池与资源</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>解锁曲线在教玩家什么</h2><p>以 Forever 社区解锁表 <a class="cite" href="#ref05">[05]</a> 的累计救援数作横轴。这里统计的是达到该门槛时的<strong>候选人数</strong>，没有把随机分配假定为等概率，也没有假定所有模式共用这条曲线。</p>
+<table>
+<thead>
+<tr>
+<th align="right">累计救援</th>
+<th align="right">候选人数</th>
+<th align="right">本段新增</th>
+<th align="right">每人所需救援</th>
+<th>本段有代表性的变化</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">初始</td>
+<td align="right">—</td>
+<td>稳定机枪作为参照</td>
+</tr>
+<tr>
+<td align="right">15</td>
+<td align="right">7</td>
+<td align="right">6</td>
+<td align="right">2.5</td>
+<td>火箭、喷火、散射、双枪、黏弹、刀</td>
+</tr>
+<tr>
+<td align="right">75</td>
+<td align="right">15</td>
+<td align="right">8</td>
+<td align="right">7.5</td>
+<td>引导、反冲、弹巢、控枪、摆荡、反弹</td>
+</tr>
+<tr>
+<td align="right">175</td>
+<td align="right">22</td>
+<td align="right">7</td>
+<td align="right">14.3</td>
+<td>双人组合、脉冲连锁、飞行、慢时、血清</td>
+</tr>
+<tr>
+<td align="right">300</td>
+<td align="right">27</td>
+<td align="right">5</td>
+<td align="right">25</td>
+<td>引信、倒射、回收物、特殊道具序列</td>
+</tr>
+<tr>
+<td align="right">400</td>
+<td align="right">31</td>
+<td align="right">4</td>
+<td align="right">25</td>
+<td>插矛造路、丢剑、穿墙与电击</td>
+</tr>
+<tr>
+<td align="right">480</td>
+<td align="right">35</td>
+<td align="right">4</td>
+<td align="right">20</td>
+<td>蓄能自救、全息、坦克、连击</td>
+</tr>
+<tr>
+<td align="right">600</td>
+<td align="right">41</td>
+<td align="right">6</td>
+<td align="right">20</td>
+<td>演奏、飞轮、遥爆、圣水、攀顶、串联狙击</td>
+</tr>
+</tbody></table>
+<h3>短期惊喜和长期熟练的矛盾</h3>
+<p>前 15 次救援就能多出六套动作。队伍扩容带来新鲜感，也让特定武器更难反复练习。若只作等概率、独立抽取的数学示例，7 人池抽中指定一人是 1/7，41 人池为 1/41。实际抽取、首解锁展示和防重复规则未核实。</p>
+<p><strong>换一个单位看熟练度。</strong> 假设其中有 8 人能解决“隔墙打到高处”的问题，那么在同一假设下，41 人池抽到一类解法的机会为 8/41。玩家逐渐从记人物名字，转向识别弹道和能否改变自身高度。这里的 8 仅是示例。</p>
+<blockquote>
+<p>开发者在访谈中谈到，好坏搭配都能制造乐趣，拿到不合适的人也会迫使玩家发现新办法。<a class="cite" href="#ref07">[07]</a> 若玩家反复自杀只为换人，应检查关卡是否让某类角色缺少可读的替代路线。</p>
+</blockquote>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>26　 /　 60</span></footer></section><section class="sheet ch05" id="p27"><header><b>05　 /　 角色池与资源</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>特殊技库存参考　1 至 21</h2><p>数字是社区攻略的起始或可用份数，非官方固定值。“另记”只列 <a class="cite" href="#ref05">[05]</a> 与 <a class="cite" href="#ref06">[06]</a> 明显不同者，横线代表未列差异。序为顺序道具，回为可回收，充能单列。新增救援为相邻门槛之差。作品名按 <a class="cite" href="#ref06">[06]</a> 所列原型归纳。</p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th align="right"><a class="cite" href="#ref06">[06]</a> 记录</th>
+<th align="right"><a class="cite" href="#ref05">[05]</a> 另记</th>
+<th align="right">新增救援</th>
+<th>致敬作品</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Rambro</td>
+<td align="right">6</td>
+<td align="right">—</td>
+<td align="right">初始</td>
+<td>第一滴血</td>
+</tr>
+<tr>
+<td>Brommando</td>
+<td align="right">3</td>
+<td align="right">—</td>
+<td align="right">1</td>
+<td>独闯龙潭</td>
+</tr>
+<tr>
+<td>B. A. Broracus</td>
+<td align="right">3</td>
+<td align="right">—</td>
+<td align="right">2</td>
+<td>天龙特攻队</td>
+</tr>
+<tr>
+<td>Brodell Walker</td>
+<td align="right">3</td>
+<td align="right">—</td>
+<td align="right">2</td>
+<td>德州巡警</td>
+</tr>
+<tr>
+<td>Bro Hard</td>
+<td align="right">3</td>
+<td align="right">—</td>
+<td align="right">3</td>
+<td>虎胆龙威</td>
+</tr>
+<tr>
+<td>MacBrover</td>
+<td align="right">3</td>
+<td align="right">—</td>
+<td align="right">3</td>
+<td>百战天龙</td>
+</tr>
+<tr>
+<td>Brade</td>
+<td align="right">3</td>
+<td align="right">—</td>
+<td align="right">4</td>
+<td>刀锋战士</td>
+</tr>
+<tr>
+<td>Bro Dredd</td>
+<td align="right">3</td>
+<td align="right">—</td>
+<td align="right">5</td>
+<td>特警判官</td>
+</tr>
+<tr>
+<td>Bro in Black</td>
+<td align="right">3</td>
+<td align="right">—</td>
+<td align="right">5</td>
+<td>黑衣人</td>
+</tr>
+<tr>
+<td>Dirty Brorry</td>
+<td align="right">3</td>
+<td align="right">—</td>
+<td align="right">6</td>
+<td>肮脏的哈里</td>
+</tr>
+<tr>
+<td>Brominator</td>
+<td align="right">1</td>
+<td align="right">—</td>
+<td align="right">6</td>
+<td>终结者</td>
+</tr>
+<tr>
+<td>Brobocop</td>
+<td align="right">3</td>
+<td align="right">—</td>
+<td align="right">9</td>
+<td>机械战警</td>
+</tr>
+<tr>
+<td>Indiana Brones</td>
+<td align="right">6</td>
+<td align="right">—</td>
+<td align="right">10</td>
+<td>夺宝奇兵</td>
+</tr>
+<tr>
+<td>Ash Brolliams</td>
+<td align="right">1</td>
+<td align="right">—</td>
+<td align="right">9</td>
+<td>鬼玩人</td>
+</tr>
+<tr>
+<td>Mr. Anderbro</td>
+<td align="right">3</td>
+<td align="right">—</td>
+<td align="right">10</td>
+<td>黑客帝国</td>
+</tr>
+<tr>
+<td>Boondock Bros</td>
+<td align="right">1</td>
+<td align="right">—</td>
+<td align="right">12</td>
+<td>处刑人</td>
+</tr>
+<tr>
+<td>Brochete</td>
+<td align="right">3</td>
+<td align="right">—</td>
+<td align="right">12</td>
+<td>弯刀</td>
+</tr>
+<tr>
+<td>Bronan the Brobarian</td>
+<td align="right">5</td>
+<td align="right">—</td>
+<td align="right">16</td>
+<td>野蛮人柯南</td>
+</tr>
+<tr>
+<td>Ellen Ripbro</td>
+<td align="right">3</td>
+<td align="right">—</td>
+<td align="right">17</td>
+<td>异形</td>
+</tr>
+<tr>
+<td>Brocketeer</td>
+<td align="right">8</td>
+<td align="right">6</td>
+<td align="right">13</td>
+<td>火箭人</td>
+</tr>
+<tr>
+<td>Time Bro</td>
+<td align="right">2</td>
+<td align="right">—</td>
+<td align="right">15</td>
+<td>时空特警</td>
+</tr>
+</tbody></table>
+<p><strong>一份不一定等于一次命中。</strong> Boondock Bros 看存活人数决定效果，Brominator 一次可覆盖一段连续扫射，Indiana 的六次则是六个独立选择。Dirty Brorry 在不同资料也写作 Dirty Brory。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>27　 /　 60</span></footer></section><section class="sheet ch05" id="p28"><header><b>05　 /　 角色池与资源</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>特殊技库存参考　22 至 41</h2><p>数字是社区攻略的起始或可用份数，非官方固定值。“另记”只列 <a class="cite" href="#ref05">[05]</a> 与 <a class="cite" href="#ref06">[06]</a> 明显不同者，横线代表未列差异。序为顺序道具，回为可回收，充能单列。新增救援为相邻门槛之差。作品名按 <a class="cite" href="#ref06">[06]</a> 所列原型归纳。</p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th align="right"><a class="cite" href="#ref06">[06]</a> 记录</th>
+<th align="right"><a class="cite" href="#ref05">[05]</a> 另记</th>
+<th align="right">新增救援</th>
+<th>致敬作品</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Broniversal Soldier</td>
+<td align="right">3</td>
+<td align="right">6</td>
+<td align="right">15</td>
+<td>再造战士</td>
+</tr>
+<tr>
+<td>Colonel James Broddock</td>
+<td align="right">3</td>
+<td align="right">—</td>
+<td align="right">18</td>
+<td>越战先锋</td>
+</tr>
+<tr>
+<td>Cherry Broling</td>
+<td align="right">5</td>
+<td align="right">3</td>
+<td align="right">29</td>
+<td>恐怖星球</td>
+</tr>
+<tr>
+<td>Bro Max</td>
+<td align="right">3</td>
+<td align="right">1</td>
+<td align="right">27</td>
+<td>疯狂的麦克斯</td>
+</tr>
+<tr>
+<td>The Brode</td>
+<td align="right">5</td>
+<td align="right">6</td>
+<td align="right">25</td>
+<td>杀死比尔</td>
+</tr>
+<tr>
+<td>Double Bro Seven</td>
+<td align="right">4 序</td>
+<td align="right">—</td>
+<td align="right">26</td>
+<td>007 系列</td>
+</tr>
+<tr>
+<td>The Brodator</td>
+<td align="right">2</td>
+<td align="right">—</td>
+<td align="right">26</td>
+<td>铁血战士</td>
+</tr>
+<tr>
+<td>Broheart</td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td align="right">24</td>
+<td>勇敢的心</td>
+</tr>
+<tr>
+<td>The Brofessional</td>
+<td align="right">3</td>
+<td align="right">—</td>
+<td align="right">24</td>
+<td>这个杀手不太冷</td>
+</tr>
+<tr>
+<td>Broden</td>
+<td align="right">4</td>
+<td align="right">3</td>
+<td align="right">26</td>
+<td>真人快打</td>
+</tr>
+<tr>
+<td>The Brolander</td>
+<td align="right">0→5</td>
+<td align="right">0→6</td>
+<td align="right">20</td>
+<td>高地人</td>
+</tr>
+<tr>
+<td>Snake Broskin</td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td align="right">20</td>
+<td>纽约大逃亡</td>
+</tr>
+<tr>
+<td>Tank Bro</td>
+<td align="right">1</td>
+<td align="right">—</td>
+<td align="right">20</td>
+<td>坦克女郎</td>
+</tr>
+<tr>
+<td>Bro Lee</td>
+<td align="right">2</td>
+<td align="right">—</td>
+<td align="right">20</td>
+<td>龙争虎斗</td>
+</tr>
+<tr>
+<td>Desperabro</td>
+<td align="right">1</td>
+<td align="right">—</td>
+<td align="right">20</td>
+<td>杀人三步曲</td>
+</tr>
+<tr>
+<td>Xebro</td>
+<td align="right">1 回</td>
+<td align="right">—</td>
+<td align="right">20</td>
+<td>战士公主西娜</td>
+</tr>
+<tr>
+<td>Demolition Bro</td>
+<td align="right">3</td>
+<td align="right">—</td>
+<td align="right">20</td>
+<td>超级战警</td>
+</tr>
+<tr>
+<td>Broffy the Vampire Slayer</td>
+<td align="right">3</td>
+<td align="right">—</td>
+<td align="right">20</td>
+<td>吸血鬼猎人巴菲</td>
+</tr>
+<tr>
+<td>Seth Brondle</td>
+<td align="right">6</td>
+<td align="right">—</td>
+<td align="right">20</td>
+<td>变蝇人</td>
+</tr>
+<tr>
+<td>Burt Brommer</td>
+<td align="right">5</td>
+<td align="right">—</td>
+<td align="right">20</td>
+<td>异形魔怪</td>
+</tr>
+</tbody></table>
+<p><strong>两处特别容易误读。</strong> Brolander 在 <a class="cite" href="#ref06">[06]</a> 的测试中至少两格才触发复活，<a class="cite" href="#ref05">[05]</a> 的说法更宽。Bro Max 的飞镖可以拾回，一次携带量和一关内总使用次数要分开。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>28　 /　 60</span></footer></section><section class="sheet ch05" id="p29"><header><b>05　 /　 角色池与资源</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>同一名角色在六种地形里能做什么</h2><p>这张矩阵比较的是<strong>完成眼前任务的手段</strong>，不是胜率榜。假定角色独自行动、初始库存可用，没有额外道具。依据动作表 <a class="cite" href="#ref05">[05]</a><a class="cite" href="#ref06">[06]</a> 推演。每列只改变一个条件。</p>
+<table>
+<thead>
+<tr>
+<th>人物</th>
+<th>跨宽沟</th>
+<th>隔一层薄墙</th>
+<th>上层重敌</th>
+<th>长直通道</th>
+<th>守住窄桥</th>
+<th>避开密集弹</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Rambro</td>
+<td>靠助跑</td>
+<td>小刀细挖</td>
+<td>抛雷</td>
+<td>持续点射</td>
+<td>控制枪线</td>
+<td>换高度</td>
+</tr>
+<tr>
+<td>Brommando</td>
+<td>先保起跳台</td>
+<td>轰开通道</td>
+<td>拆底板</td>
+<td>直射重弹</td>
+<td>改用刀</td>
+<td>先拆炮位</td>
+</tr>
+<tr>
+<td>Brade</td>
+<td>冲刺突进</td>
+<td>穿墙冲刺</td>
+<td>从侧面攀</td>
+<td>分段贴近</td>
+<td>近身斩</td>
+<td>反弹或突进</td>
+</tr>
+<tr>
+<td>Indiana</td>
+<td>有顶可摆</td>
+<td>镐挖侧口</td>
+<td>借顶爬高</td>
+<td>左轮穿线</td>
+<td>鞭击阻敌</td>
+<td>甩荡换层</td>
+</tr>
+<tr>
+<td>Mr. Anderbro</td>
+<td>空中机动</td>
+<td>近身破墙</td>
+<td>位移接近</td>
+<td>借敌作弹</td>
+<td>留意击退</td>
+<td>反向弹体</td>
+</tr>
+<tr>
+<td>Cherry</td>
+<td>反冲托举</td>
+<td>蹲射</td>
+<td>先抢高度</td>
+<td>低姿平射</td>
+<td>避免向下扫</td>
+<td>抬升改轨</td>
+</tr>
+<tr>
+<td>Brodator</td>
+<td>有墙可插矛</td>
+<td>矛造台绕开</td>
+<td>登矛射击</td>
+<td>蓄力串击</td>
+<td>选择落矛点</td>
+<td>隐蔽接近</td>
+</tr>
+<tr>
+<td>Snake</td>
+<td>滑翔</td>
+<td>打孔或绕行</td>
+<td>分身诱导</td>
+<td>短射程推进</td>
+<td>退回分身</td>
+<td>转移位置</td>
+</tr>
+<tr>
+<td>Seth</td>
+<td>附顶或滑行</td>
+<td>短距穿过</td>
+<td>贴顶落下</td>
+<td>避开耐酸者</td>
+<td>不依赖桥</td>
+<td>瞬移避开</td>
+</tr>
+</tbody></table>
+<h3>读一横行，找角色最害怕失去的东西</h3>
+<p>Indiana 怕没有可抓的上沿。Cherry 怕低矮走廊压住空中优势。Brade 的突进能省去接近过程，却需要一个可控终点。Brodator 可以制造临时踏点，仍需要一面能扎矛的墙。</p>
+<h3>读一竖列，找关卡接受的解法</h3>
+<p>过沟既可以增加水平速度，也可以改变下落时间、借助天花板或自己放置踏点。若拿走顶板和对侧墙，再缩短助跑距离，看似只是把一条沟拓宽，实际一次删掉了几类角色的解法。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>29　 /　 60</span></footer></section><section class="sheet ch06" id="p30"><header><b>06　 /　 敌人、机关与载具</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>敌人从什么时候开始危险</h2><p>玩家常把死亡归因于敌人太多，更关键的量是<strong>还能开枪、能打到你、而且来得及出手的有几个</strong>。隔着完整楼板的十个人，可能不如贴着翻墙落点的一条狗危险。开发者曾说明，限制过早接战能避免同时面对过多敌人。<a class="cite" href="#ref03">[03]</a></p>
+<h3>一条便于复盘的行为链</h3>
+<p><strong>闲置或巡逻 → 察觉变化 → 转身举枪或接近 → 出手 → 间隔 → 再攻击</strong>。任一阶段都可能因跌落、惊慌、眩晕、死亡而改变。普通步兵举枪是值得识别的信号。<a class="cite" href="#ref06">[06]</a> 不同单位只共享部分环节，固定炮位无需追赶，追踪物也不必重新举枪。</p>
+<table>
+<thead>
+<tr>
+<th>玩家看到的事</th>
+<th>需要判断</th>
+<th>立刻可做的事</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>敌人面向别处</td>
+<td>开墙会把几个人拉进来</td>
+<td>先走到射线末端，再打一小孔</td>
+</tr>
+<tr>
+<td>前排举枪</td>
+<td>自己多久才能完成越台</td>
+<td>停在沿下，诱导一轮射击</td>
+</tr>
+<tr>
+<td>弹已离膛</td>
+<td>击杀能否取消在途危险</td>
+<td>先让身体离开弹线，再补刀</td>
+</tr>
+<tr>
+<td>重敌站在薄地面</td>
+<td>处理耐久还是处理支撑</td>
+<td>从侧面削脚下，保持与落点错位</td>
+</tr>
+<tr>
+<td>增援口仍工作</td>
+<td>是否值得在此停留</td>
+<td>拆基座或趁间隙绕开</td>
+</tr>
+<tr>
+<td>出现成群倒地者</td>
+<td>是否会复起或留下爆炸</td>
+<td>视情况补击、投掷、撤出</td>
+</tr>
+</tbody></table>
+<h3>难度的隐藏来源</h3>
+<p>把首次暴露到敌人有效攻击的时间记为 W，把玩家认清角色、调高度、出招和命中的总时间记为 T。<strong>剩余窗口 = W − T</strong>。如果为负，继续提高打中后的伤害也救不了这次先手。换用提前蓄力、另开一条射线、诱使敌人先打空，才会改变结果。这是分析模型，W 和 T 都需录像测量。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>30　 /　 60</span></footer></section><section class="sheet ch06" id="p31"><header><b>06　 /　 敌人、机关与载具</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>人类阵营的分工</h2><p>早期攻略记录基础单位 <a class="cite" href="#ref18">[18]</a>，编辑器实体表可核对变体 <a class="cite" href="#ref19">[19]</a>，新增摩托、阵地和飞艇以官方公告为准 <a class="cite" href="#ref02">[02]</a>。下表按战场职责归类，中文是功能译名。</p>
+<table>
+<thead>
+<tr>
+<th>单位</th>
+<th>它迫使玩家做什么</th>
+<th>处理办法与代价</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>步枪兵 Mook</td>
+<td>判断先后手</td>
+<td>远处点掉；被多层夹住时先换高度</td>
+</tr>
+<tr>
+<td>盾兵 Riot Shield</td>
+<td>改变正面攻击角度</td>
+<td>近战、绕背或拆脚下，仍需躲身后射手</td>
+</tr>
+<tr>
+<td>自爆兵 Suicide</td>
+<td>放弃原地对射</td>
+<td>隔距离引爆、击退或投回；贴脸杀死仍要看残留</td>
+</tr>
+<tr>
+<td>重机枪兵 Bruiser</td>
+<td>读起转和扫射间隔</td>
+<td>抢在启动前爆发，或等一轮结束再翻墙</td>
+</tr>
+<tr>
+<td>投弹兵 Grenadier</td>
+<td>离开墙后固定点</td>
+<td>看落雷后反投或向前突破，别只后退</td>
+</tr>
+<tr>
+<td>火箭兵 Bazooka</td>
+<td>重新评估掩体厚度</td>
+<td>诱导炸开侧路，及时离开第一撞点</td>
+</tr>
+<tr>
+<td>侦察兵 Scout</td>
+<td>提前打断增援或火力引导</td>
+<td>先手解决能免去后续麻烦，也可快速离区</td>
+</tr>
+<tr>
+<td>犬与大型犬</td>
+<td>处理低处快速接近的威胁</td>
+<td>水平连续火力封口，尸体可能改变犬的注意</td>
+</tr>
+<tr>
+<td>喷气兵 / 空中火箭兵</td>
+<td>追踪变化的高度</td>
+<td>先退到顶板下，再等其下降或用范围攻击</td>
+</tr>
+<tr>
+<td>装甲与大型精英</td>
+<td>寻找更长输出窗口</td>
+<td>把重敌和前排隔开，优先保留掩体</td>
+</tr>
+<tr>
+<td>摩托车手</td>
+<td>离开高速水平冲线</td>
+<td>利用高低差，越过后仍检查爆炸和回程</td>
+</tr>
+</tbody></table>
+<h3>三种组合比逐个加血更麻烦</h3>
+<p><strong>盾兵＋投弹兵</strong>拖慢正面推进，又不让人久躲。<strong>狗＋重机枪</strong>让玩家想跳，却用持续扫射盖住半空。<strong>自爆兵＋爆桶</strong>让一次漂亮的击杀变成第二次定时测试。处理顺序要看哪种威胁先封死可用动作。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>31　 /　 60</span></footer></section><section class="sheet ch06" id="p32"><header><b>06　 /　 敌人、机关与载具</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>异形与地狱为何改变打法</h2><p>人类阵地常用一条枪线占住空间。异形利用接近、数量、上下表面和酸液压缩间距。地狱进一步让已经清过的位置重新产生威胁。<a class="cite" href="#ref06">[06]</a><a class="cite" href="#ref10">[10]</a><a class="cite" href="#ref11">[11]</a><a class="cite" href="#ref19">[19]</a></p>
+<table>
+<thead>
+<tr>
+<th>威胁族</th>
+<th>危险发生在哪</th>
+<th>克制与失误</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Xenomorph 与近战虫群</td>
+<td>墙角、身边、落差下方</td>
+<td>保持一段连续火力距离，避免在窄洞主动落入群中</td>
+</tr>
+<tr>
+<td>Facehugger 等小型扑击者</td>
+<td>主视线下方与头面附近</td>
+<td>先清落点，注意大体型敌人遮住的小目标</td>
+</tr>
+<tr>
+<td>蚊型飞行单位</td>
+<td>斜上方、跨越坑洞的路径</td>
+<td>借顶板限制入射方向；开天窗也可能引入第二路</td>
+</tr>
+<tr>
+<td>吐酸单位与大型虫口</td>
+<td>当前掩体和后续地板</td>
+<td>躲开第一口后看墙还剩多厚，不要原地重复躲</td>
+</tr>
+<tr>
+<td>重型异形与虫群组合</td>
+<td>堵住前排，后排持续靠近</td>
+<td>通过高差拆群，必要时直接穿越，不执着清空</td>
+</tr>
+<tr>
+<td>有机地块</td>
+<td>通道本身会恢复</td>
+<td>先看出口距离，持续推进，避免停在组织内部</td>
+</tr>
+<tr>
+<td>亡灵、伪装倒地者</td>
+<td>刚通过的后方</td>
+<td>注意尸体完整性，断头或彻底破坏减少部分复起</td>
+</tr>
+<tr>
+<td>自爆亡灵与膨胀型敌人</td>
+<td>击杀点周边再次爆发</td>
+<td>远处处理第一体，保持撤退距离等衍生危险消散</td>
+</tr>
+<tr>
+<td>Warlock 与召唤口</td>
+<td>可在附近重新形成敌群</td>
+<td>找产生源或穿过召唤区，别无限守在出口清兵</td>
+</tr>
+<tr>
+<td>Lost Soul、地狱犬</td>
+<td>空中追踪或地面突袭</td>
+<td>引导追踪物错开时序，保留第二个转向空间</td>
+</tr>
+<tr>
+<td>大型处刑者 Executioner</td>
+<td>短时间难清除的阻挡</td>
+<td>利用高爆发或头部命中，避免被身后新敌夹住</td>
+</tr>
+</tbody></table>
+<h3>一个武器排名翻转的例子</h3>
+<p>B. A. 的短射程在开阔人类阵地是缺点，进入虫群窄口后，持续喷射、惊慌与穿过前排的能力一起发挥作用。反过来，Seth 的酸对许多普通兵有效，遇到耐酸的同类敌人，就更依赖附顶和移位。<a class="cite" href="#ref06">[06]</a><a class="cite" href="#ref10">[10]</a></p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>32　 /　 60</span></footer></section><section class="sheet ch06" id="p33"><header><b>06　 /　 敌人、机关与载具</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>机器、增援与陷阱</h2><p>把场景危险按“由什么启动、朝哪里走、能否转为己用”来读。名称与表现参照官方更新、编辑器和战役攻略。<a class="cite" href="#ref02">[02]</a><a class="cite" href="#ref08">[08]</a><a class="cite" href="#ref10">[10]</a><a class="cite" href="#ref19">[19]</a></p>
+<table>
+<thead>
+<tr>
+<th>装置</th>
+<th>空间作用</th>
+<th>如果正面很难打</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>运兵车、出兵门</td>
+<td>把时间变成敌人数</td>
+<td>避开出口正面，试着切断来源或尽快越过</td>
+</tr>
+<tr>
+<td>迫击炮车</td>
+<td>从上方越过矮掩体</td>
+<td>向投射起点靠近或借厚顶板，别扎堆停在坑底</td>
+</tr>
+<tr>
+<td>火箭坦克</td>
+<td>横向重火力和爆破</td>
+<td>换层诱发拆墙，分离车辆与步兵</td>
+</tr>
+<tr>
+<td>直升机、飞艇</td>
+<td>越过地面障碍，持续投送或开火</td>
+<td>先保护自己的顶板，等其经过可打的高度</td>
+</tr>
+<tr>
+<td>大型固定机枪</td>
+<td>用一串子弹占据通道</td>
+<td>躲过首轮，从底部或背面改射角</td>
+</tr>
+<tr>
+<td>锯片发射器</td>
+<td>危险物沿路径继续运动</td>
+<td>先观察行进方向，跨离轨迹，别顺着轨道逃跑</td>
+</tr>
+<tr>
+<td>导弹防御装置</td>
+<td>进入区域后引发追击</td>
+<td>诱导弹体撞障碍，注意它也可能替敌人打开掩体</td>
+</tr>
+<tr>
+<td>雷区、尖刺、落石</td>
+<td>惩罚未经确认的落脚点</td>
+<td>优先看脚下和顶板，利用投物或改道探路</td>
+</tr>
+<tr>
+<td>升降台、滑索</td>
+<td>制造有节奏的移动窗口</td>
+<td>看下一站而非只看出发台，留一次提前跳离的余量</td>
+</tr>
+</tbody></table>
+<h3>间接威胁可以超过直接威胁</h3>
+<p>Rail Fortress 的导弹迫使玩家上移。若上移同时触发锯片、让爆桶进入射线、把角色送到敌人同层，Boss 本身并不需要高命中率。它只要让玩家在错误的时候经过机关即可。</p>
+<h3>什么时候应当放弃清理</h3>
+<p>以“越过后还能否追到我”为界。固定炮留在身后且射线被山体隔开，可以继续前进。移动追踪物、向前投送敌人的平台、会把弹体送到下一层的炮车，通常值得多花一次判断。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>33　 /　 60</span></footer></section><section class="sheet ch06" id="p34"><header><b>06　 /　 敌人、机关与载具</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>夺取机甲与召唤坦克</h2><p><strong>载具把角色问题暂时换成体积和路线问题。</strong> 高火力让穿过平地更快，大体积又会挤掉原本可用的攀墙、钻洞和急转。两种来源要分开看。<a class="cite" href="#ref05">[05]</a><a class="cite" href="#ref06">[06]</a><a class="cite" href="#ref16">[16]</a><a class="cite" href="#ref17">[17]</a></p>
+<h3>机甲　冒一次险，换一段主动进攻</h3>
+<p><strong>观察朝向 → 从较高位置接近 → 站上可夺机甲交互 → 驾驶与开火 → 观察燃料及离开位置 → 回到步兵。</strong> 用近战夺取之前，玩家需要进入它本来能威胁的范围。秘密行动的机甲投送则绕开一部分接近风险。</p>
+<p>燃料让机动有时限。适合把短暂优势用在开阔地、密集阵地或难以用当前武器解决的目标上。若下一段要连续攀墙，提前离开比耗到最后一刻更安全。空中弹出还可接后续移动，具体动量以版本为准。</p>
+<h3>Tank Bro 的坦克　从个人特技变成公共物件</h3>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>规则</th>
+<th>决策</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>投烟</td>
+<td>标记投送点，落下的车体能压伤角色</td>
+<td>把标记与接应位置分开</td>
+</tr>
+<tr>
+<td>接管</td>
+<td>其他 Bro 也可通过交互驾驶</td>
+<td>让当前最不适合该场景的人进车</td>
+</tr>
+<tr>
+<td>选炮</td>
+<td>特技键切换抛物迫击和直线破障弹</td>
+<td>越墙保留地面，或直接拆通射线</td>
+</tr>
+<tr>
+<td>推进</td>
+<td>可跳跃、冲撞，不能像步兵那样爬梯攀墙</td>
+<td>冲锋前看够远，启动后不易回头</td>
+</tr>
+<tr>
+<td>退出</td>
+<td>车体受损与周围危险需要分开观察</td>
+<td>先找安全下车点，再把车留作阻隔</td>
+</tr>
+</tbody></table>
+<h3>一个合作中的机会成本</h3>
+<p>如果坦克由原本就有高爆火力的 Tank Bro 驾驶，队伍多的是防护。若让当前拿短剑的同伴驾驶，原本的火箭仍在场外，全队多出第二条射线。反过来，只有剑士能快速跨过断台时，留他在外又更合算。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>34　 /　 60</span></footer></section><section class="sheet ch07" id="p35"><header><b>07　 /　 战役与首领</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>战役地图与流程索引</h2><p>世界地图让玩家驾驶直升机在目标间选择，进入区域后再切回横版操作。区域可以包含数个关段。下表按 Forever 流程视频的<strong>章节起点</strong>整理 <a class="cite" href="#ref12">[12]</a>，链接可直达对应段落。时间包含该作者的具体打法，不能当作关卡标准时长。区域分析另参考 <a class="cite" href="#ref10">[10]</a><a class="cite" href="#ref11">[11]</a>。</p>
+<table>
+<thead>
+<tr>
+<th>区</th>
+<th>章节定位</th>
+<th>代表遭遇</th>
+<th>这段主要检验什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><a href="https://www.youtube.com/watch?v=AkAAPb4CnIs&t=33s">00:33</a></td>
+<td>重机枪兵群</td>
+<td>学会看举枪和起转，打断多方向交火</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://www.youtube.com/watch?v=AkAAPb4CnIs&t=371s">06:11</a></td>
+<td>Terrorkopter</td>
+<td>从打同层步兵转为守住对空射击高度</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://www.youtube.com/watch?v=AkAAPb4CnIs&t=944s">15:44</a></td>
+<td>Terrorkannon</td>
+<td>先处理持续制造敌人的源头</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://www.youtube.com/watch?v=AkAAPb4CnIs&t=1465s">24:25</a></td>
+<td>机甲遭遇</td>
+<td>高楼、投弹与夺取机甲，认识载具的两面性</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://www.youtube.com/watch?v=AkAAPb4CnIs&t=2226s">37:06</a></td>
+<td>Stealth Tank</td>
+<td>复合火力压迫，尝试从下方破坏</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://www.youtube.com/watch?v=AkAAPb4CnIs&t=2664s">44:24</a></td>
+<td>GR666</td>
+<td>从打倒转向移走对手，带入上一段装备</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://www.youtube.com/watch?v=AkAAPb4CnIs&t=3316s">55:16</a></td>
+<td>Megacockter</td>
+<td>楼体崩坏、滑索转场、气罐反击</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://www.youtube.com/watch?v=AkAAPb4CnIs&t=4154s">1:09:14</a></td>
+<td>Sky Fortress</td>
+<td>贴附移动目标，按部件转移位置</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="https://www.youtube.com/watch?v=AkAAPb4CnIs&t=4860s">1:21:00</a></td>
+<td>Rail Fortress</td>
+<td>一边向上推进，一边找出抵达核心的射线</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="https://www.youtube.com/watch?v=AkAAPb4CnIs&t=5394s">1:29:54</a></td>
+<td>Terrorbot</td>
+<td>把地面本身变成击败机器的条件</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://www.youtube.com/watch?v=AkAAPb4CnIs&t=5975s">1:39:35</a></td>
+<td>Acid Crawler</td>
+<td>留出虫群接近距离，躲避酸液侵蚀</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="https://www.youtube.com/watch?v=AkAAPb4CnIs&t=6668s">1:51:08</a></td>
+<td>Humongocrawler</td>
+<td>地下空间与吼叫坠石，突破外层后换目标</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="https://www.youtube.com/watch?v=AkAAPb4CnIs&t=7286s">2:01:26</a></td>
+<td>Terrorkrawler</td>
+<td>先逃再打，学会留遮顶和退出方向</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="https://www.youtube.com/watch?v=AkAAPb4CnIs&t=8109s">2:15:09</a></td>
+<td>Heart of the Hive</td>
+<td>争夺短暂通路，同时面对增援与推离</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="https://www.youtube.com/watch?v=AkAAPb4CnIs&t=8819s">2:26:59</a></td>
+<td>Satan</td>
+<td>亡灵、持续召唤、变形、追逃、巨型目标</td>
+</tr>
+<tr>
+<td>0</td>
+<td><a href="https://www.youtube.com/watch?v=AkAAPb4CnIs&t=11277s">3:07:57</a></td>
+<td>尾声</td>
+<td>退出作战节奏，完成战役收尾</td>
+</tr>
+</tbody></table>
+<p><strong>阅读提醒</strong>　1 和 4 按代表遭遇列出。Acid Crawler 还会再次出现。尾声的 0 沿用视频索引。旧攻略与 Forever 的细部布置有差异，下面分析核心过程，不声称逐个出生格相同。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>35　 /　 60</span></footer></section><section class="sheet ch07" id="p36"><header><b>07　 /　 战役与首领</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>01 至 03　先学会改变交火角度</h2><h3>01　Bruisers · 三个火力点不等于三条血条</h3>
+<p>早期短关让玩家在相距较远的小兵身上建立先手优势。结尾出现重机枪兵，普通兵身上成立的“露头就赢”开始失效。站在两名重敌之间，即便击倒一名，也可能来不及转身。<a class="cite" href="#ref10">[10]</a></p>
+<p><strong>解法 A</strong>　沿一边爬，从最外侧开始，一次只把一个枪口带进画面中心。<strong>解法 B</strong>　先拆上方的落脚点，使目标离开原射线。两者都在减少同一时间需要处理的方向。这里已经能看见后面大型首领战的雏形。</p>
+<h3>02　Terrorkopter · 站位随攻击改变</h3>
+<p>投下的炸弹能破坏落脚区，机枪又能封住横向移动。第一步看它在你上方还是侧上方，第二步才考虑输出。投弹时避开垂直落区，扫射时找高低差或空隙。攻略记录了利用发射架站位的做法，受相对位置影响，不视为绝对安全区。<a class="cite" href="#ref11">[11]</a></p>
+<p><strong>短手角色</strong>要主动寻找能贴近机体的高度。<strong>长射程角色</strong>可以先保平台，等机体移动到枪线。若用高爆手段清理周围杂兵，却连最后一块起跳台也拆掉，下一轮攻击机会就会减少。</p>
+<h3>03　Terrorkannon · 把出兵器当作建筑</h3>
+<p>炮口不断送来步兵甚至自爆兵。站远处清理每一波很直观，也会让每波都获得行动时间。利用炮身下方难以覆盖的位置，可优先接近本体。旧攻略还记录了破坏周边支撑令装置失效的路径。<a class="cite" href="#ref10">[10]</a><a class="cite" href="#ref11">[11]</a></p>
+<p><strong>这一组的递进</strong>　先把多名敌人拆成单挑，再学会接近会上下移动的敌人，最后理解清理产物与关闭来源的区别。早期允许的绕路，使玩家在枪法之外逐步发现破坏地形的价值。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>36　 /　 60</span></footer></section><section class="sheet ch07" id="p37"><header><b>07　 /　 战役与首领</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>04 至 06　装备的价值跨越遭遇</h2><h3>04　Robot Suits · 同一对象先是敌人，再是奖励</h3>
+<p>竖向建筑让坠落、楼板破坏和投弹兵的延时危险叠在一起。先清同一栋楼与直接走屋顶，承担的是两种失败风险。前者怕室内连续爆破，后者怕第一次跳失误。后段机甲提供第三个选项。<a class="cite" href="#ref10">[10]</a><a class="cite" href="#ref16">[16]</a></p>
+<p>从高处落到可夺机甲上交互，能把一次高风险接敌变成强火力推进。若当前人物已经能飞过楼顶，夺甲的绕行就未必值得。这里很适合观察<strong>同一奖励对不同角色的价值</strong>。</p>
+<h3>05　Stealth Tank · 安全距离是动态的</h3>
+<table>
+<thead>
+<tr>
+<th>相对位置</th>
+<th>主要压力</th>
+<th>应对</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>远处与高台</td>
+<td>炮弹越过地面遮挡</td>
+<td>看落点再移动，准备第二个平台</td>
+</tr>
+<tr>
+<td>与炮口齐高</td>
+<td>机枪持续覆盖</td>
+<td>在间隔中换层，别等子弹到身边才起跳</td>
+</tr>
+<tr>
+<td>贴近车体</td>
+<td>投弹填补近处盲区</td>
+<td>近距离输出后立刻离开手雷作用区</td>
+</tr>
+<tr>
+<td>车体下方</td>
+<td>地形厚度、坍塌和退路</td>
+<td>能快速挖掘时尝试削地基，别站在车正下方</td>
+</tr>
+</tbody></table>
+<p>三种火力互相覆盖，找到一种攻击的盲角只解决了当前一拍。有人选择从下方拆，也有人靠输出缩短暴露时间。<a class="cite" href="#ref10">[10]</a><a class="cite" href="#ref11">[11]</a></p>
+<h3>06　GR666 · 一次击倒不等于结束</h3>
+<p>火箭、手雷、跳砸与空袭轮流改变安全位置。对手倒下还可能重新起身。步兵路线应当在出手后保留横向回避区；手雷可以尝试打回，跳砸需要先看落点。另一条攻略路线是保住机甲和补给，在击倒后继续把目标往边界推。<a class="cite" href="#ref10">[10]</a><a class="cite" href="#ref11">[11]</a></p>
+<p><strong>反向理解补给摆放</strong>　如果弹药箱被放在战前，优势取决于能否把合适装备带进去。若放在战中，它又成为需要冒险换位才能收回的续航。装备教学到这里有了第二次用途。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>37　 /　 60</span></footer></section><section class="sheet ch07" id="p38"><header><b>07　 /　 战役与首领</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>07　Megacockter 如何让玩家停火</h2><p>这一战先让玩家逃离被摧毁的建筑，再让先前随手会打爆的丙烷罐成为反击关键。常规输出与真正的进度在这里分开。<a class="cite" href="#ref10">[10]</a><a class="cite" href="#ref11">[11]</a></p>
+<h3>第一幕　建筑是一只倒计时器</h3>
+<p>进入楼体后，巨型直升机持续破坏建筑。此时机体处在常规火力难以推进战斗的阶段。<strong>真正的进度是玩家爬到了多高。</strong> 每次停下清兵都在消耗脚下结构还能维持的时间。</p>
+<p>抢先打通向上的路有利，但若射击破坏了下一次攀沿的墙，自己就比追兵更早切断路径。只处理堵住转角或落点的目标，抵达上方滑索后再切换注意方向。</p>
+<h3>第二幕　滑索把纵向生存改成横向追赶</h3>
+<p>离开楼体后开始读前方屋顶、机头和罐口。滑索提供一段明确的方向变化。玩家需要停止沿用“所有东西都尽早清掉”的习惯，为下一幕留下可发射物。</p>
+<h3>第三幕　丙烷罐成为按位置触发的弹药</h3>
+<table>
+<thead>
+<tr>
+<th>观察</th>
+<th>操作</th>
+<th>失败反馈</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>机头尚未进入预计飞行线</td>
+<td>先移动到能点射罐子的角度</td>
+<td>太早开火，罐子飞空</td>
+</tr>
+<tr>
+<td>航线即将相交</td>
+<td>算上启动和飞行时间，单发触发</td>
+<td>太晚开火，机体已经离开</td>
+</tr>
+<tr>
+<td>罐子飞出</td>
+<td>先确保自己过得去，再看结果</td>
+<td>只盯命中，掉进断桥或中弹</td>
+</tr>
+<tr>
+<td>击毁演出开始</td>
+<td>站稳，等明确结算</td>
+<td>误把大爆炸当成即时无敌</td>
+</tr>
+</tbody></table>
+<p><strong>破坏力反转</strong>　大范围武器可能同时提前启动数个罐子，精准、可停火的武器反而容易把每只罐子留给不同窗口。最有价值的输入有时是松开开火键。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>38　 /　 60</span></footer></section><section class="sheet ch07" id="p39"><header><b>07　 /　 战役与首领</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>08 至 10　拆哪里比打多少更重要</h2><h3>08　Sky Fortress · 目标会丢掉玩家站的地方</h3>
+<p>前段有追踪弹、迫击和增援。先从一侧接近，处理外围武器与结构，再转移去另一侧。侧部脱离后，中段运动和出兵压力改变。旧资料有按四个模块和按左右两侧叙述的区别，这里按玩家需要转移的站位分段。<a class="cite" href="#ref10">[10]</a><a class="cite" href="#ref11">[11]</a></p>
+<p><strong>危险的瞬间</strong>发生在刚打掉一个部件时。一直依附这一侧输出的人，也可能正好失去自己的平台。先看能转移到的中段位置，再打最后几枪。贴近有机会绕过部分远程火力，同时缩短观察炮口变化的时间。</p>
+<h3>09　Rail Fortress · 让一枚导弹代替整段攀登</h3>
+<p>常规路线在堡垒移动时向上追，穿过杂兵和机关，在合适高度打开装甲并命中内部屏幕。追踪导弹和锯片会让每次停留更加昂贵。<a class="cite" href="#ref10">[10]</a><a class="cite" href="#ref11">[11]</a></p>
+<p><strong>另一条路线</strong>　Bro Dredd 可以尝试让第一枚制导弹从侧面开孔，第二枚沿同一孔进入核心。此时人物的任务只剩守住发射位置。第一发造成的地形改变，直接扩大了第二发能到达的范围。</p>
+<h3>10　Terrorbot · 让重力承担最后一击</h3>
+<p>机枪、手雷、追踪弹和跳砸同时威胁玩家与地面。核心思路是让机器不断下沉，最终落出可立足范围。自然打法诱导它反复落地，主动打法则先挖出下沉通道。<a class="cite" href="#ref10">[10]</a><a class="cite" href="#ref11">[11]</a></p>
+<table>
+<thead>
+<tr>
+<th>选择</th>
+<th>收益</th>
+<th>必须保住</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>站侧面诱导跳砸</td>
+<td>对角色挖掘能力要求低</td>
+<td>下一次闪避台，以及避开锯片的路线</td>
+</tr>
+<tr>
+<td>从侧下方削地</td>
+<td>更快创造落差</td>
+<td>与机体坠落路径错开的出口</td>
+</tr>
+<tr>
+<td>大范围持续破坏</td>
+<td>同时拆除杂兵掩体</td>
+<td>玩家自己的竖墙和返回点</td>
+</tr>
+</tbody></table>
+<p>三个首领分别要求拆外层、穿内核、掏脚下。命中提示本身不足以告诉玩家是否在推进目标。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>39　 /　 60</span></footer></section><section class="sheet ch07" id="p40"><header><b>07　 /　 战役与首领</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>11 至 14　安全区开始自行消失</h2><h3>11　Acid Crawler · 从看人改成看距离</h3>
+<p>异形成群接近，掩体可以被酸一点点削掉。大型虫口吐酸，普通方向的安全距离逐步缩短。可尝试从有遮顶的下方攻击，或把爆炸物投向张口处。前者依赖剩余土层，后者依赖对弹道和时机的判断。这类敌人之后还会出场。<a class="cite" href="#ref10">[10]</a><a class="cite" href="#ref11">[11]</a></p>
+<h3>12　Humongocrawler · 击退也能成为撤离工具</h3>
+<p>地下环境把威胁抬到了头顶。吐酸直接封锁正面，吼叫推开角色并伴随落石。试图全程顶着推力打，会反复经过危险带。顺势后撤，等坠物过去再靠近，反而把战斗切成可重复的小段。</p>
+<p>攻略对结束描述有详略差异。<a class="cite" href="#ref11">[11]</a> 记录了破坏口部再进入内部处理心脏的过程，<a class="cite" href="#ref10">[10]</a> 着重描述外部往返。读战时应观察口部是否已经开放，避免还在打失效外壳。</p>
+<h3>13　Terrorkrawler · 前半逃，后半造屋顶</h3>
+<p>先是追逐，巨虫从地面突入，留在原地输出的价值很低。进入正面对抗后，酸液、追踪导弹和近身驱离让长时间站在开放地面变得困难。可从地下保留一层遮顶后侧击，或利用张口期送入爆炸物。<a class="cite" href="#ref10">[10]</a><a class="cite" href="#ref11">[11]</a></p>
+<p>早期关卡奖励“把挡路的墙拆掉”，这里反过来要求<strong>在挖路时留下最后一层墙</strong>。打穿得太早，全屏危险就会直接落入自己的地道。</p>
+<h3>14　Heart of the Hive · 路有保质期</h3>
+<p>增援、推离与会再生的组织形成三重压力。正面硬冲要控制飞行敌人数量。侧掘可以缩短最后的暴露，但实际火力必须足以连续开路。制导弹则提供从远端尝试命中核心的办法。<a class="cite" href="#ref10">[10]</a><a class="cite" href="#ref11">[11]</a></p>
+<p>如果一段通道在角色穿过前就闭合，单纯提高对心脏的伤害并没有用。这里要比较的是<strong>开洞速度、角色通行时间和组织恢复速度</strong>。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>40　 /　 60</span></footer></section><section class="sheet ch07" id="p41"><header><b>07　 /　 战役与首领</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>15 与尾声　终战如何连续改换目标</h2><p>终战分段在不同攻略里有四段、五段等口径。下面以玩家何时需要换打法为分界。Bone Wurm 属地狱途中威胁，地狱段还可遇到传送门出口 <a class="cite" href="#ref32">[32]</a>。尾声 0 沿用流程章节标记。<a class="cite" href="#ref10">[10]</a><a class="cite" href="#ref11">[11]</a><a class="cite" href="#ref12">[12]</a></p>
+<h3>进入决战前</h3>
+<p>亡灵的再次起身、术士的持续召唤和死亡后的二次爆炸会污染来路。Bone Wurm 能放出追踪魂体和火球。先带开追踪物，再给自己留一条折返通道。若同时拆掉两侧墙，来自后方的第二个威胁就更难隔离。</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>该看哪里</th>
+<th>什么时候出手</th>
+<th>最危险的习惯</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Satan 的护场</td>
+<td>跳砸落点、火球、护场边缘</td>
+<td>保持距离打破护场，利用短暂停顿</td>
+<td>看到近身空档就冲进伤害区</td>
+</tr>
+<tr>
+<td>强化形态</td>
+<td>升空、瞬移、地面冲击和成对火焰</td>
+<td>确认重新出现的位置，再集中输出</td>
+<td>持续对着上一处位置开火</td>
+</tr>
+<tr>
+<td>Deathfield</td>
+<td>前方平台和跳跃弧顶</td>
+<td>边跑边击掉直接挡路者</td>
+<td>每个缺口都起满跳，撞入预设的火线</td>
+</tr>
+<tr>
+<td>巨型真身</td>
+<td>颈部、额头能源口与旋转光束</td>
+<td>接近头部，利用结构内外换侧，处理光束源</td>
+<td>只绕外围跑，失去攻击弱点的时间</td>
+</tr>
+<tr>
+<td>头部脱离</td>
+<td>火雨、下方喷吐和地面爆炸</td>
+<td>利用头部下沿形成遮挡，避开正下方喷吐</td>
+<td>把刚才的遮蔽点当永久安全区</td>
+</tr>
+<tr>
+<td>末段与结算</td>
+<td>残余爆炸、角色落脚、转场</td>
+<td>先求存活，确认结算再放松</td>
+<td>把首领表演与关卡结束合并判断</td>
+</tr>
+</tbody></table>
+<h3>为什么尾声需要单列</h3>
+<p>一路上很多关只需击倒小型恶魔、升旗、抓住直升机就能离开。最后一次对抗把这个迅速完成的动作延长，要求玩家处理不同形态再进入收尾。重复使用同一反派的好处，是用早已形成的预期制造一次明显的节奏反差。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>41　 /　 60</span></footer></section><section class="sheet ch07" id="p42"><header><b>07　 /　 战役与首领</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>首领战的胜利条件对照</h2><p>重看首领战时，把“打到它了”再分成命中、造成有效变化、完成阶段、触发结算四件事。按战役资料 <a class="cite" href="#ref10">[10]</a><a class="cite" href="#ref11">[11]</a><a class="cite" href="#ref12">[12]</a> 归纳，下列是进度证据和典型误读，非程序判定顺序。</p>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>优先改变的东西</th>
+<th>可观察到的进度</th>
+<th>常见无效努力</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Terrorkopter</td>
+<td>机体耐久及自身站位</td>
+<td>在攻击间隔打中机体并保住平台</td>
+<td>全程打炸弹，错过对空输出</td>
+</tr>
+<tr>
+<td>Terrorkannon</td>
+<td>炮体或支撑</td>
+<td>出兵来源被摧毁</td>
+<td>只清落地小兵</td>
+</tr>
+<tr>
+<td>Stealth Tank</td>
+<td>车体和接近角度</td>
+<td>能稳定命中且退出投弹区</td>
+<td>守在单一武器盲角不动</td>
+</tr>
+<tr>
+<td>GR666</td>
+<td>对方姿态与距边缘的位置</td>
+<td>倒地后继续移向边界</td>
+<td>看到倒下立刻停手</td>
+</tr>
+<tr>
+<td>Megacockter</td>
+<td>追赶进度、气罐发射时机</td>
+<td>完成爬楼转场，气罐撞击机体</td>
+<td>在逃跑段追求常规伤害</td>
+</tr>
+<tr>
+<td>Sky Fortress</td>
+<td>外部组件</td>
+<td>部件脱落，中段单独运动</td>
+<td>站在即将脱落的部件上贪输出</td>
+</tr>
+<tr>
+<td>Rail Fortress</td>
+<td>侧墙与内部屏幕</td>
+<td>弹道真正进入内层</td>
+<td>只打朝向错误的外壳</td>
+</tr>
+<tr>
+<td>Terrorbot</td>
+<td>承重地面</td>
+<td>机体持续下降直至坠落</td>
+<td>集中攻击一个部位却不观察落差</td>
+</tr>
+<tr>
+<td>Acid Crawler</td>
+<td>口部机会和安全厚度</td>
+<td>攻击能打进目标，地道仍可撤出</td>
+<td>认为酸液永远打不穿地面</td>
+</tr>
+<tr>
+<td>Humongocrawler</td>
+<td>外部与内部目标</td>
+<td>入口变化后切换至内部</td>
+<td>在旧目标前承受下一波坠石</td>
+</tr>
+<tr>
+<td>Terrorkrawler</td>
+<td>追逐与对峙两段</td>
+<td>从移动避险转为安全反击</td>
+<td>对峙时仍在无遮挡地表奔跑</td>
+</tr>
+<tr>
+<td>Hive Heart</td>
+<td>可保持开放的通路</td>
+<td>可以触及心脏并持续输出</td>
+<td>只消灭新生单位</td>
+</tr>
+<tr>
+<td>Satan</td>
+<td>护场、逃生线、能源口和头部</td>
+<td>形态或场景改变，最后进入结算</td>
+<td>重复上一阶段的打法</td>
+</tr>
+</tbody></table>
+<p><strong>简化成一句判断</strong>　如果输出没有推进战斗，先看是否还处于逃跑段，再看目标有没有换部位，最后检查真正需要破坏的是否是承重物。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>42　 /　 60</span></footer></section><section class="sheet ch08" id="p43"><header><b>08　 /　 支线与模式</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>六个秘密行动与补给循环</h2><p>战役地图的橙色 C 提供额外挑战。通过后，对应奖励可在之后的关卡中作为道具出现。<strong>解锁、在本局看到、拿到、用出</strong>是四个不同环节。下面按 Forever 录像 <a class="cite" href="#ref28">[28]</a> 排列，任务简报名交叉参考主机攻略 <a class="cite" href="#ref32">[32]</a>，效果见 <a class="cite" href="#ref15">[15]</a><a class="cite" href="#ref27">[27]</a>。</p>
+<table>
+<thead>
+<tr>
+<th>简报与定位</th>
+<th>奖励</th>
+<th>如何改变下一次遭遇</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Orange <a href="https://www.youtube.com/watch?v=vu2rF6o27h4&t=17s">00:17</a></td>
+<td>Ammo Crate 弹药箱</td>
+<td>补特殊技。满库存时先判断能否安全用掉一次，空箱前别急着换人</td>
+</tr>
+<tr>
+<td>Apricot <a href="https://www.youtube.com/watch?v=vu2rF6o27h4&t=200s">03:20</a></td>
+<td>Vitamins 维生素</td>
+<td>加快移动，强化抓投并制造威慑。适合跨大段阵地，小平台要更早停步</td>
+</tr>
+<tr>
+<td>Cantaloupe <a href="https://www.youtube.com/watch?v=vu2rF6o27h4&t=285s">04:45</a></td>
+<td>Mech Drop 机甲投送</td>
+<td>通过信号标记把载具送进场，先清落区，再规划耗尽燃料后的出口</td>
+</tr>
+<tr>
+<td>Tangerine <a href="https://www.youtube.com/watch?v=vu2rF6o27h4&t=444s">07:24</a></td>
+<td>RC Car 遥控车</td>
+<td>把可引爆的小车送入危险位置，受击也可能提前爆。本体应留在掩护里</td>
+</tr>
+<tr>
+<td>Yam <a href="https://www.youtube.com/watch?v=vu2rF6o27h4&t=616s">10:16</a></td>
+<td>Time Slow 慢时</td>
+<td>让其他角色也获得短暂反应余量。用在越过第一轮火力前，收益高于事后使用</td>
+</tr>
+<tr>
+<td>Cheddar <a href="https://www.youtube.com/watch?v=vu2rF6o27h4&t=704s">11:44</a></td>
+<td>Alien Pheromones 信息素</td>
+<td>诱集异形再爆破。投放点要与撤离路线错开，否则怪群先堵住自己</td>
+</tr>
+</tbody></table>
+<h3>支线如何教会奖励的用法</h3>
+<p>Apricot 的大跨度考验助跑。Cantaloupe 要把夺来的机甲燃料留给宽沟。Yam 围绕 Time Bro 的慢时和补给衔接展开。把能力放在一段足以显露差别的路线里，玩家获得道具时也知道该等什么场景。<a class="cite" href="#ref32">[32]</a></p>
+<p><strong>版本核对</strong>　2020 视频 <a class="cite" href="#ref15">[15]</a> 的第 3、4 个任务是遥控车、机甲，2023 视频 <a class="cite" href="#ref28">[28]</a> 顺序相反。请按简报名和通关奖励认任务，避免把自己尚未拿到的道具算成已解锁。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>43　 /　 60</span></footer></section><section class="sheet ch08" id="p44"><header><b>08　 /　 支线与模式</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>肌肉神殿与两种结局</h2><p>Forever 让 Indiana Brones 固定承担四个 Muscle Temple 挑战。固定角色降低了随机武器干扰，关卡可以围绕鞭子抓点、跳跃节奏和机关摆位提出更窄的要求。通关解锁的 Flex 可供其他角色使用。<a class="cite" href="#ref01">[01]</a><a class="cite" href="#ref02">[02]</a></p>
+<table>
+<thead>
+<tr>
+<th>简报码与录像</th>
+<th>蛇量提示</th>
+<th>奖励与可核实的含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Self Tan <a href="https://www.youtube.com/watch?v=vu2rF6o27h4&t=896s">14:56</a></td>
+<td>少量</td>
+<td>Invincible Flex，提供防护用途。具体持续时间和能否抗压砸需单测</td>
+</tr>
+<tr>
+<td>Bronzed <a href="https://www.youtube.com/watch?v=vu2rF6o27h4&t=1127s">18:47</a></td>
+<td>最多</td>
+<td>Golden Flex。能确认解锁对应关系，现有资料不足以确定完整伤害和收益规则</td>
+</tr>
+<tr>
+<td>Cocoa Butter <a href="https://www.youtube.com/watch?v=vu2rF6o27h4&t=1264s">21:04</a></td>
+<td>更多</td>
+<td>Air Flex，预告名 Air Jump Flex。空中补跳扩大失误修正空间</td>
+</tr>
+<tr>
+<td>Pumped Iron <a href="https://www.youtube.com/watch?v=vu2rF6o27h4&t=1539s">25:39</a></td>
+<td>无</td>
+<td>Quantum Flex，预告名 Teleport Flex。拿到相应能力后可朝障碍使用，越过铁墙</td>
+</tr>
+</tbody></table>
+<p>名称对应参考预告 <a class="cite" href="#ref29">[29]</a>、流程 <a class="cite" href="#ref28">[28]</a> 与攻略 <a class="cite" href="#ref32">[32]</a>。蛇量是简报笑点与相对标记，不是敌人数值。</p>
+<h3>为什么解锁了仍只能摆普通姿势</h3>
+<p>Steam 讨论中由开发者标出的回答指出，带金鹰标记的大箱子会随机掉落特殊 Flex。<a class="cite" href="#ref30">[30]</a> 因此“任一角色可用”说的是角色资格，不能由此推出“随时可在四个效果里自由选”。普通秀肌肉、拾取特殊效果与激活特殊效果要分别观察。</p>
+<h3>白宫尾声的反转</h3>
+<p>主线结尾回到地图，在 Washington, DC 的 0 区进入白宫。正常路线通过迎接场面继续向右。另一路线是在与总统击掌后、对方离开前发动攻击，触发隐藏演出。见 <a href="https://www.youtube.com/watch?v=vu2rF6o27h4&t=1910s">31:50</a> 与 <a class="cite" href="#ref31">[31]</a><a class="cite" href="#ref32">[32]</a>。不同资料称为隐藏结局或坏结局，不据此推断存在额外战役树。</p>
+<p><strong>设计上的回收</strong>　击掌在合作中用来互相帮助，最后被放进礼仪场景。玩家已经熟悉的动作突然多出一次违背场合的选择，一段很短的尾声就能形成第二个笑点。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>44　 /　 60</span></footer></section><section class="sheet ch08" id="p45"><header><b>08　 /　 支线与模式</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>同一套规则怎样变成不同模式</h2><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>短期目标</th>
+<th>失败成本与策略变化</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Campaign 战役</td>
+<td>选区、逐段突破、完成区域和尾声</td>
+<td>允许局部重试。愿意绕路试角色、收集补给、做支线</td>
+</tr>
+<tr>
+<td>Arcade 街机</td>
+<td>减少世界地图与剧情间隔，连续打关</td>
+<td>更适合反复验证某区路线。关段选择与开放进度见版本菜单</td>
+</tr>
+<tr>
+<td>Ironbro</td>
+<td>带着有限幸存名单完成战役</td>
+<td>一次普通失误会减少后续选择。应保住难替代的能力</td>
+</tr>
+<tr>
+<td>Explosion Run</td>
+<td>在连续爆炸摧毁地形前通过计时路线</td>
+<td>停下来观察也在付成本。提前判断可跳距离优先于清兵</td>
+</tr>
+<tr>
+<td>Deathmatch</td>
+<td>在对抗中消灭对手、争取生存</td>
+<td>玩家会学习落点和发射节奏，破坏会改变下一次交锋</td>
+</tr>
+<tr>
+<td>Race</td>
+<td>抢先抵达目标</td>
+<td>超越和干扰都有价值，拆前路也可能害到自己</td>
+</tr>
+<tr>
+<td>自定义战役</td>
+<td>遵循作者设置的出生、限制和成功条件</td>
+<td>不能把本篇的自由选路或撤离方式视为必然</td>
+</tr>
+</tbody></table>
+<p>官方商店列出合作、对抗、爆炸竞速与编辑器 <a class="cite" href="#ref01">[01]</a>。街机说明见 <a class="cite" href="#ref25">[25]</a>。历史公告可核对 Race、选角与平局处理 <a class="cite" href="#ref26">[26]</a>。Brodown 也见于对抗平局的加赛记录 <a class="cite" href="#ref34">[34]</a>，不把它计作独立主战役。</p>
+<h3>Hard 究竟难在哪里</h3>
+<p>社区观察集中在敌人的察觉后反应、射击或投掷间隔、快速单位接近速度、部分首领攻击和追逐压力。<a class="cite" href="#ref06">[06]</a><a class="cite" href="#ref14">[14]</a> 不把这些观察简化成所有敌人统一加血或统一倍速。</p>
+<ul>
+<li><strong>普通模式</strong>允许暴露后再判断。困难模式下，翻上屋顶才决定打谁可能已经太迟。</li>
+<li><strong>困难模式</strong>压缩当下的动作时间。Ironbro 扩大一次错误影响的关卡范围。两者可叠加，机制不同。</li>
+<li><strong>旧资料风险</strong>　Ironbro 旧攻略写了当时的 30 人上限。更新后常规池为 41 人，不能用旧数字当现行上限，也不能只凭常规池反推所有模式计数。<a class="cite" href="#ref05">[05]</a><a class="cite" href="#ref10">[10]</a></li>
+</ul>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>45　 /　 60</span></footer></section><section class="sheet ch08" id="p46"><header><b>08　 /　 支线与模式</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>合作里的四种共享成本</h2><p>最多四人，可本地或在线合作，Steam 亦列 Remote Play Together 等方式。<a class="cite" href="#ref01">[01]</a> 合作多了枪口，也多了需要同时保护的落点。多人体验的关键往往发生在两个人想往不同方向走的时候。<a class="cite" href="#ref04">[04]</a><a class="cite" href="#ref24">[24]</a></p>
+<h3>视野、资源、地形、时间</h3>
+<table>
+<thead>
+<tr>
+<th>共享项</th>
+<th>常见冲突</th>
+<th>合作能增加的收益</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>视野</td>
+<td>快角色往前冲，慢角色还在下层找出口</td>
+<td>一人看前方枪线，一人观察脚下和身后</td>
+</tr>
+<tr>
+<td>俘虏和补给</td>
+<td>抢着换角使后一名阵亡者缺少返场机会</td>
+<td>幸存者通过救援让等待者重新参与</td>
+</tr>
+<tr>
+<td>建筑结构</td>
+<td>爆破手拆掉同伴的攀爬墙，重物落到队友头顶</td>
+<td>一人在侧面开洞，另一人提前守住出口</td>
+</tr>
+<tr>
+<td>反应时间</td>
+<td>慢时、爆炸、转场改变大家的节奏</td>
+<td>两人靠近配合近战交互击掌，利用短暂慢时同步进攻</td>
+</tr>
+</tbody></table>
+<h3>两人、三人和四人如何改变打法</h3>
+<p><strong>双人</strong>最适合观察互补。Indiana 先借顶板摆到对面，Brommando 等落地再拆墙。先后顺序颠倒，强力组合立刻互相抵消。</p>
+<p><strong>三人</strong>有条件留下一个人在上层观察。第一人打穿墙，第二人守缺口，第三人确认回程与笼子。代价是最后一人可能在清场时完全没有事做。</p>
+<p><strong>四人</strong>足以瞬间消灭重敌，也最容易让主角轮廓、敌弹和落点同时消失。可按上下两路轮换开火，先越过同一段狭桥再释放大范围特殊技。以上是配合示例，没有固定职业要求。</p>
+<h3>撤离为什么既好笑又容易吵架</h3>
+<p>到达终点的人已经完成个人目标，落后的同伴还在抢最后一次上机机会。若前者立即登梯，个人成功与全员登机就可能分离。局部直伤、场景爆炸、压砸、坠落和撤离掉队必须分别归因。网络延迟与镜头边界没有在此实测。<a class="cite" href="#ref04">[04]</a><a class="cite" href="#ref06">[06]</a><a class="cite" href="#ref23">[23]</a><a class="cite" href="#ref24">[24]</a></p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>46　 /　 60</span></footer></section><section class="sheet ch08" id="p47"><header><b>08　 /　 支线与模式</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>对抗、竞速与 Ironbro 的不同解题方式</h2><h3>Deathmatch　把首轮进攻当作地形投资</h3>
+<p>对手也能拆掩体、躲过明显的爆炸、等待你换弹。开场可分三步判断。先看双方谁更依赖距离，再看高地是否有第二条进入路线，最后看第一枪会不会打开对手更需要的路。历史版本有选角、胜局记录和同归于尽后的决胜处理。<a class="cite" href="#ref07">[07]</a><a class="cite" href="#ref26">[26]</a><a class="cite" href="#ref34">[34]</a><a class="cite" href="#ref35">[35]</a></p>
+<table>
+<thead>
+<tr>
+<th>对局推演</th>
+<th>先手的价值</th>
+<th>对方可能怎样回应</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>火箭对短剑</td>
+<td>炸掉对方中途踏板，迫其绕行</td>
+<td>剑士沿下层挖近，借突进越过最后一段</td>
+</tr>
+<tr>
+<td>远射对全息</td>
+<td>先破坏可能的换位落点</td>
+<td>分身放在上一层，逼射手放弃唯一视线</td>
+</tr>
+<tr>
+<td>蓄力对高速移动</td>
+<td>逼对方经过固定入口</td>
+<td>假装翻墙，骗出蓄力后改从侧面进</td>
+</tr>
+</tbody></table>
+<p>对战不能直接照搬单人强度榜。能一口气吃掉整排杂兵的技能，在只有一个会观察的人时可能没有连锁对象。多人对抗的具体选角限制、几胜结束和可用地图随版本与设置核对。</p>
+<h3>Race 与 Explosion Run　是谁在追赶你</h3>
+<p>竞速时相对位置最重要。领先者可考虑拆掉后方的桥，但停下来射击本身就在让出距离。落后者可以借前人打开的洞抄近路。爆炸追赶时，压力由关卡推进产生，拆同一座桥可能只留下自己需要跨过的更宽缺口。<a class="cite" href="#ref01">[01]</a><a class="cite" href="#ref26">[26]</a></p>
+<h3>Ironbro　名单里最稀缺的是什么</h3>
+<p>假设还剩五名角色，四人都能快速挖土，只有一人擅长在空中持续换位。下一段若是垂直追逐，当前救援多增加一人和牺牲唯一的空中角色未必能互相抵消。反过来，一直保存所有特殊技却死在笼前，说明玩家把可恢复的资源看得比无法挽回的机会更重。</p>
+<p><strong>关键差异</strong>　普通战役鼓励积累试错经验。Ironbro 将其中一部分试错移到正式挑战之前。先在街机熟悉机关，再在名单有限的战役里减少无意义接敌，是两种模式相互支持的地方。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>47　 /　 60</span></footer></section><section class="sheet ch08" id="p48"><header><b>08　 /　 支线与模式</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>17 项 Steam 成就怎样重新组织玩法</h2><p>按 Steam 公开统计与社区隐藏条目整理 <a class="cite" href="#ref20">[20]</a><a class="cite" href="#ref21">[21]</a><a class="cite" href="#ref22">[22]</a>。左列用简写便于检索。这里讨论触发目标，不把某一次成功录像当成唯一完成方式。</p>
+<table>
+<thead>
+<tr>
+<th>成就简名</th>
+<th>要求或常用完成方式</th>
+<th>额外教会了什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Area Liberated</td>
+<td>完成战役</td>
+<td>建立基础通关线</td>
+</tr>
+<tr>
+<td>A Very Particular Set of Skills</td>
+<td>困难通关</td>
+<td>提前判断首轮火力</td>
+</tr>
+<tr>
+<td>You’re the Disease…</td>
+<td>完成 Ironbro</td>
+<td>跨区域保存名单</td>
+</tr>
+<tr>
+<td>I’ll Give You a War…</td>
+<td>困难 Ironbro 通关</td>
+<td>长期风险叠加短期反应压力</td>
+</tr>
+<tr>
+<td>There Can Bro Only One</td>
+<td>战役全程不死</td>
+<td>主动放弃依赖复活的习惯</td>
+</tr>
+<tr>
+<td>Hot Brotato</td>
+<td>用反投手雷击杀敌人</td>
+<td>读引信和近战距离</td>
+</tr>
+<tr>
+<td>Your Eyes Can Deceive You</td>
+<td>用反弹子弹击杀</td>
+<td>把敌人的出手当资源</td>
+</tr>
+<tr>
+<td>Shaken, Not Stirred</td>
+<td>用马提尼酒杯击杀</td>
+<td>发现序列里第一件道具也有用</td>
+</tr>
+<tr>
+<td>The Last Supper</td>
+<td>一枚火鸡炸弹击杀十名敌人</td>
+<td>留下增援源，先聚后杀</td>
+</tr>
+<tr>
+<td>Rest In Pieces</td>
+<td>用爆裂拳让撒旦爆开</td>
+<td>把特定动作带到终点</td>
+</tr>
+<tr>
+<td>You Know How I Said…</td>
+<td>用 Brommando 把撒旦扔下悬崖</td>
+<td>克制火箭本能，保住可投目标</td>
+</tr>
+<tr>
+<td>I Must Be On Broadway</td>
+<td>Time Bro 慢时中连续踢击同一未落地敌人三次</td>
+<td>在空中维持目标</td>
+</tr>
+<tr>
+<td>No Ticket</td>
+<td>Indiana 在空中堡垒把敌人扔下去</td>
+<td>让场景、人物、动作三者重合</td>
+</tr>
+<tr>
+<td>Front Row Tickets…</td>
+<td>四名玩家同屏同时秀肌肉</td>
+<td>给合作玩家一个非战斗同步目标</td>
+</tr>
+<tr>
+<td>You’re Fired</td>
+<td>用丙烷罐发射敌人致死</td>
+<td>理解物件方向和载人性质</td>
+</tr>
+<tr>
+<td>I’ll Be Back</td>
+<td>Brominator 金属状态死亡</td>
+<td>测试保护的边界</td>
+</tr>
+<tr>
+<td>I Did Not Want…</td>
+<td>世界地图用直升机消灭全部海鸥</td>
+<td>发现地图也有可互动内容</td>
+</tr>
+</tbody></table>
+<p><strong>反向激励</strong>　普通关里看见运兵车通常会尽快打掉。为完成火鸡炸弹的十杀，玩家却希望它继续运人。一个额外判定就能让熟悉的对象换一套用途。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>48　 /　 60</span></footer></section><section class="sheet ch09" id="p49"><header><b>09　 /　 视听、叙事与创作</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>界面把信息分到哪里</h2><p>玩家很少有时间在火力中读长句。最迫切的问题是“我在哪里、刚换成了谁、那颗东西会不会马上炸”。把画面按决策寿命拆开，可以看出每层为什么需要不同提示。<a class="cite" href="#ref02">[02]</a><a class="cite" href="#ref04">[04]</a><a class="cite" href="#ref06">[06]</a><a class="cite" href="#ref35">[35]</a></p>
+<table>
+<thead>
+<tr>
+<th>信息层</th>
+<th>承担的内容</th>
+<th>玩家最需要它的时刻</th>
+<th>容易被什么盖住</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>角色本体</td>
+<td>轮廓、手持物、朝向、是否在空中</td>
+<td>换人后第一次动作之前</td>
+<td>四人重叠、同色背景、浓烟</td>
+</tr>
+<tr>
+<td>敌人与物件</td>
+<td>枪口、闪烁、投射方向、危险状态</td>
+<td>进入新屏幕、翻墙前</td>
+<td>弹壳、燃烧、爆炸碎屑</td>
+</tr>
+<tr>
+<td>个人 HUD</td>
+<td>头像、玩家颜色、生命或胜局、特技图标</td>
+<td>刚救人、刚复活、准备释放技能</td>
+<td>视线离开主角所需的时间</td>
+</tr>
+<tr>
+<td>区域和关段提示</td>
+<td>威胁简报、角色亮相、首领登场</td>
+<td>需要从跑图切到识别新目标时</td>
+<td>熟练玩家想尽快恢复控制</td>
+</tr>
+<tr>
+<td>结算</td>
+<td>旗、直升机、区域解放等确认</td>
+<td>判断是否可以停止操作</td>
+<td>胜利演出与仍危险的战场并存</td>
+</tr>
+<tr>
+<td>菜单与地图</td>
+<td>战役、难度、加入、可选行动</td>
+<td>开局、朋友加入和长关后休整</td>
+<td>任务提示与实际奖励出现时机不一致</td>
+</tr>
+</tbody></table>
+<h3>用三个时刻读 HUD</h3>
+<p><strong>换人前</strong>看还有几次旧特技，决定是否先用。<strong>换人时</strong>先定位身体，再确认头像与图标；弹药符号还能提示这次拿到的是枪弹、标记还是状态技能。<strong>出手后</strong>看库存、角色姿态和场上物体有没有一起变化。召来的坦克已经存在时，HUD 不再是判断收益的唯一地方。</p>
+<h3>镜头的代价</h3>
+<p>单人冲得快，会压缩屏幕前沿留给反应的距离。多人拉得开，镜头还要兼顾落后者。评价一段死亡是否可读，可回到死亡前一瞬，先找本人，再找致命物的来源，最后看是否有足够空间完成闪避。若三者无法同时读到，难点就不只来自敌人。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>49　 /　 60</span></footer></section><section class="sheet ch09" id="p50"><header><b>09　 /　 视听、叙事与创作</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>像素、音乐与夸张暴力的节拍</h2><h3>美术怎样预告操作</h3>
+<p>粗轮廓让玩家在很小的身体上识别长枪、火箭筒、剑和异常体型。地形以小块为单位塌落，给出可测量的距离。钢结构与土层的材质差，帮助判断哪里适合开洞。红桶让人先想到爆炸，阀口朝向再补充飞行方向。</p>
+<p>同一套视觉语言也有冲突。前景飞溅物、碎土和倒地单位都在高速移动，余下的一颗敌弹却更重要。人物越多、爆炸越近，辨认细小危险的成本越高。四人时的混乱已有评测记录。<a class="cite" href="#ref04">[04]</a></p>
+<h3>声音怎样替代眼睛</h3>
+<table>
+<thead>
+<tr>
+<th>声音</th>
+<th>玩家可得到的信息</th>
+<th>与画面的关系</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>武器起转、点射与连射</td>
+<td>当前角色是否已经开始输出</td>
+<td>刚换人时，音色可补充人物轮廓</td>
+</tr>
+<tr>
+<td>惨叫、爆破、物体碰撞</td>
+<td>屏幕别处也发生变化</td>
+<td>确认连锁发生，但不能保证火线已清</td>
+</tr>
+<tr>
+<td>登场语音与短促乐句</td>
+<td>场景进入新段落</td>
+<td>把注意力拉回人物或目标</td>
+</tr>
+<tr>
+<td>关内打击乐</td>
+<td>维持前进冲动</td>
+<td>让跑动和连续射击容易形成节奏</td>
+</tr>
+<tr>
+<td>首领配乐、终点吉他</td>
+<td>拉长对抗，随后集中释放</td>
+<td>分开“正在作战”和“阶段终于结束”的情绪</td>
+</tr>
+</tbody></table>
+<p>作曲者 Deon van Heerden 的项目页列出打击乐主导的关内音乐、力量金属短句、混合编制首领配乐与关末吉他，还列有 Strident 的主题歌。上表对玩家心理的解释为本文分析，未测量游戏实际分轨和混音优先级。<a class="cite" href="#ref33">[33]</a></p>
+<h3>一次爆炸为什么能同时有效又碍事</h3>
+<p>先有很小的输入，随即出现大尺度画面变化，最后是短暂安静与残留物。结果远大于动作，提供强烈的力量感。若安静期还藏着第二枚延时爆桶，刚刚用来表示成功的信号又可能误导玩家。最理想的观察点是爆炸结束后还活着的东西。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>50　 /　 60</span></footer></section><section class="sheet ch09" id="p51"><header><b>09　 /　 视听、叙事与创作</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>叙事怎样藏在规则里</h2><h3>三层同时发生的动作片笑话</h3>
+<p><strong>人物层</strong>　把熟悉的动作片能力压缩到一眼能认的道具和动作里。认得原型的人能猜到喷气背包、鞭子或金属骨架的用途。没看过影片的人也能通过动作反馈学会。缩短说明的代价，是少数基于典故的序列和特殊交互不容易第一次猜中。<a class="cite" href="#ref04">[04]</a><a class="cite" href="#ref07">[07]</a></p>
+<p><strong>任务层</strong>　地图点名、威胁等级、突入、解救、升旗、直升机离场，反复使用简单的英雄片结构。每段都能迅速明确大方向，具体经过却交给场景连锁。越到后段，敌人从武装部队扩展到异形和地狱，任务口吻与实际荒唐程度的差距越来越大。<a class="cite" href="#ref01">[01]</a><a class="cite" href="#ref10">[10]</a><a class="cite" href="#ref12">[12]</a></p>
+<p><strong>结果层</strong>　系统一边庆祝“解放”，一边允许玩家为了赶时间把楼、桥甚至友军脚下的平台一起掀翻。宏大的胜利语气和眼前的废墟产生反差。这是本文对讽刺效果的解读，不推定所有玩家或作者只接受一种政治解释。</p>
+<h3>Forever 新内容究竟改了哪些规则</h3>
+<table>
+<thead>
+<tr>
+<th>内容变化</th>
+<th>旧习惯</th>
+<th>新增压力</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>沙漠场景、沙袋与铁丝网</td>
+<td>看清前方就水平冲过去</td>
+<td>要分辨低掩护、通路和接触危险</td>
+</tr>
+<tr>
+<td>摩托与固定大机枪</td>
+<td>把同一高度的敌人看成单次点射</td>
+<td>一边是快速越线，一边是持续封线</td>
+</tr>
+<tr>
+<td>飞艇投送与高处火力</td>
+<td>把上方当成逃离地面爆炸的安全区</td>
+<td>头顶可能同时产生敌人和弹体</td>
+</tr>
+<tr>
+<td>六人扩池</td>
+<td>按熟悉的直线武器规划</td>
+<td>反射、遥爆、自救、穿墙等例外更常进入判断</td>
+</tr>
+<tr>
+<td>肌肉神殿</td>
+<td>秀肌肉主要是表演</td>
+<td>特定拾取使原有动作也有功能</td>
+</tr>
+</tbody></table>
+<p>开发组在更新公告谈到曾尝试的程序生成和独立 Roguelite 方向没有按那种形式落地。不要把随机换人、地图可挖和遭遇差异直接写成整套主线由程序随机生成。<a class="cite" href="#ref02">[02]</a></p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>51　 /　 60</span></footer></section><section class="sheet ch09" id="p52"><header><b>09　 /　 视听、叙事与创作</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>关卡编辑器揭示的设计层次</h2><p>编辑器把内容拆成战役组织、关卡设置、地形、可交互物和触发器。公开教程能说明作者控制哪些变量，不能据此还原引擎内部类结构。<a class="cite" href="#ref08">[08]</a><a class="cite" href="#ref13">[13]</a><a class="cite" href="#ref19">[19]</a></p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>典型设置</th>
+<th>最容易发生的联动错误</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Campaign</td>
+<td>关段尺寸、顺序、增删和跳转</td>
+<td>调整顺序后，显式关卡编号可能指向别处</td>
+</tr>
+<tr>
+<td>Meta</td>
+<td>主题、出生方式、相机、天气、音效、角色限制、部分对象概率</td>
+<td>用随机角色测试过一次，就认定所有人都能过</td>
+</tr>
+<tr>
+<td>Terrain</td>
+<td>背景、土岩、有机组织、建筑与碰撞</td>
+<td>把纯背景误认成可站物；入口车体撞坏预置物</td>
+</tr>
+<tr>
+<td>Doodads</td>
+<td>敌人、笼、旗、载具、机关、首领</td>
+<td>关键对象放在可坠落结构上，尚未触发就离场</td>
+</tr>
+<tr>
+<td>对象属性</td>
+<td>为目标指定 Tag 等标识</td>
+<td>名字不一致，实体被摧毁却没有后续</td>
+</tr>
+<tr>
+<td>Triggers</td>
+<td>区域、时间、实体条件，动作和延时</td>
+<td>玩家从地下通过而绕开窄触发带</td>
+</tr>
+<tr>
+<td>File 与运行</td>
+<td>保存、测试、发布、自定义战役浏览</td>
+<td>作者按预定路线通过，无法保证其他路径可收尾</td>
+</tr>
+</tbody></table>
+<h3>终点至少有三种组织方法</h3>
+<p><strong>标准撤离</strong>　把 Pure Evil 与 CheckPoint 配在一起，处理恶魔、升旗、登机。<strong>区域成功</strong>　用区域触发 LevelSuccess。<strong>静默跳转</strong>　通过 GoToLevelSilent 指到后续关段，可省略直升机流程。三者在叙事停顿和多人集合上效果不同。<a class="cite" href="#ref08">[08]</a><a class="cite" href="#ref13">[13]</a></p>
+<h3>从作者视角看一次连锁</h3>
+<p>教程示例允许给可破坏对象命名，再在其被毁时触发轰炸。<a class="cite" href="#ref08">[08]</a> 玩家从远处误伤它、敌人先打爆它、两名玩家分处目标两侧，都可能改变事件发生时的位置关系。因此关卡审查不能只看“事件有没有发生”，还要看<strong>事件发生时谁正站在哪里</strong>。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>52　 /　 60</span></footer></section><section class="sheet ch09" id="p53"><header><b>09　 /　 视听、叙事与创作</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>用两次测试看清一关的结构</h2><p>以下为拆解用的假想测试场。它说明怎样验证“玩家能自由走”和“目标必然可读”是否同时成立。没有制作或上传创意工坊地图。</p>
+<h3>测试一　爆破是否真的带来选择</h3>
+<p>设有一座三层岗楼，中层关人、上层架枪、底层通往出口。第一次只给水平枪械，第二次允许火箭。保持起点、目标、敌人和笼子位置不动。记录第一枪的位置、是否救人、最后从哪层经过、失败后换不换路径。</p>
+<table>
+<thead>
+<tr>
+<th>观察结果</th>
+<th>可能原因</th>
+<th>进一步辨别</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>两组都只从底层走</td>
+<td>上层回报太低，或底层过于安全</td>
+<td>只把笼子移到楼顶，观察是否有人改变路线</td>
+</tr>
+<tr>
+<td>火箭组都过不去</td>
+<td>必经平台易碎，或玩家未看清落脚</td>
+<td>保留一根侧墙，检查是否能补救</td>
+</tr>
+<tr>
+<td>都能过，几乎不救人</td>
+<td>当下角色太适合，换人损失高</td>
+<td>把救援移到重敌之后，保留先用后救的机会</td>
+</tr>
+<tr>
+<td>成功率接近，录像差别大</td>
+<td>不同工具各有解法</td>
+<td>对照成功前是否做过不同决策，排除随机爆炸碰巧放行</td>
+</tr>
+</tbody></table>
+<h3>测试二　作者有没有把剧情放在唯一一条路上</h3>
+<p>先按明路走过狭窄区域事件，再从下面挖过去。若第二次能到终点却永远等不到转场，问题在事件覆盖范围。反过来，若隔墙先打掉目标就直接跳到下一关，说明脚本几乎没有要求玩家亲自抵达。</p>
+<p><strong>复盘结论</strong>　地图能不能走通、任务能不能结束、玩家知不知道已经结束，应分别记录。单次 Test Level 通过只回答了特定人物走特定路线时的其中一部分。旧教程还提到先测试通关再发布，当前按钮与平台细节以实际客户端为准。<a class="cite" href="#ref08">[08]</a></p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>53　 /　 60</span></footer></section><section class="sheet ch09" id="p54"><header><b>09　 /　 视听、叙事与创作</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>从真实修复记录反查系统接口</h2><p>2019 年 1 月 21 日的官方更新日志与 2023 年 Forever 热修 <a class="cite" href="#ref02">[02]</a> 留下了一组很有价值的反例。左列是当时记录的问题或变化，右边两列是从中推导的依赖与复核方法。<strong>它们不能用来证明当前版本仍有这些故障。</strong></p>
+<table>
+<thead>
+<tr>
+<th>历史记录</th>
+<th>说明哪些系统要对得上</th>
+<th>若重新验证，会怎么做</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>重开关卡时个别地块没复原</td>
+<td>关段重置与可破坏地形</td>
+<td>炸断桥，分别比较丢一条命和整段重开</td>
+</tr>
+<tr>
+<td>限定秘密行动曾出现错误角色</td>
+<td>随机分配与关卡指定身份</td>
+<td>从地图进入、失败重试、过关切段分别看人物</td>
+</tr>
+<tr>
+<td>Broden 曾无法伤害空中堡垒</td>
+<td>角色攻击类型与载具部件受击</td>
+<td>用同一角色依次攻击外部和中段，再换常规枪对照</td>
+</tr>
+<tr>
+<td>Broden 击败 Satan 后追逃段曾不出现</td>
+<td>最后一击来源与阶段事件</td>
+<td>改变终结招式，检查是否都能进入 Deathfield</td>
+</tr>
+<tr>
+<td>双人组合曾在 Ironbro 重复出现</td>
+<td>一个角色身份与两个身体</td>
+<td>先损失其中一人，再失去整组，核对名单和复活</td>
+</tr>
+<tr>
+<td>金属塔检查点曾有联网复活错位</td>
+<td>场景锚点与不同玩家的复活位置</td>
+<td>让加入者与主机分别触旗和阵亡</td>
+</tr>
+<tr>
+<td>锁链断裂曾未正确同步</td>
+<td>同一物体在各端的破坏结果</td>
+<td>一方射断，双方记录还能不能踩到或穿过</td>
+</tr>
+<tr>
+<td>主机进入过场时其他端敌人状态异常</td>
+<td>过场、暂停和敌人行动时间</td>
+<td>分屏记录入场前、过场中、恢复后的敌人位置</td>
+</tr>
+<tr>
+<td>结算击杀列表曾混入前关记录</td>
+<td>当前关段与统计生命周期</td>
+<td>连续通过一关高击杀与一关绕行，检查清单</td>
+</tr>
+<tr>
+<td>2019 年移除不受支持的多人 Ironbro 建局入口</td>
+<td>菜单展示和实际可用模式</td>
+<td>单人、联机分开核对，不把四人支持套给每项模式</td>
+</tr>
+</tbody></table>
+<p><strong>最值得警惕的组合</strong>是某个很少出现的角色，用不常用的最后一击，恰好结束一个只能触发一次的事件。每个模块分别测试都可能通过，特定组合才会暴露断点。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>54　 /　 60</span></footer></section><section class="sheet ch10" id="p55"><header><b>10　 /　 综合复盘</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>一次救援如何牵动整局</h2><p><strong>反事实推演</strong>　Rambro 刚触旗，只剩当前一条命。上面是重机枪兵，身边一只红桶。下层有俘虏，出口前是宽沟。以下选择共享起点，后续换人仅为示例。</p>
+<table>
+<thead>
+<tr>
+<th>时刻</th>
+<th>先救人</th>
+<th>先处理楼上</th>
+<th>放弃救人</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>观察</td>
+<td>注意通向笼子的安全线</td>
+<td>注意重兵、桶与平台的相对位置</td>
+<td>注意沟宽与助跑距离</td>
+</tr>
+<tr>
+<td>第一枪</td>
+<td>打开笼门，保住上层结构</td>
+<td>滚雷或点桶，争取先清威胁</td>
+<td>只打挡路兵，避免引发连锁</td>
+</tr>
+<tr>
+<td>第二个决定</td>
+<td>接触俘虏，假设换到 Ash</td>
+<td>等碎块落定再下去接人</td>
+<td>从留好的平台冲刺</td>
+</tr>
+<tr>
+<td>新的问题</td>
+<td>有两次机会，但要接近重兵</td>
+<td>视野安全了，起跳台也可能短一截</td>
+<td>武器稳定，但失误就整段重来</td>
+</tr>
+<tr>
+<td>失败后的地图</td>
+<td>若第一条命没处理炮位，第二次仍要过</td>
+<td>要检查还能不能从旗走回断口</td>
+<td>重置后保住路线知识，角色可能不同</td>
+</tr>
+</tbody></table>
+<h3>把三条录像放在一起看</h3>
+<p><strong>第一条成功</strong>不代表先救总划算。若 Ash 的冲刺刚好切过火力，胜因可能是抽到了适配者。替换为长起转武器再看，才能讨论先救本身的价值。</p>
+<p><strong>第二条失败</strong>不代表优先清场有错。若只把点桶改为精确击杀，仍能保住起跳台，则问题出在破坏方式。</p>
+<p><strong>第三条最快</strong>也不代表笼子多余。对于想完成下一次解锁的人，或者已经有同伴等待复活的队伍，目标已经发生改变。</p>
+<blockquote>
+<p>这就是全作最值得拆开的关系。角色影响路线，路线决定救援成本，救援又换掉角色。破坏持续改变三者的条件，失败规则决定玩家敢把这组关系推到多远。</p>
+</blockquote>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>55　 /　 60</span></footer></section><section class="sheet ch10" id="p56"><header><b>10　 /　 综合复盘</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>如何用实机复核这些判断</h2><p>先固定平台、版本、模式、难度、人数、区域和起始人物。换人后重新分段。若无法连续获得相同角色，就按武器轨迹分组，承认不能把所有差异归因于一种机制。</p>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>对照办法</th>
+<th>有解释力的记录</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>真是反应太快吗</td>
+<td>同一角落同样速度露头，普通与困难各重复</td>
+<td>露头、敌举枪、敌弹离膛、玩家首发四个时刻</td>
+</tr>
+<tr>
+<td>近战真的弱吗</td>
+<td>同遭遇分别正面、下掘、上绕</td>
+<td>接敌耗时、接近时死亡、成功贴脸后击杀</td>
+</tr>
+<tr>
+<td>救笼值得吗</td>
+<td>先救、后救、绕开分开计，标记初始人物</td>
+<td>绕行代价、换人结果、下一旗前通过率</td>
+</tr>
+<tr>
+<td>死后有没有进度</td>
+<td>死前与复活后固定地标对照</td>
+<td>敌人、坑洞、笼、补给、旗各自保留情况</td>
+</tr>
+<tr>
+<td>为什么四人更乱</td>
+<td>同地图一人、两人、四人，另记本地和网络</td>
+<td>失去本人位置的时长、等待复活时间、事故来源</td>
+</tr>
+<tr>
+<td>是不是角色抽取不公平</td>
+<td>连续记录开局、救人、复活三种发放</td>
+<td>分开统计候选池、重复次数、首次解锁展示</td>
+</tr>
+<tr>
+<td>是否存在不可恢复地形</td>
+<td>故意拆最脆弱的桥，再用普通角色回走</td>
+<td>备用路径、是否只能自杀、能否再触发结算</td>
+</tr>
+<tr>
+<td>特殊技是否被囤积</td>
+<td>在换角、死亡和过关时截取库存</td>
+<td>有效释放、未用次数、是否真的遇到适用机会</td>
+</tr>
+</tbody></table>
+<h3>死亡记录模板</h3>
+<p><strong>时间 / 版本 / 模式 / 人数 / 区域与旗点 / 初始人物 → 当前人物 / 剩余特技 / 最近一次改地形者 / 致命来源 / 第一次能看见危险的时刻 / 最后一次可挽回的动作 / 复活后地图变化。</strong></p>
+<p>例如“灰桶爆炸”是直接死因，“队友点燃上方敌人”是传播起点，“回头拿补给”是最后可改决定。三项同时记，才能把技术失误、信息缺失与纯偶发链条区分开。这里给出的是复核方案，没有将示例计作玩家样本。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>56　 /　 60</span></footer></section><section class="sheet ch10" id="p57"><header><b>10　 /　 综合复盘</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>最终判断与证据边界</h2><h3>最有解释力的四个删减实验</h3>
+<table>
+<thead>
+<tr>
+<th>假想删掉的规则</th>
+<th>立即变化</th>
+<th>随后变弱的系统</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>开笼只加命，永远不换人</td>
+<td>救援更接近固定正收益</td>
+<td>玩家先用完旧特技的动机、学习陌生角色的频率</td>
+</tr>
+<tr>
+<td>地形只播放碎裂效果，碰撞保持不变</td>
+<td>爆炸仍然醒目，路线固定</td>
+<td>地道、掏地基、误拆桥、向下诱导大型机器</td>
+</tr>
+<tr>
+<td>死亡一律整段重置</td>
+<td>前一条命的破坏不再影响下一条</td>
+<td>旗点的局部价值、用一条命开通道的冒险</td>
+</tr>
+<tr>
+<td>所有角色都能自由向任意方向射击</td>
+<td>解决高低差所需移动减少</td>
+<td>跳射、反弹、抛物、插矛、高台阵地之间的差别</td>
+</tr>
+</tbody></table>
+<h3>强项与代价来自同一组规则</h3>
+<p><strong>把选择留给玩家。</strong> 强破坏允许绕关，也允许一套地道打法压过其他路线。真正能打断重复挖掘的，是追赶、会恢复的通路、移动弱点和必须重新站位的任务。</p>
+<p><strong>让奖励改变工具。</strong> 被迫换角制造惊喜，也会让刚找到合适武器的人不愿救援。固定角色挑战补足了随机模式里难以反复练习同一动作的缺口。</p>
+<p><strong>让失败快速结算。</strong> 短命、强火力、频繁检查点使失误容易再试。多人时，死亡者却可能只能等别人找到笼子。短重试并不自动等于每个人都能持续参与。</p>
+<h3>本文没有声称验证的项目</h3>
+<p>未逐格重建每张小地图，未核对全部本地化名称、隐藏碰撞体、精确掉率、随机算法、判定帧、平台存档同步、联网补偿及所有特技与首领的交叉例外。视频引用使用公开说明与章节标记，未逐帧观看。解锁数字、近似伤害、特殊技库存和部分打法来自社区。编号来源可跳转检查，旧版本资料主要用于解释稳定机制。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>57　 /　 60</span></footer></section><section class="sheet ch11" id="p58"><header><b>11　 /　 资料索引</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>核心资料与战役</h2><p>点击标题打开原始页面。正文的编号指向本索引。标作“测试”的数据为攻略作者记录，标作“索引”的流程按说明与时间码引用。部分旧站、社区页面及视频可能有地区或登录限制。</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>来源</th>
+<th>性质</th>
+<th>主要用途</th>
+</tr>
+</thead>
+<tbody><tr id="ref01"><td>01</td>
+<td><a href="https://store.steampowered.com/app/274190/Broforce/">Steam 商店 · Broforce</a></td>
+<td>官方</td>
+<td>模式、发行信息、Forever 内容和编辑器</td>
+</tr>
+<tr id="ref02"><td>02</td>
+<td><a href="https://steamcommunity.com/app/274190/announcements/">Steam · Free Lives 更新公告</a></td>
+<td>官方</td>
+<td>2023 年 8 月大更新、热修与历史调整</td>
+</tr>
+<tr id="ref03"><td>03</td>
+<td><a href="https://www.gamedeveloper.com/design/designer-ego-vs-player-agency-in-i-broforce-i-">Game Developer · 玩家自由与关卡设计</a></td>
+<td>访谈</td>
+<td>Evan Greenwood 解释挖路、难度与接敌</td>
+</tr>
+<tr id="ref04"><td>04</td>
+<td><a href="https://www.pcgamer.com/broforce-review/">PC Gamer · Broforce Review</a></td>
+<td>评测</td>
+<td>随机换人、HUD 识别和多人可读性</td>
+</tr>
+<tr id="ref05"><td>05</td>
+<td><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=720899039">Steam · All Bro Unlocks</a></td>
+<td>攻略</td>
+<td>Forever 累计救援门槛、人物与特技概览</td>
+</tr>
+<tr id="ref06"><td>06</td>
+<td><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=384959842">Steam · Portbrolio</a></td>
+<td>测试</td>
+<td>普通难度下的距离、伤害、状态、各角色动作</td>
+</tr>
+<tr id="ref07"><td>07</td>
+<td><a href="https://gamesbeat.com/broforce-interview/">GamesBeat · Evan Greenwood 访谈</a></td>
+<td>访谈</td>
+<td>随机适配与对抗平衡的取舍</td>
+</tr>
+<tr id="ref08"><td>08</td>
+<td><a href="https://www.gameres.com/818256.html">GameRes · 关卡编辑器与原型</a></td>
+<td>教程</td>
+<td>编辑器分层、救援、触发器和发布流程</td>
+</tr>
+<tr id="ref09"><td>09</td>
+<td><a href="https://steamcommunity.com/app/274190/discussions/0/3826426358093358438/">Steam · What are the flags for?</a></td>
+<td>讨论</td>
+<td>普通旗与强检查点的区别，需按关段验证</td>
+</tr>
+<tr id="ref10"><td>10</td>
+<td><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=539922266">Steam · Ironbro: The Quest for Perfection</a></td>
+<td>旧攻略</td>
+<td>跨区损失与逐区打法，旧人数上限弃用</td>
+</tr>
+<tr id="ref11"><td>11</td>
+<td><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2882023314">Steam · All Bosses</a></td>
+<td>攻略</td>
+<td>首领招式、弱点与阶段的交叉参照</td>
+</tr>
+<tr id="ref12"><td>12</td>
+<td><a href="https://www.youtube.com/watch?v=AkAAPb4CnIs">YouTube · Forever 主线全流程</a></td>
+<td>索引</td>
+<td>按视频说明定位 1 至 15 区及尾声</td>
+</tr>
+</tbody></table>
+<p><strong>如何读版本</strong>　以官方发布内容界定范围，以更新后的资料定位人物与关卡。旧攻略适合查战术假设，不用它证明现行版本的精确人数、数值和必经路线。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>58　 /　 60</span></footer></section><section class="sheet ch11" id="p59"><header><b>11　 /　 资料索引</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>机制、编辑器与合作</h2><p>点击标题打开原始页面。正文的编号指向本索引。标作“测试”的数据为攻略作者记录，标作“索引”的流程按说明与时间码引用。部分旧站、社区页面及视频可能有地区或登录限制。</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>来源</th>
+<th>性质</th>
+<th>主要用途</th>
+</tr>
+</thead>
+<tbody><tr id="ref13"><td>13</td>
+<td><a href="https://steamsolo.com/guide/the-complete-level-editor-guide-broforce/">SteamSolo · Complete Level Editor Guide</a></td>
+<td>教程</td>
+<td>出生、地图组织、标准与触发式结算</td>
+</tr>
+<tr id="ref14"><td>14</td>
+<td><a href="https://steamcommunity.com/app/274190/discussions/0/483367798512857487/">Steam · Normal 与 Hard 区别</a></td>
+<td>讨论</td>
+<td>难度行为观察，非参数差分</td>
+</tr>
+<tr id="ref15"><td>15</td>
+<td><a href="https://www.youtube.com/watch?v=SMgaSTIxQYI">YouTube · Covert Operations C1–C6</a></td>
+<td>旧索引</td>
+<td>2020 年奖励说明与顺序</td>
+</tr>
+<tr id="ref16"><td>16</td>
+<td><a href="https://www.336gamereviews.com/broforce/">336GameReviews · Broforce</a></td>
+<td>评测</td>
+<td>水平射击、主攻和机甲夺取</td>
+</tr>
+<tr id="ref17"><td>17</td>
+<td><a href="https://steamcommunity.com/app/274190/discussions/0/611701360820425405/">Steam · How to be Broficient</a></td>
+<td>讨论</td>
+<td>翻沿、滑索、机甲动量，未采纳漏洞为常规能力</td>
+</tr>
+<tr id="ref18"><td>18</td>
+<td><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=247367045">Steam · General’s Training Course</a></td>
+<td>旧攻略</td>
+<td>普通兵、盾兵、重兵、侦察等基础分工</td>
+</tr>
+<tr id="ref19"><td>19</td>
+<td><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=398469348">Steam · Editor Entity Names</a></td>
+<td>社区</td>
+<td>核对敌人与对象名称，存在条目不等于本篇必出现</td>
+</tr>
+<tr id="ref20"><td>20</td>
+<td><a href="https://steamcommunity.com/achievements/274190">Steam · Achievements</a></td>
+<td>官方</td>
+<td>成就总数与公开条件</td>
+</tr>
+<tr id="ref21"><td>21</td>
+<td><a href="https://truesteamachievements.com/game/Broforce/achievements">TrueSteamAchievements · Broforce</a></td>
+<td>社区</td>
+<td>隐藏成就列表和各项名称</td>
+</tr>
+<tr id="ref22"><td>22</td>
+<td><a href="https://steamsolo.com/guide/achievements-broforce/">SteamSolo · Achievements</a></td>
+<td>攻略</td>
+<td>慢时踢击、金属形态和海鸥等细项</td>
+</tr>
+<tr id="ref23"><td>23</td>
+<td><a href="https://www.youtube.com/watch?v=IFwNho9c-aA">YouTube · Co-op High Jump</a></td>
+<td>说明</td>
+<td>击掌慢时与助跑操作</td>
+</tr>
+<tr id="ref24"><td>24</td>
+<td><a href="https://www.thesixthaxis.com/2015/10/15/broforce-review/">TheSixthAxis · Broforce Review</a></td>
+<td>评测</td>
+<td>合作等待、俘虏与返场压力</td>
+</tr>
+</tbody></table>
+<p><strong>如何读成就</strong>　总数使用 Steam 口径。攻略里的高效完成方式可能比系统判定更严格。百分比会随时间变化，本文没有用全球达成率替代难度测试。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>59　 /　 60</span></footer></section><section class="sheet ch11" id="p60"><header><b>11　 /　 资料索引</b><span>BROFORCE　 /　 SYSTEMS</span></header><div class="prose"><h2>模式、支线与表现</h2><p>点击标题打开原始页面。正文的编号指向本索引。标作“测试”的数据为攻略作者记录，标作“索引”的流程按说明与时间码引用。部分旧站、社区页面及视频可能有地区或登录限制。</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>来源</th>
+<th>性质</th>
+<th>主要用途</th>
+</tr>
+</thead>
+<tbody><tr id="ref25"><td>25</td>
+<td><a href="https://steamcommunity.com/app/274190/discussions/0/451850468361291601/">Steam · How does Arcade mode work?</a></td>
+<td>讨论</td>
+<td>街机与战役地图差别，存档细节不外推</td>
+</tr>
+<tr id="ref26"><td>26</td>
+<td><a href="https://store.steampowered.com/news/posts/?appids=274190%2C311690%2C450530&enddate=1467896388&feed=steam_community_announcements">Steam · 历史补丁汇总</a></td>
+<td>官方</td>
+<td>对抗、平局及离线战役相关修复</td>
+</tr>
+<tr id="ref27"><td>27</td>
+<td><a href="https://gameinformer.com/b/news/archive/2015/11/23/new-broforce-title-update-adds-new-playable-characters-and-items.aspx">Game Informer · November Title Update</a></td>
+<td>报道</td>
+<td>补给投送和新增能力背景</td>
+</tr>
+<tr id="ref28"><td>28</td>
+<td><a href="https://www.youtube.com/watch?v=vu2rF6o27h4">YouTube · Covert Missions &amp; Muscle Temples</a></td>
+<td>索引</td>
+<td>2023 年挑战顺序、奖励及隐藏结局入口</td>
+</tr>
+<tr id="ref29"><td>29</td>
+<td><a href="https://www.gematsu.com/2023/07/broforce-forever-update-launches-august-8-alongside-xbox-one-version">Gematsu · Forever 更新预告</a></td>
+<td>报道</td>
+<td>四种简报名、蛇量与 Flex 预告名</td>
+</tr>
+<tr id="ref30"><td>30</td>
+<td><a href="https://steamcommunity.com/app/274190/discussions/0/3809534863663908737/">Steam · How to Flex?</a></td>
+<td>讨论</td>
+<td>开发者标记回答，金鹰大箱与随机特殊动作</td>
+</tr>
+<tr id="ref31"><td>31</td>
+<td><a href="https://steamsolo.com/guide/spoiler-guide-to-secret-ending-spoiler-broforce/">SteamSolo · Secret Ending</a></td>
+<td>攻略</td>
+<td>白宫隐藏演出触发</td>
+</tr>
+<tr id="ref32"><td>32</td>
+<td><a href="https://thewayside.no/guides/trophies/broforce">The Wayside · Broforce Trophy Guide</a></td>
+<td>跨平台</td>
+<td>简报、支线和尾声，主机按键不套用到 PC</td>
+</tr>
+<tr id="ref33"><td>33</td>
+<td><a href="https://www.deonvanheerden.com/broforce.html">Deon van Heerden · Broforce</a></td>
+<td>作曲者</td>
+<td>关内打击乐、主题曲、首领配乐、关末吉他</td>
+</tr>
+<tr id="ref34"><td>34</td>
+<td><a href="https://github-wiki-see.page/m/Broforce-Modding/Broforce-Docs/wiki/GameModeController">Broforce Modding · GameModeController</a></td>
+<td>社区</td>
+<td>Brodown 决胜用途，仅作名词交叉核对</td>
+</tr>
+<tr id="ref35"><td>35</td>
+<td><a href="https://github-wiki-see.page/m/Broforce-Modding/Broforce-Docs/wiki/PlayerHUD">Broforce Modding · PlayerHUD</a></td>
+<td>社区</td>
+<td>生命、胜局和特技图标，仅作辅助核对</td>
+</tr>
+</tbody></table>
+<p><strong>如何读冲突</strong>　同名技能的资料可能来自不同补丁，预告也可能与上线名称不同。正文按任务名与用途对应，缺乏一致证据的数值没有做平均处理。</p>
+</div><footer><span>武装原型　 /　 游戏系统拆解案</span><span>60　 /　 60</span></footer></section></main><dialog id="duo" aria-label="角色对照"><div class="bar"><h2>角色对照</h2><button id="close">关闭 ×</button></div>
+<div class="fields"><select id="one" aria-label="角色 A"></select><select id="two" aria-label="角色 B"></select></div>
+<div id="versus"></div>
+<small>按战术用途归类，可交叉选择。库存参考资料 06，括号内为资料 05 的差异。序指依次使用，回指可回收。标签为本文分析。</small>
+<h3>从 41 人中筛选</h3><div class="fields"><input id="roleq" type="search" placeholder="角色、作品或动作"><select id="filter" aria-label="战术用途"><option value="">全部战术用途</option></select></div>
+<div id="roster"></div></dialog>
+<script>const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],q=$('#q'),nav=$('nav'),links=all('nav a'),groups=all('.group'),sheets=all('.sheet')
+let matches=[],i=0
+function select(j){
+ if(!matches.length)return
+ matches[i]?.classList.remove('current')
+ i=(j+matches.length)%matches.length
+ const el=matches[i]
+ el.classList.add('current')
+ el.scrollIntoView({block:'center'})
+ $('#counter').textContent=(i+1)+' / '+matches.length+' 处'
+}
+function search(){
+ for(const e of matches){const p=e.parentNode;e.replaceWith(e.textContent);p.normalize()}
+ matches=[];i=0
+ const s=q.value.trim().toLowerCase()
+ for(const p of all('.prose')){
+  if(!s)break
+  const w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),nodes=[]
+  while(w.nextNode())if(!w.currentNode.parentElement.closest('.lab,svg')&&w.currentNode.data.toLowerCase().includes(s))nodes.push(w.currentNode)
+  for(const x of nodes){
+   let f=document.createDocumentFragment(),str=x.data,t=str.toLowerCase(),a=0,k
+   while((k=t.indexOf(s,a))!==-1){let m=document.createElement('mark');m.textContent=str.slice(k,k+s.length);matches.push(m);f.append(str.slice(a,k),m);a=k+s.length}
+   f.append(str.slice(a));x.replaceWith(f)
+  }
+ }
+ for(const a of links)a.hidden=!!s&&!$(a.hash).querySelector('mark')
+ for(const g of groups)g.hidden=!g.querySelector('a:not([hidden])')
+ $('#counter').textContent=s?'无匹配':(sheets.length-2)+' 个专题'
+ select(0)
+}
+q.oninput=search
+$('#next').onclick=()=>select(i+1)
+$('#prev').onclick=()=>select(i-1)
+$('#clear').onclick=()=>{q.value='';search();q.focus()}
+$('#mobile').onclick=()=>document.body.classList.toggle('open')
+nav.addEventListener('click',e=>{if(e.target.closest('a'))document.body.classList.remove('open')})
+document.addEventListener('keydown',e=>{
+ if($('#duo').open)return
+ if(e.key==='Escape'){q.value='';search();document.body.classList.remove('open');q.blur()}
+ if(e.key==='Enter'&&e.target===q){select(i+(e.shiftKey?-1:1));document.body.classList.remove('open')}
+ if(e.key==='/'&&e.target!==q){e.preventDefault();document.body.classList.add('open');q.focus()}
+})
+let active
+function sync(){
+ const p=sheets.filter(x=>x.getBoundingClientRect().top<innerHeight*.33).at(-1)
+ if(active===p)return
+ active=p
+ for(let a of links){let yes=a.hash==='#'+p?.id;a.classList.toggle('active',yes)
+ if(yes&&!a.hidden&&(a.offsetTop<nav.scrollTop+nav.offsetTop||a.offsetTop>nav.scrollTop+nav.offsetTop+nav.clientHeight-50))nav.scrollTop=a.offsetTop-nav.offsetTop-nav.clientHeight*.4}
+}
+addEventListener('scroll',sync,{passive:true});sync()
+const defaults=[75,90,60,50]
+$('#lab .controls').innerHTML=['直接走的通过率','绕路安全抵达率','救人后首命通过率','首命失败后再过的机会'].map((x,i)=>'<label>'+x+'<output></output><input type="range" min="0" max="100" step="1" value="'+defaults[i]+'"></label>').join('')
+const sliders=all('#lab input')
+function chart(){
+ const [a,b,c,d]=sliders.map(x=>{x.previousElementSibling.value=x.value+'%';return x.value/100})
+ const after=c+(1-c)*d,v=b*after
+ const pct=x=>(100*x).toFixed(1)+'%'
+ all('#lab .bars div').forEach((el,i)=>{el.style.setProperty('--v',pct(i?v:a));el.firstElementChild.textContent=pct(i?v:a)})
+ let delta=Math.round((v-a)*1000)/10
+ $('#lab .answer').textContent=(delta===0?'两条路按当前假设持平。':(delta>0?'绕路救人':'直接走')+'多 '+Math.abs(delta).toFixed(1)+' 个百分点。')+(after>0&&a<=after?'绕路安全抵达率达到约 '+pct(a/after)+' 时，两种方案打平。':a>after?'即使安全抵达，救援路线也无法追平。':'救人后的通过率为零。')
+}
+sliders.forEach(x=>x.oninput=chart)
+function resetLab(use){sliders.forEach((x,i)=>x.value=use&&i===1?98:defaults[i]);chart()}
+$('#resetlab').onclick=()=>resetLab(false)
+$('#trylab').onclick=()=>resetLab(true)
+chart()
+const people=[
+ [
+  "Rambro",
+  "第一滴血",
+  "平射 抛投"
+ ],
+ [
+  "Brommando",
+  "独闯龙潭",
+  "爆破"
+ ],
+ [
+  "B. A. Broracus",
+  "天龙特攻队",
+  "控场 范围"
+ ],
+ [
+  "Brodell Walker",
+  "德州巡警",
+  "范围 抛投"
+ ],
+ [
+  "Bro Hard",
+  "虎胆龙威",
+  "平射 控场"
+ ],
+ [
+  "MacBrover",
+  "百战天龙",
+  "爆破 抛投"
+ ],
+ [
+  "Brade",
+  "刀锋战士",
+  "近身 位移"
+ ],
+ [
+  "Bro Dredd",
+  "特警判官",
+  "制导"
+ ],
+ [
+  "Bro in Black",
+  "黑衣人",
+  "爆破 控场"
+ ],
+ [
+  "Dirty Brorry",
+  "肮脏的哈里",
+  "平射 抛投"
+ ],
+ [
+  "Brominator",
+  "终结者",
+  "平射 保护"
+ ],
+ [
+  "Brobocop",
+  "机械战警",
+  "制导 平射"
+ ],
+ [
+  "Indiana Brones",
+  "夺宝奇兵",
+  "位移 近身"
+ ],
+ [
+  "Ash Brolliams",
+  "鬼玩人",
+  "近身 范围 位移"
+ ],
+ [
+  "Mr. Anderbro",
+  "黑客帝国",
+  "近身 位移 保护"
+ ],
+ [
+  "Boondock Bros",
+  "处刑人",
+  "平射 召唤 保护"
+ ],
+ [
+  "Brochete",
+  "弯刀",
+  "抛投 范围"
+ ],
+ [
+  "Bronan the Brobarian",
+  "野蛮人柯南",
+  "近身 范围"
+ ],
+ [
+  "Ellen Ripbro",
+  "异形",
+  "连锁 范围"
+ ],
+ [
+  "Brocketeer",
+  "火箭人",
+  "位移 平射"
+ ],
+ [
+  "Time Bro",
+  "时空特警",
+  "控场 平射"
+ ],
+ [
+  "Broniversal Soldier",
+  "再造战士",
+  "召唤 保护"
+ ],
+ [
+  "Colonel James Broddock",
+  "越战先锋",
+  "抛投 爆破"
+ ],
+ [
+  "Cherry Broling",
+  "恐怖星球",
+  "位移 爆破"
+ ],
+ [
+  "Bro Max",
+  "疯狂的麦克斯",
+  "范围 抛投"
+ ],
+ [
+  "The Brode",
+  "杀死比尔",
+  "近身 位移 爆破"
+ ],
+ [
+  "Double Bro Seven",
+  "007 系列",
+  "平射 位移"
+ ],
+ [
+  "The Brodator",
+  "铁血战士",
+  "抛投 位移"
+ ],
+ [
+  "Broheart",
+  "勇敢的心",
+  "近身 控场"
+ ],
+ [
+  "The Brofessional",
+  "这个杀手不太冷",
+  "位移 平射"
+ ],
+ [
+  "Broden",
+  "真人快打",
+  "近身 位移 连锁"
+ ],
+ [
+  "The Brolander",
+  "高地人",
+  "近身 保护 连锁"
+ ],
+ [
+  "Snake Broskin",
+  "纽约大逃亡",
+  "位移 保护"
+ ],
+ [
+  "Tank Bro",
+  "坦克女郎",
+  "召唤 爆破"
+ ],
+ [
+  "Bro Lee",
+  "龙争虎斗",
+  "位移 近身"
+ ],
+ [
+  "Desperabro",
+  "杀人三步曲",
+  "控场 召唤 范围"
+ ],
+ [
+  "Xebro",
+  "战士公主西娜",
+  "近身 抛投"
+ ],
+ [
+  "Demolition Bro",
+  "超级战警",
+  "控场 爆破"
+ ],
+ [
+  "Broffy the Vampire Slayer",
+  "吸血鬼猎人巴菲",
+  "保护 抛投"
+ ],
+ [
+  "Seth Brondle",
+  "变蝇人",
+  "位移"
+ ],
+ [
+  "Burt Brommer",
+  "异形魔怪",
+  "制导 平射"
+ ]
+]
+
+const duo=$('#duo'),filters=$('#filter'),list=$('#roster'),selectors=[$('#one'),$('#two')]
+const data=all('.ch04 h3').map((el,i)=>{
+ el.id='person'+i
+ const [name,original,tags]=people[i]
+ if(!el.textContent.includes(name)) throw Error(name)
+ const [moves,choice]=el.nextElementSibling.textContent.split('取舍')
+ const [,qty,alt,delta,work]=[...all('.ch05 table tbody tr').find(x=>x.cells[0].textContent===name).cells].map(x=>x.textContent)
+ if(original!==work||!qty||!choice)throw Error(name)
+ return {name,original,tags,moves,choice,qty,alt,delta,need:el.textContent.split('／').at(-1).trim(),id:el.id}
+})
+function renderCompare(){
+ $('#versus').innerHTML=selectors.map((sel,k)=>{
+ let r=data[+sel.value]
+ return '<article><div class="caption">'+(k?'B':'A')+'　/　'+r.tags+'</div><h3>'+r.name+'</h3><small>《'+r.original+'》　·　'+(r.need==='初始'?'初始角色':'累计救援 '+r.need)+'</small><p><b>动作</b>　'+r.moves+'</p><p><b>特技库存</b>　'+r.qty+(r.alt==='—'?'':'（另一记录为 '+r.alt+'）')+'</p><p><b>取舍</b>　'+r.choice.trim()+'</p><a href="#'+r.id+'">阅读图鉴 →</a></article>'
+ }).join('')
+}
+for(const [k,sel] of selectors.entries()){
+ sel.innerHTML=data.map((r,i)=>'<option value="'+i+'">'+String(i+1).padStart(2,'0')+'　'+r.name+'</option>').join('')
+ sel.value=k?12:1;sel.onchange=renderCompare
+}
+function roster(){
+ let q=$('#roleq').value.toLowerCase()
+ list.innerHTML=data.map((r,i)=>((!filters.value||r.tags.split(' ').includes(filters.value))&&[r.name,r.original,r.tags,r.moves,r.choice].join(' ').toLowerCase().includes(q))?
+ '<div><a href="#'+r.id+'">'+r.name+'</a><span>'+r.tags+'</span><button data-i="'+i+'" data-p="0">放入 A</button><button data-i="'+i+'" data-p="1">放入 B</button></div>':'').join('')||'未找到角色，试试清空筛选。'
+}
+for(let x of new Set(people.flatMap(r=>r[2].split(' '))))filters.add(new Option(x,x))
+filters.onchange=roster
+$('#roleq').oninput=roster
+list.onclick=e=>{if(e.target.tagName==='BUTTON'){const {i,p}=e.target.dataset;selectors[p].value=i;renderCompare();duo.scrollTop=0}}
+duo.onclick=e=>{if(e.target.closest('a'))duo.close()}
+$('#compare').onclick=()=>{document.body.classList.remove('open');duo.showModal()}
+$('#close').onclick=()=>duo.close()
+roster();renderCompare()
+
+;(()=>{
+ const compact=window.matchMedia('(max-width:780px)')
+ const tables=[...document.querySelectorAll('.sheet .prose table')]
+ for(const t of tables){
+  const keys=[...t.tHead.rows[0].cells].map(th=>{th.scope='col';return th.textContent.trim()})
+  if(keys.length<=2){t.dataset.brief='';continue}
+  for(const row of t.tBodies[0].rows){
+   for(const cell of row.cells){
+    const key=keys[cell.cellIndex]
+    cell.dataset.title=key
+    if(key.length>10)cell.classList.add('long-key')
+    const inside=document.createElement('span');inside.className='field'
+    while(cell.firstChild)inside.append(cell.firstChild)
+    cell.append(inside)
+   }
+  }
+  const switcher=document.createElement('button')
+  switcher.type='button';switcher.className='read-columns'
+  const change=lines=>{
+   t.toggleAttribute('data-lines',lines);t.toggleAttribute('data-normal',!lines)
+   switcher.textContent=lines?'按列对照 ⇄':'逐项阅读 ☷'
+   if(!lines)t.tabIndex=0;else t.removeAttribute('tabindex')
+  }
+  switcher.onclick=()=>change(!t.hasAttribute('data-lines'))
+  t.before(switcher);change(true)
+ }
+ if(location.hash==='#lab'){
+  const n=new URLSearchParams(location.search).get('retry')
+  if(n!==null&&/^(?:[0-9]{1,2}|100)$/.test(n)){
+    const sliders=[...document.querySelectorAll('#lab input')]
+    sliders[1].value='98';sliders[3].value=n;sliders[3].dispatchEvent(new Event('input'))
+  }
+  document.querySelector('#lab').scrollIntoView({block:'start'})
+ }
+ const watch=new MutationObserver(list=>{
+  for(const m of list)if(m.target.matches('thead mark.current')){
+   const t=m.target.closest('table[data-lines]')
+   if(t&&compact.matches){t.previousElementSibling.click();m.target.scrollIntoView({block:'center'})}
+  }
+ })
+ for(const t of tables)if(t.tHead)watch.observe(t.tHead,{subtree:true,attributes:true,attributeFilter:['class']})
+})()
+
+;(()=>{
+ const menu=document.querySelector('#mobile'),aside=document.querySelector('aside')
+ const bar=document.createElement('div')
+ bar.className='sheet-ribbon'
+ bar.setAttribute('role','group');bar.setAttribute('aria-label','报告翻页与检索')
+ bar.innerHTML='<div class="pages"><button aria-label="上一页">‹</button><output aria-label="当前页" aria-live="off"></output><button aria-label="下一页">›</button></div>'
+ const [back,forward]=bar.querySelectorAll('button'),text=bar.querySelector('output')
+ menu.before(bar);bar.append(menu)
+ aside.id='sheet-index';menu.setAttribute('aria-controls',aside.id)
+ const syncMenu=()=>{
+   const open=document.body.classList.contains('open')
+   menu.setAttribute('aria-expanded',String(open))
+   menu.textContent=open?'关闭目录 ×':'目录 / 搜索'
+ }
+ new MutationObserver(syncMenu).observe(document.body,{attributeFilter:['class']})
+ syncMenu()
+ document.addEventListener('click',e=>{
+  if(e.target.closest('main,.logo'))document.body.classList.remove('open')
+ })
+ let index=-1
+ const update=()=>{
+  const i=Math.max(sheets.indexOf(active),0)
+  if(i===index)return
+  index=i;text.value=String(i+1).padStart(2,'0')+' / '+sheets.length
+  back.disabled=!i;forward.disabled=i===sheets.length-1
+ }
+ addEventListener('scroll',update,{passive:true});sync();update()
+ const turn=dir=>{
+  const t=sheets[index+dir]
+  if(!t)return
+  const hash='#'+t.id
+  try{history.replaceState(null,'',hash)}catch{}
+  t.scrollIntoView({block:'start'})
+  if(self!==top)parent.postMessage({type:'portfolio:page',hash},location.protocol==='file:'?'*':location.origin)
+ }
+ back.onclick=()=>turn(-1);forward.onclick=()=>turn(1)
+})()
+
+
+// Keep the report usable as a standalone document and inside the portfolio reader.
+;(()=>{
+ const compare=document.querySelector('#compare')
+ if(location.hash==='#characters'){
+    document.querySelector('#p18').scrollIntoView()
+    document.querySelector('#one').value='0'
+    document.querySelector('#two').value='12'
+    document.querySelector('#one').dispatchEvent(new Event('change'))
+    compare.click()
+ }
+ if(self===top)return
+ const send=hash=>parent.postMessage({type:'portfolio:page',hash},location.protocol==='file:'?'*':location.origin)
+ const go=hash=>{
+   const node=document.getElementById(hash.slice(1))
+   if(!node)return
+   try{history.replaceState(null,'',hash)}catch{}
+   node.scrollIntoView({block:'start'})
+   send(hash)
+ }
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a')
+  if(!a||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return
+  if(a.getAttribute('href')?.startsWith('#')){e.preventDefault();go(a.hash)}
+  else if(a.protocol==='https:'){a.target='_blank';a.rel='noopener noreferrer'}
+ })
+ compare.addEventListener('click',()=>send('#characters'))
+ document.getElementById('duo').addEventListener('close',()=>{
+   const p=[...document.querySelectorAll('.sheet')].find(s=>s.getBoundingClientRect().bottom>80)
+   if(p)send('#'+p.id)
+ })
+})()
+</script></body></html>

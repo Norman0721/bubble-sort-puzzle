@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffaf1"><title>电梯玩法实验 · 颜旭的游戏策划作品集</title>
+<meta name="description" content="同一趟电梯里的三种选择。体验《终点开牌》《方块航站楼》《同楼搭子》，对照票章、装箱和转舱的不同决策。">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://norman0721.github.io/bubble-sort-puzzle/portfolio/elevators/">
+<meta property="og:title" content="电梯玩法实验 · 颜旭的游戏策划作品集"><meta property="og:description" content="同一趟电梯里的三种选择。体验《终点开牌》《方块航站楼》《同楼搭子》，对照票章、装箱和转舱的不同决策。">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://norman0721.github.io/bubble-sort-puzzle/portfolio/elevators/"><meta property="og:image" content="https://norman0721.github.io/bubble-sort-puzzle/portfolio/assets/media/share.jpg">
+<link rel="stylesheet" href="../assets/common.css?v=1e14113c80"><link rel="stylesheet" href="../assets/case.css?v=f1a9429276">
+<link rel="stylesheet" href="book.css?v=63650600b8">
+<link rel="stylesheet" href="../assets/journey.css?v=64f686174e">
+<script>
+// Preserve the first action if the visitor clicks while deferred scripts load.
+(()=>{
+ let pending,notice,prompt,fallback
+ function clear(){
+  clearTimeout(prompt);clearTimeout(fallback)
+  notice?.remove();notice=null;pending=null
+ }
+ function early(e){
+  clear()
+  if(e.button||e.metaKey||e.shiftKey||e.ctrlKey||e.altKey||e.defaultPrevented)return
+  const n=e.target.closest?.('button,a[href]:not([target])')
+  if(!n||n.disabled||!n.closest('main'))return
+  e.preventDefault();e.stopImmediatePropagation();pending=n
+  prompt=setTimeout(()=>{
+   notice=document.createElement('span')
+   notice.role='status';notice.textContent='正在载入…'
+   notice.style.cssText='position:fixed;z-index:1000;left:50%;bottom:8%;transform:translateX(-50%);padding:8px 18px;border-radius:22px;background:#34291f;color:#fffaf0;font:500 14px/1.5 system-ui;pointer-events:none'
+   document.body.append(notice)
+  },400)
+  if(n.matches('a[data-game],a[data-work]'))fallback=setTimeout(()=>{
+    const href=n.href;clear();location.assign(href)
+  },4500)
+ }
+ function cancel(e){if(e.key==='Escape')clear()}
+ window.addEventListener('click',early,true)
+ window.addEventListener('keydown',cancel)
+ window.addEventListener('pagehide',clear,{once:true})
+ document.addEventListener('DOMContentLoaded',()=>{
+  window.removeEventListener('click',early,true)
+  window.removeEventListener('keydown',cancel)
+  const n=pending;clear()
+  if(n?.isConnected&&!document.querySelector('dialog[open]')&&n.getClientRects().length)n.click()
+ },{once:true})
+})()
+
+</script>
+
+<script src="cases.js?v=9bbd9fba50" defer></script><script src="receipt-data.js?v=7759b5ce04" defer></script>
+<script src="../assets/case.js?v=352fe3ae72" defer></script><script src="book.js?v=a3b66c5612" defer></script><script src="../assets/journey.js?v=b4b95663de" defer></script>
+<script src="../assets/player.js?v=eaa7a5d34b" defer></script>
+</head>
+<body data-project-id="04" data-short-name="电梯">
+<main id="casebook" data-project="elevators" aria-label="电梯玩法实验"><div class="case-paper">
+<header class="yx-head" id="yx-head">
+ <a class="yx-mark" href="../index.html" data-home aria-label="颜旭，返回作品集首页顶部"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-15 24 24)"><path d="M24 24C-3 29-6-4 13 2Q24 5 24 24" fill="#cd582f"/><path d="M24 24C19-3 52-6 46 13Q43 24 24 24" fill="#e0a82c"/><path d="M24 24C51 19 54 52 35 46Q24 43 24 24" fill="#547f78"/><path d="M24 24C29 51-4 54 2 35Q5 24 24 24" fill="#95a554"/></g></svg><b>颜旭</b></a>
+ <a class="yx-book" href="#overview" aria-label="电梯玩法实验，项目概览">
+  <b>电梯玩法实验</b><span>个人项目 · 玩法原型</span>
+ </a>
+ <button type="button" class="yx-fold" aria-expanded="false" aria-controls="yx-sections">本页章节 <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+ <nav class="yx-sections" id="yx-sections" aria-label="本页章节">
+    <a class="yx-overview" href="#overview">项目概览</a>
+    <a href="#receipts" data-chapter-link>终点开牌</a>
+    <a href="#rack" data-chapter-link>方块航站楼</a>
+    <a href="#cabin" data-chapter-link>同楼搭子</a>
+    <a href="#files" data-chapter-link>项目资料</a>
+ </nav>
+ <nav class="yx-links" aria-label="作品集导航">
+  <a class="yx-return" href="#overview" data-return>项目概览</a>
+  <a class="yx-directory" href="../index.html#works-04" data-directory>项目目录</a>
+ </nav>
+ <span class="yx-track" aria-hidden="true"><i></i></span>
+</header>
+<section class="case-hero" aria-label="电梯玩法实验 概览"><div class="intro"><div class="stamp yx-stamp">04 / 05　个人项目 · 玩法原型</div>
+<h1>电梯玩法实验</h1><h2>同一趟电梯里的三种选择</h2>
+<p>乘客留下的票根能凑成一手牌，同行的箱子要拼满一排，住在同一层的人还能结伴转舱。三款原型把不同的难题放在了选楼的那一刻。</p>
+<div class="actions"><a class="btn" data-work="tickets" aria-haspopup="dialog" href="tickets.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6h5c3 0 4 5 5 10.5.6 4-2 4.5-4 2.4L15 16H9l-3 2.9c-2 2.1-4.6 1.6-4-2.4C3 11 4 6 7 6zM6 11h4m-2-2v4m7-1h.2M18 10h.2"/></svg><span id="play-name">试玩终点开牌</span></a><a class="alt" id="lift-see" href="#receipts">设计案例 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div></div>
+<div class="stage" data-selected="0"><svg viewBox="0 0 600 540" class="city" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="ginger" x2="0" y2="1"><stop stop-color="#edc686"/><stop offset="1" stop-color="#e49958"/></linearGradient>
+<linearGradient id="shade" x2="0" y2="1"><stop stop-color="#813a30" stop-opacity="0"/><stop offset="1" stop-color="#582d29"/></linearGradient></defs>
+<path fill="url(#ginger)" d="M0 0h600v541H0z"/><circle fill="#ffe8ac" cx="417" cy="211" r="163"/>
+<g fill="none" stroke-width="1.55" stroke="#87452a" opacity=".47">
+<path d="M54 0v315m6-315v315M537 0v221m7-221v221M584 0v410m6-410v409"/>
+<path d="M107 483V196a191 173 0 1 1 382 0v287"/><path d="M100 483V196a191 173 0 1 1 396 0v287"/><path d="M93 483V196a191 173 0 1 1 410 0v287"/><path d="M86 483V196a191 173 0 1 1 424 0v287"/><path d="M79 483V196a191 173 0 1 1 438 0v287"/>
+</g>
+<g transform="translate(460 42) rotate(11)"><circle r="24" fill="none" stroke="#87452a" stroke-width="2"/><circle r="18" fill="none" stroke="#87452a" stroke-width=".8"/><path d="m0-12 7 12H-7zm0 24-7-10H7z" fill="#87452a"/></g>
+<path fill="#f9dca0" d="M0 143h69l27-9h38l18 7 29 3H0zm386 31h66l53-9h39l26 7h42v4z"/>
+<g><g transform="translate(-11 395)"><path d="M0 0H34V177H0Z" fill="#ae603e"/><path d="M9 0v-8h17v8M17-8v-12" fill="#a76141" stroke="#a76141" stroke-width="2"/><path d="M6 11h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 28h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 45h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 62h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 79h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 96h6m4 0h6" stroke="#884932" stroke-width="7"/></g><g transform="translate(17 339)"><path d="M0 0H34V233H0Z" fill="#be774a"/><path d="M9 0v-8h17v8M17-8v-12" fill="#a76141" stroke="#a76141" stroke-width="2"/><path d="M6 11h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 28h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 45h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 62h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 79h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 96h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 113h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 130h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 147h6m4 0h6" stroke="#e3a962" stroke-width="7"/></g><g transform="translate(45 387)"><path d="M0 0H34V185H0Z" fill="#98563c"/><path d="M9 0v-8h17v8M17-8v-12" fill="#a76141" stroke="#a76141" stroke-width="2"/><path d="M6 11h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 28h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 45h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 62h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 79h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 96h6m4 0h6" stroke="#884932" stroke-width="7"/></g><g transform="translate(73 435)"><path d="M0 0H34V137H0Z" fill="#ae603e"/><path d="M9 0v-8h17v8M17-8v-12" fill="#a76141" stroke="#a76141" stroke-width="2"/><path d="M6 11h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 28h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 45h6m4 0h6" stroke="#884932" stroke-width="7"/></g><g transform="translate(101 379)"><path d="M0 0H34V193H0Z" fill="#be774a"/><path d="M9 0v-8h17v8M17-8v-12" fill="#a76141" stroke="#a76141" stroke-width="2"/><path d="M6 11h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 28h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 45h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 62h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 79h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 96h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 113h6m4 0h6" stroke="#884932" stroke-width="7"/></g><g transform="translate(129 427)"><path d="M0 0H34V145H0Z" fill="#98563c"/><path d="M9 0v-8h17v8M17-8v-12" fill="#a76141" stroke="#a76141" stroke-width="2"/><path d="M6 11h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 28h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 45h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 62h6m4 0h6" stroke="#884932" stroke-width="7"/></g><g transform="translate(157 371)"><path d="M0 0H34V201H0Z" fill="#ae603e"/><path d="M9 0v-8h17v8M17-8v-12" fill="#a76141" stroke="#a76141" stroke-width="2"/><path d="M6 11h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 28h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 45h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 62h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 79h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 96h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 113h6m4 0h6" stroke="#e3a962" stroke-width="7"/></g><g transform="translate(185 419)"><path d="M0 0H34V153H0Z" fill="#be774a"/><path d="M9 0v-8h17v8M17-8v-12" fill="#a76141" stroke="#a76141" stroke-width="2"/><path d="M6 11h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 28h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 45h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 62h6m4 0h6" stroke="#884932" stroke-width="7"/></g><g transform="translate(213 363)"><path d="M0 0H34V209H0Z" fill="#98563c"/><path d="M9 0v-8h17v8M17-8v-12" fill="#a76141" stroke="#a76141" stroke-width="2"/><path d="M6 11h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 28h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 45h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 62h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 79h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 96h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 113h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 130h6m4 0h6" stroke="#e3a962" stroke-width="7"/></g><g transform="translate(241 411)"><path d="M0 0H34V161H0Z" fill="#ae603e"/><path d="M9 0v-8h17v8M17-8v-12" fill="#a76141" stroke="#a76141" stroke-width="2"/><path d="M6 11h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 28h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 45h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 62h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 79h6m4 0h6" stroke="#884932" stroke-width="7"/></g><g transform="translate(269 355)"><path d="M0 0H34V217H0Z" fill="#be774a"/><path d="M9 0v-8h17v8M17-8v-12" fill="#a76141" stroke="#a76141" stroke-width="2"/><path d="M6 11h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 28h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 45h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 62h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 79h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 96h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 113h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 130h6m4 0h6" stroke="#884932" stroke-width="7"/></g><g transform="translate(297 403)"><path d="M0 0H34V169H0Z" fill="#98563c"/><path d="M9 0v-8h17v8M17-8v-12" fill="#a76141" stroke="#a76141" stroke-width="2"/><path d="M6 11h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 28h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 45h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 62h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 79h6m4 0h6" stroke="#e3a962" stroke-width="7"/></g><g transform="translate(325 347)"><path d="M0 0H34V225H0Z" fill="#ae603e"/><path d="M9 0v-8h17v8M17-8v-12" fill="#a76141" stroke="#a76141" stroke-width="2"/><path d="M6 11h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 28h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 45h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 62h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 79h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 96h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 113h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 130h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 147h6m4 0h6" stroke="#884932" stroke-width="7"/></g><g transform="translate(353 395)"><path d="M0 0H34V177H0Z" fill="#be774a"/><path d="M9 0v-8h17v8M17-8v-12" fill="#a76141" stroke="#a76141" stroke-width="2"/><path d="M6 11h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 28h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 45h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 62h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 79h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 96h6m4 0h6" stroke="#e3a962" stroke-width="7"/></g><g transform="translate(381 339)"><path d="M0 0H34V233H0Z" fill="#98563c"/><path d="M9 0v-8h17v8M17-8v-12" fill="#a76141" stroke="#a76141" stroke-width="2"/><path d="M6 11h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 28h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 45h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 62h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 79h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 96h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 113h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 130h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 147h6m4 0h6" stroke="#884932" stroke-width="7"/></g><g transform="translate(409 387)"><path d="M0 0H34V185H0Z" fill="#ae603e"/><path d="M9 0v-8h17v8M17-8v-12" fill="#a76141" stroke="#a76141" stroke-width="2"/><path d="M6 11h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 28h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 45h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 62h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 79h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 96h6m4 0h6" stroke="#884932" stroke-width="7"/></g><g transform="translate(437 435)"><path d="M0 0H34V137H0Z" fill="#be774a"/><path d="M9 0v-8h17v8M17-8v-12" fill="#a76141" stroke="#a76141" stroke-width="2"/><path d="M6 11h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 28h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 45h6m4 0h6" stroke="#e3a962" stroke-width="7"/></g><g transform="translate(465 379)"><path d="M0 0H34V193H0Z" fill="#98563c"/><path d="M9 0v-8h17v8M17-8v-12" fill="#a76141" stroke="#a76141" stroke-width="2"/><path d="M6 11h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 28h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 45h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 62h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 79h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 96h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 113h6m4 0h6" stroke="#884932" stroke-width="7"/></g><g transform="translate(493 427)"><path d="M0 0H34V145H0Z" fill="#ae603e"/><path d="M9 0v-8h17v8M17-8v-12" fill="#a76141" stroke="#a76141" stroke-width="2"/><path d="M6 11h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 28h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 45h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 62h6m4 0h6" stroke="#e3a962" stroke-width="7"/></g><g transform="translate(521 371)"><path d="M0 0H34V201H0Z" fill="#be774a"/><path d="M9 0v-8h17v8M17-8v-12" fill="#a76141" stroke="#a76141" stroke-width="2"/><path d="M6 11h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 28h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 45h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 62h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 79h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 96h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 113h6m4 0h6" stroke="#884932" stroke-width="7"/></g><g transform="translate(549 419)"><path d="M0 0H34V153H0Z" fill="#98563c"/><path d="M9 0v-8h17v8M17-8v-12" fill="#a76141" stroke="#a76141" stroke-width="2"/><path d="M6 11h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 28h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 45h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 62h6m4 0h6" stroke="#884932" stroke-width="7"/></g><g transform="translate(577 363)"><path d="M0 0H34V209H0Z" fill="#ae603e"/><path d="M9 0v-8h17v8M17-8v-12" fill="#a76141" stroke="#a76141" stroke-width="2"/><path d="M6 11h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 28h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 45h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 62h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 79h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 96h6m4 0h6" stroke="#884932" stroke-width="7"/><path d="M6 113h6m4 0h6" stroke="#e3a962" stroke-width="7"/><path d="M6 130h6m4 0h6" stroke="#884932" stroke-width="7"/></g></g><path fill="url(#shade)" d="M0 298h600v242H0z"/>
+<path d="M0 494h113m360 0h143M0 501h113m360 0h143" stroke="#f1bc71" stroke-width="1.5"/>
+</svg>
+<div class="postcards" aria-label="三个原型实机画面"><button class="postcard" data-deck="0" data-pos="mid" aria-label="试玩《终点开牌》"><img src="tickets.webp" alt="终点开牌 首关实机画面" width="585" height="1266"></button><button class="postcard" data-deck="1" data-pos="right" aria-label="选择《方块航站楼》"><img src="terminal.webp" alt="方块航站楼 首关实机画面" width="585" height="1266"></button><button class="postcard" data-deck="2" data-pos="left" aria-label="选择《同楼搭子》"><img src="neighbors.webp" alt="同楼搭子 首关实机画面" width="585" height="1266"></button></div>
+<div class="ticker"><button id="left-game" aria-label="上一个原型"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span aria-live="polite" id="deck-name">01　终点开牌</span><button id="right-game" aria-label="下一个原型"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</div></section>
+<div class="factline"><div><small>原型数量</small><strong>3 款独立游戏</strong></div><div><small>共同操作</small><strong>选定终点 · 沿途停靠</strong></div><div><small>内容规模</small><strong>5 关 · 8 关 · 8 个班次</strong></div></div>
+
+<section class="part" data-pane="receipts" id="receipts" aria-label="终点开牌"><div class="rule"><b>01</b><h2>终点开牌</h2><i></i><small>LAST STOP DRAW</small></div><div class="split ticket-intro"><div class="copy">
+<span class="kicker">卡牌策略　/　R11 · 第 5 关常班</span>
+<h3>最后一站，攒出两对票</h3>
+<p>乘客下车时，留下印着目的楼层的票根。沿途收到的票会一直留到终点，再从中选一手结算。早停一层，原本凑在一起的票也会分成两手。</p>
+<p>第 5 关从 4 楼出发。沿 3 → 2 → 4 → 1 → 5 行驶，选用联票章和折返章，前四趟只有 12 分。最后一趟的两对票同时触发两枚章，一次拿到 13 分，刚好达到过关线。</p>
+<a class="more" data-work="tickets" aria-haspopup="dialog" href="tickets.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6h5c3 0 4 5 5 10.5.6 4-2 4.5-4 2.4L15 16H9l-3 2.9c-2 2.1-4.6 1.6-4-2.4C3 11 4 6 7 6zM6 11h4m-2-2v4m7-1h.2M18 10h.2"/></svg>试玩《终点开牌》</a></div>
+<figure class="paper-ticket"><header><b>末班票根</b><small>01F　→　05F</small></header><div class="stubs"><div class="stub s4"><small>NO. 01</small><b>4<sup>F</sup></b><i></i></div><div class="stub s4"><small>NO. 02</small><b>4<sup>F</sup></b><i></i></div><div class="stub s5"><small>NO. 03</small><b>5<sup>F</sup></b><i></i></div><div class="stub s5"><small>NO. 04</small><b>5<sup>F</sup></b><i></i></div></div><figcaption><div>双对 <b>6</b>　联票 <b>+5</b>　折返 <b>+2</b></div><strong>13<small> 分</small></strong></figcaption></figure></div>
+<div class="ticket-case">
+<div class="barline"><h4>固定一条路线，换四套票章</h4><span class="note">25 分过关　/　26 分进阶</span></div>
+<div class="routeform"><label for="route">终点顺序</label><select id="route"></select><button id="reset"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>重置</button></div>
+<div id="sets" role="group" aria-label="选择票章组合"></div>
+<div class="ledger"><div class="ledger-title"><b id="result" aria-live="polite"></b><span class="note">4F 出发</span></div>
+<div id="rules"></div>
+<div class="wide" tabindex="0" aria-label="逐趟收据"><table><thead><tr><th>行程</th><th>出票</th><th>入选</th><th>基础</th><th>牌型章</th><th>行程章</th><th>累计</th></tr></thead><tbody id="receipt-lines"></tbody></table></div></div>
+<div class="data-label" id="finding" aria-live="polite"></div>
+<p class="note">取自 R11 第 5 关常班的规则回放。15 条路线均有至少一套票章达标，统计时从首趟起固定票章。切换对照不会改变试玩进度。</p>
+</div>
+<details><summary>一次改签的时机与结算</summary><p>第 4、5 关首趟结束后，可以改签一次本关新选的票章。乘客和停站顺序不变，替换首趟分数，上一关选的章保留。第二趟完成后关闭改签。改签后即使撤销首趟也不能重复换章。</p><p>第一趟没有上一趟可比，折返章不加分。改签时就能在收据里对比前后两种结果。</p></details></section>
+<section class="part" data-pane="rack" id="rack" aria-label="方块航站楼"><div class="rule"><b>02</b><h2>方块航站楼</h2><i></i><small>BLOCK TERMINAL</small></div><div class="lead"><div><span class="kicker">空间拼图　/　V1.2 · B03</span><h3>第二趟的行李，卡在第一趟</h3></div><a class="more" data-work="terminal" aria-haspopup="dialog" href="terminal.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6h5c3 0 4 5 5 10.5.6 4-2 4.5-4 2.4L15 16H9l-3 2.9c-2 2.1-4.6 1.6-4-2.4C3 11 4 6 7 6zM6 11h4m-2-2v4m7-1h.2M18 10h.2"/></svg>试玩《方块航站楼》</a></div>
+<p>行李架有四列两行，满行就会消除。第一趟已经装过 B 和 A，接下来是 C 的两格横箱。现在有两个落点都放得下，下一趟还有一只 T 形箱要上车。</p>
+<div class="rack-case">
+<div class="barline"><b>乘客 C 的行李</b><div class="seg" id="drop" aria-label="选择行李落点" role="group"><button type="button" aria-pressed="true" data-step="0">落在第 1 列</button><button type="button" aria-pressed="false" data-step="1">落在第 3 列</button></div></div>
+<div id="shelves" aria-label="四列行李架的三个时刻"></div>
+<div class="rack-read"><b id="outcome"></b><span id="change" aria-live="polite"></span></div>
+</div>
+<p class="rack-foot">只撤销第二趟，行李架上仍会是原来的摆法。游戏允许退回指定行李落下前，保留 B 和 A 的正确位置。从 C 开始改放到第 3 列，就能沿 1 → 3 → 1 送完所有旅客。</p></section>
+<section class="part" data-pane="cabin" id="cabin" aria-label="同楼搭子"><div class="rule"><b>03</b><h2>同楼搭子</h2><i></i><small>FLOOR FRIENDS</small></div><div class="lead"><div><span class="kicker">乘客调度　/　R11 · 值班手册</span><h3>等一位住户</h3></div><a class="more" data-work="neighbors" aria-haspopup="dialog" href="neighbors.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6h5c3 0 4 5 5 10.5.6 4-2 4.5-4 2.4L15 16H9l-3 2.9c-2 2.1-4.6 1.6-4-2.4C3 11 4 6 7 6zM6 11h4m-2-2v4m7-1h.2M18 10h.2"/></svg>试玩《同楼搭子》</a></div>
+<p>主厢只有三个座位。三位同目的地的住户凑齐，就能一起转到空副舱，腾出全部主座。练习里有 7 位住户，其中一位要到第 2 趟才从 2 楼出门，而且只等这一趟。</p>
+<div class="dispatch"><div class="barline"><b>从 1 楼出发</b><div class="seg" id="ride" aria-label="选择一班路线" role="group"><button type="button" aria-pressed="true" data-step="0">2 → 4 → 1</button><button type="button" aria-pressed="false" data-step="1">4 → 1 → 4</button><button type="button" aria-pressed="false" data-step="2">4 → 3</button></div></div>
+<div id="cars" aria-label="每一趟结束时的座位变化"></div>
+<div class="dispatch-legend"><span>数字为目的楼层</span><span><i></i> 空位</span></div></div>
+<div id="car-note" class="data-label" aria-live="polite"></div><p class="note">根据《等一位住户》练习的规则回放绘制。按到站后的主厢、副舱和已送达人数记录，未统计真人选择。</p></section>
+<section class="part" data-pane="files" id="files" aria-label="项目资料"><div class="rule"><b>04</b><h2>项目资料</h2><i></i><small>PROJECT NOTES</small></div><div class="lead"><h3>三款完整原型</h3><span class="note">独立进度 · 竖屏体验</span></div>
+<div class="resources"><a class="res" data-work="tickets" aria-haspopup="dialog" href="tickets.html"><span class="t-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6V5ZM9 5v3m0 3v2m0 3v3"/></svg></span><span><b>终点开牌</b><small>R11 · 5 关 · 票根与票章</small></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="res" data-work="terminal" aria-haspopup="dialog" href="terminal.html"><span class="t-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2zM9 7V4h6v3m-8 0v13M17 7v13"/></svg></span><span><b>方块航站楼</b><small>V1.2 · 8 关 · 行李拼图</small></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="res" data-work="neighbors" aria-haspopup="dialog" href="neighbors.html"><span class="t-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3h14v18M3 21h18M9 7h1m4 0h1m-6 4h1m4 0h1m-5 10v-5h4v5"/></svg></span><span><b>同楼搭子</b><small>R11 · 8 班及换班练习</small></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="res" href="#receipts"><span class="t-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v17h18M8 16V9m5 7V5m5 11v-4"/></svg></span><span><b>票章得分对照</b><small>末关常班 · 15 条路线</small></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<div class="credits" id="project-roles"><p><b>个人工作</b><span>玩法构思、原型试玩与方案取舍。保留选楼时的共同操作，分别改变计分、装载和乘客转舱的规则。</span></p>
+<p><b>AI 辅助</b><span>方案讨论、原型开发、关卡配置与程序验证。上方的对照取自游戏规则和回放记录。</span></p></div>
+<div class="yx-credit"><a id="profile-link" data-via="roles" href="../index.html#role-04">个人简介与项目分工 <span aria-hidden="true">→</span></a></div>
+</section>
+<div class="yx-end" id="project-end" role="navigation" aria-label="继续阅读">
+ <a class="yx-next next-broforce" id="next-project" data-via="end" href="../broforce/index.html">
+  <img src="../assets/media/folio-study.webp" width="220" height="148" alt="">
+  <span class="yx-hints"><span class="yx-index">下一个项目 <b>05 / 05</b> · 系统研究</span>
+   <strong>《武装原型》</strong>
+   <span class="yx-teaser">一座自拟岗楼，四条进攻路线。从地形破坏、角色能力与救援选择，看走法如何改变。附 60 页个人研究报告。</span>
+  </span>
+  <span class="yx-forward" aria-hidden="true">→</span>
+ </a>
+ <div class="yx-tail"><a class="yx-previous" href="../bubble/index.html" id="previous-project" data-via="end"><span aria-hidden="true">← </span>上一个项目 · Bubble Puzzle</a><span></span><a href="../index.html#works-04" data-directory id="end-index">项目目录</a><a class="yx-top" href="#overview">回到顶部 ↑</a></div>
+</div>
+</div></main>
+<dialog id="player" aria-labelledby="game-heading">
+  <header class="player-bar">
+    <div class="player-origin"><button id="exit" type="button" autofocus aria-label="返回作品页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回作品页</button>
+    <a id="tool-directory" href="../index.html#works-04" hidden>项目目录</a></div>
+    <div id="game-heading"><b>电梯玩法实验</b> <span>完整试玩</span></div>
+    <div class="viewer-tools">
+      <button id="expand" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>全屏</button>
+      <a id="separate" href="tickets.html" target="_blank" rel="noopener">独立打开 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+  </header>
+  <div id="game-container">
+    <div class="loading-game" role="status">
+      <b aria-hidden="true"></b>
+      <span>正在载入…</span>
+      <a href="tickets.html" target="_blank" rel="noopener" id="fallback" hidden>在新标签页中打开 ↗</a>
+    </div>
+  </div>
+</dialog>
+</body></html>

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffaf1"><title>《武装原型》系统拆解 · 颜旭的游戏策划作品集</title>
+<meta name="description" content="从一座岗楼的四种走法，分析可破坏地形、角色能力和救援奖励之间的关系。附 60 页报告和 41 名角色对照。">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://norman0721.github.io/bubble-sort-puzzle/portfolio/broforce/">
+<meta property="og:title" content="《武装原型》系统拆解 · 颜旭的游戏策划作品集"><meta property="og:description" content="从一座岗楼的四种走法，分析可破坏地形、角色能力和救援奖励之间的关系。附 60 页报告和 41 名角色对照。">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://norman0721.github.io/bubble-sort-puzzle/portfolio/broforce/"><meta property="og:image" content="https://norman0721.github.io/bubble-sort-puzzle/portfolio/assets/media/share.jpg">
+<link rel="stylesheet" href="../assets/common.css?v=1e14113c80"><link rel="stylesheet" href="../assets/case.css?v=f1a9429276">
+<link rel="stylesheet" href="book.css?v=cc5796285a">
+
+<link rel="stylesheet" href="../assets/journey.css?v=64f686174e">
+<script>
+// Preserve the first action if the visitor clicks while deferred scripts load.
+(()=>{
+ let pending,notice,prompt,fallback
+ function clear(){
+  clearTimeout(prompt);clearTimeout(fallback)
+  notice?.remove();notice=null;pending=null
+ }
+ function early(e){
+  clear()
+  if(e.button||e.metaKey||e.shiftKey||e.ctrlKey||e.altKey||e.defaultPrevented)return
+  const n=e.target.closest?.('button,a[href]:not([target])')
+  if(!n||n.disabled||!n.closest('main'))return
+  e.preventDefault();e.stopImmediatePropagation();pending=n
+  prompt=setTimeout(()=>{
+   notice=document.createElement('span')
+   notice.role='status';notice.textContent='正在载入…'
+   notice.style.cssText='position:fixed;z-index:1000;left:50%;bottom:8%;transform:translateX(-50%);padding:8px 18px;border-radius:22px;background:#34291f;color:#fffaf0;font:500 14px/1.5 system-ui;pointer-events:none'
+   document.body.append(notice)
+  },400)
+  if(n.matches('a[data-game],a[data-work]'))fallback=setTimeout(()=>{
+    const href=n.href;clear();location.assign(href)
+  },4500)
+ }
+ function cancel(e){if(e.key==='Escape')clear()}
+ window.addEventListener('click',early,true)
+ window.addEventListener('keydown',cancel)
+ window.addEventListener('pagehide',clear,{once:true})
+ document.addEventListener('DOMContentLoaded',()=>{
+  window.removeEventListener('click',early,true)
+  window.removeEventListener('keydown',cancel)
+  const n=pending;clear()
+  if(n?.isConnected&&!document.querySelector('dialog[open]')&&n.getClientRects().length)n.click()
+ },{once:true})
+})()
+
+</script>
+
+<script src="../assets/case.js?v=352fe3ae72" defer></script><script src="book.js?v=3a045af8ed" defer></script><script src="../assets/journey.js?v=b4b95663de" defer></script>
+<script src="../assets/player.js?v=eaa7a5d34b" defer></script>
+</head>
+<body data-project-id="05" data-short-name="《武装原型》">
+<main id="casebook" data-project="broforce" aria-label="《武装原型》系统拆解"><div class="case-paper">
+<header class="yx-head" id="yx-head">
+ <a class="yx-mark" href="../index.html" data-home aria-label="颜旭，返回作品集首页顶部"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-15 24 24)"><path d="M24 24C-3 29-6-4 13 2Q24 5 24 24" fill="#cd582f"/><path d="M24 24C19-3 52-6 46 13Q43 24 24 24" fill="#e0a82c"/><path d="M24 24C51 19 54 52 35 46Q24 43 24 24" fill="#547f78"/><path d="M24 24C29 51-4 54 2 35Q5 24 24 24" fill="#95a554"/></g></svg><b>颜旭</b></a>
+ <a class="yx-book" href="#overview" aria-label="《武装原型》，项目概览">
+  <b>《武装原型》</b><span>个人研究 · 系统拆解</span>
+ </a>
+ <button type="button" class="yx-fold" aria-expanded="false" aria-controls="yx-sections">本页章节 <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+ <nav class="yx-sections" id="yx-sections" aria-label="本页章节">
+    <a class="yx-overview" href="#overview">项目概览</a>
+    <a href="#outpost" data-chapter-link>地形与路线</a>
+    <a href="#cast" data-chapter-link>角色能力</a>
+    <a href="#rescue" data-chapter-link>救援与换人</a>
+    <a href="#battle" data-chapter-link>首领战</a>
+    <a href="#reference" data-chapter-link>研究资料</a>
+ </nav>
+ <nav class="yx-links" aria-label="作品集导航">
+  <a class="yx-return" href="#overview" data-return>项目概览</a>
+  <a class="yx-directory" href="../index.html#works-05" data-directory>项目目录</a>
+ </nav>
+ <span class="yx-track" aria-hidden="true"><i></i></span>
+</header>
+<section class="case-hero" aria-label="《武装原型》系统拆解 概览"><div class="intro">
+<div class="stamp yx-stamp">05 / 05　个人研究 · 系统拆解</div>
+<h1>武装原型</h1><h2>从一座岗楼看《Broforce》的系统设计</h2>
+<p>一发子弹引爆楼顶的红桶。机枪阵地被清掉了，通往出口的平台也塌了一截。地形、武器和救援奖励，随时会改变下一步的走法。</p>
+<div class="actions"><a class="btn" href="#outpost"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2V5ZM9 3v16m6-14v16"/></svg>岗楼路线推演</a><a class="alt" data-work="study" aria-haspopup="dialog" href="study.html">阅读完整报告 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
+<div class="outpost-art"><svg class="poster-art" viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="自拟岗楼剖面，屋顶有红桶和机枪位，底层关着俘虏。金线标出一条下掘路线。">
+<defs>
+<linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#102b3c"/><stop offset=".38" stop-color="#285668"/><stop offset=".79" stop-color="#d6935e"/><stop offset="1" stop-color="#faac54"/></linearGradient>
+<linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#ffe5a0"/><stop offset="1" stop-color="#ff9252"/></linearGradient>
+<pattern id="grit" width="45" height="34" patternUnits="userSpaceOnUse"><rect width="45" height="34" fill="#152e3b"/><path fill="#233e4b" d="M1 1h20v15H1zM23 1h21v15H23zM0 18h10v15H0zM12 18h20v15H12zM34 18h11v15H34z"/><path fill="#183547" d="M2 3h9v5H2zM37 12h4v2h-4zm-21 8h6v4h-6z"/></pattern>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28V0h28" stroke="#c4dad9" stroke-width=".9" opacity=".31" fill="none"/></pattern>
+<pattern id="wood" width="9" height="14" patternUnits="userSpaceOnUse"><path fill="#365460" d="M0 0h8v14H0z"/><path stroke="#4a6870" d="M3 0v12"/></pattern>
+<pattern id="danger" width="16" height="14" patternUnits="userSpaceOnUse" patternTransform="skewX(-28)"><rect width="8" height="14" fill="#e6ad54"/></pattern>
+<pattern id="block" width="32" height="16" patternUnits="userSpaceOnUse"><rect width="32" height="16" fill="#47636a"/><path d="M0 8h32M15 0v8M2 8v8M0 16h32" fill="none" stroke="#183745" opacity=".65"/></pattern>
+</defs>
+<path fill="url(#dusk)" d="M0 0H640V560H0Z"/><path fill="url(#grid)" d="M0 0H640V560H0Z"/>
+<circle cx="442" cy="199" r="116" fill="url(#dawn)"/><circle cx="442" cy="199" r="124" fill="none" stroke="#ffcf7f" opacity=".35"/>
+<path d="M187 158h109l9-6h58l6 5h60l30 5H190zm225-44h80l15-8h46l9 6h67v6H401zm76 74h103v-6h49v8H488z" opacity=".55" fill="#ffe0a7"/>
+<path fill="#6e8585" d="M0 273l123-26 60 6 75-49 78 52 70-40 48 20 39-32 50 12 97-62v225H0Z"/>
+<path fill="#365c6a" d="M0 302l115-25 66 8 69-34 34 14 28-22 71 29 54-11 57 23 83-55 63-24v220H0Z"/>
+<path fill="#244553" d="M0 325l167-35 82 38 104-28 101 13 75-48 68 7 43-27v206H0Z"/>
+<path fill="#234453" transform="translate(70 345) scale(0.5)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#234453" transform="translate(97 324.8376383342263) scale(0.7380952380952381)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#234453" transform="translate(124 321.695456609835) scale(0.9761904761904762)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#234453" transform="translate(151 336.9453598226829) scale(1.2142857142857144)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#234453" transform="translate(178 355.0496548967744) scale(0.6428571428571428)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#234453" transform="translate(205 357.84633404258904) scale(0.8809523809523809)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#234453" transform="translate(232 341.2471409603764) scale(1.119047619047619)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#234453" transform="translate(259 318.99629482818665) scale(0.5476190476190477)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#234453" transform="translate(286 310.0341185742856) scale(0.7857142857142857)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#234453" transform="translate(313 321.0833933246813) scale(1.0238095238095237)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#234453" transform="translate(340 340.46846443956616) scale(1.2619047619047619)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#234453" transform="translate(367 348.8497845441155) scale(0.6904761904761905)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#234453" transform="translate(394 337.00460419600955) scale(0.9285714285714286)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#234453" transform="translate(421 314.3063251898139) scale(1.1666666666666665)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#234453" transform="translate(448 300.1066381747128) scale(0.5952380952380952)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#234453" transform="translate(475 305.9436675165434) scale(0.8333333333333333)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#234453" transform="translate(502 324.93387296663144) scale(1.0714285714285714)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#234453" transform="translate(529 338.10074482135025) scale(0.5)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#234453" transform="translate(556 331.8217194289769) scale(0.7380952380952381)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#234453" transform="translate(583 310.35270138741504) scale(0.9761904761904762)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#234453" transform="translate(610 291.91520448399217) scale(1.2142857142857144)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#234453" transform="translate(637 291.9435759522068) scale(0.6428571428571428)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#234453" transform="translate(664 308.8947288043889) scale(0.8809523809523809)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#234453" transform="translate(691 325.66684889185376) scale(1.119047619047619)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/>
+<g fill="#ffdf9f"><path d="M69 13v10m-5-5h10" fill="none" stroke="#ffe8b5" stroke-width="1.6"/><rect x="262" y="34" width="2.6" height="2.6"/><rect x="455" y="97" width="2.6" height="2.6"/><rect x="93" y="41" width="2.6" height="2.6"/><rect x="286" y="27" width="2.6" height="2.6"/><path d="M479 55v10m-5-5h10" fill="none" stroke="#ffe8b5" stroke-width="1.6"/><rect x="117" y="125" width="2.6" height="2.6"/><rect x="310" y="76" width="2.6" height="2.6"/><rect x="503" y="69" width="2.6" height="2.6"/><rect x="141" y="104" width="2.6" height="2.6"/><path d="M334 20v10m-5-5h10" fill="none" stroke="#ffe8b5" stroke-width="1.6"/><rect x="527" y="139" width="2.6" height="2.6"/><rect x="165" y="139" width="2.6" height="2.6"/><rect x="358" y="20" width="2.6" height="2.6"/><rect x="551" y="104" width="2.6" height="2.6"/><path d="M189 69v10m-5-5h10" fill="none" stroke="#ffe8b5" stroke-width="1.6"/><rect x="382" y="76" width="2.6" height="2.6"/><rect x="575" y="125" width="2.6" height="2.6"/><rect x="213" y="55" width="2.6" height="2.6"/><rect x="406" y="27" width="2.6" height="2.6"/><path d="M599 41v10m-5-5h10" fill="none" stroke="#ffe8b5" stroke-width="1.6"/><rect x="237" y="97" width="2.6" height="2.6"/><rect x="430" y="34" width="2.6" height="2.6"/><rect x="623" y="13" width="2.6" height="2.6"/><rect x="261" y="34" width="2.6" height="2.6"/><path d="M454 97v10m-5-5h10" fill="none" stroke="#ffe8b5" stroke-width="1.6"/><rect x="92" y="41" width="2.6" height="2.6"/><rect x="285" y="27" width="2.6" height="2.6"/><rect x="478" y="55" width="2.6" height="2.6"/><rect x="116" y="125" width="2.6" height="2.6"/><path d="M309 76v10m-5-5h10" fill="none" stroke="#ffe8b5" stroke-width="1.6"/><rect x="502" y="69" width="2.6" height="2.6"/><rect x="140" y="104" width="2.6" height="2.6"/></g>
+<g stroke="#081f30" stroke-width="2" fill="none"><path d="M-20 94Q180 251 346 162M-10 120Q158 258 346 162M428 173Q529 253 700 93M428 173Q549 272 700 115"/><path stroke-width="7" d="M129 351V175m-17 19h39M573 335V149m-19 26h38"/><path d="M118 195v-10m20 12v-10m422-14v-10m24 11v-10" stroke-width="4"/></g>
+<path fill="#143645" transform="translate(602 311) scale(1.13)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#143645" transform="translate(639 311) scale(1.63)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#143645" transform="translate(91 388) scale(1.12)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#143645" transform="translate(153 370) scale(1.17)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/><path fill="#143645" transform="translate(509 356) scale(0.82)" d="M-3 1v-9h-18l11-15h-8l11-15h-6l13-27 14 27H8l10 15h-8L22-8H3v9Z"/>
+<g stroke="#0c2230" fill="none"><path d="M355 203V80m-4 27h9m-17 40h25m-13-36-31 94m31-94 28 86" stroke-width="3"/><path d="M340 158l38 30m-12-36-40 43m24-71 16 16m-8-20-14 19"/><path d="M359 118h18m-3-9v17m-7-18v19" stroke-width="2"/><circle cx="355" cy="81" r="4" fill="#fa6241" stroke="none"/></g>
+<g fill="#102836"><path d="M233 249h260v15H233zM241 360h261v19H241zM288 189h139v13H288zM254 255h8v112h-8zM448 258h9v101h-9zM301 197h12v58h-12zM408 197h13v58h-13z"/><path fill="url(#wood)" d="M303 200h114v48H303zM260 269h190v86H260z"/>
+<path fill="#112d3b" d="M336 267h100v94H336Zm-72 12h41v77h-41zm47-76h56v43h-56z"/>
+<path fill="url(#block)" d="M254 311h68v52h-68Zm177-25h27v77h-27ZM297 232h111v15H297z"/>
+<path fill="url(#danger)" d="M241 252h82v6h-82zm170 112h70v8h-70z"/>
+<path d="M284 192h148v-4H284zM228 245h270v5H228zM232 357h269v4H232z" fill="#c69e68"/>
+<g transform="translate(367 204)"><path fill="#0d2836" stroke="#0e2839" stroke-width="4" d="M0 0h35v32H0Z"/><path fill="#ffb958" d="M0 2h15v13H0zm18 0h15v13H18zM0 18h15v12H0zm18 0h15v12H18z"/><path stroke="#0c2837" stroke-width="3" d="M-4 33h43"/></g><g transform="translate(269 275)"><path fill="#0d2836" stroke="#0e2839" stroke-width="4" d="M0 0h35v32H0Z"/><path fill="#4d7375" d="M0 2h15v13H0zm18 0h15v13H18zM0 18h15v12H0zm18 0h15v12H18z"/><path stroke="#0c2837" stroke-width="3" d="M-4 33h43"/></g>
+<path stroke="#6c7c74" stroke-width="5" d="M270 311h36m-51 4h66m107 0h26"/>
+<path d="M344 357v-59h77v59" stroke-width="4" stroke="#b5915c" fill="#141e24"/>
+<path fill="#efb667" d="M375 316h13v12h-13zm-4 15h21v19h-21z"/><path d="M344 307h76M344 347h76M352 300v57M364 300v57M376 300v57M388 300v57M400 300v57M412 300v57" stroke="#937952" stroke-width="4"/>
+<path d="M220 357V247m19 113V247M220 254h21M220 266h21M220 278h21M220 290h21M220 302h21M220 314h21M220 326h21M220 338h21M220 350h21" stroke="#0d2733" stroke-width="5"/>
+<path d="M242 230h48v11h-48zm39-14h25v30h-25zm6-11h16v13h-16zm-22 17h14v20h-14zm-23 3h49v5h-49zM290 201h10v8h-10z"/>
+<path fill="#df7952" d="M287 210h8v5h-8z"/><path fill="#da5031" d="M439 210h30v35h-30z"/><path fill="#ffb16b" d="M439 215h30v3h-30zm0 19h30v3h-30zM452 222h6v8h-6z"/><path fill="#101e28" d="M436 208h36v4h-36zm0 34h36v4h-36z"/>
+<path fill="none" stroke="#ffe8ac" stroke-width="2" opacity=".67" d="M454 181v15m0 64v14m-51-48h18m67 0h15"/><circle cx="454" cy="226" r="36" fill="none" stroke="#ffd89b" stroke-width="1.6" stroke-dasharray="4 4"/>
+</g>
+<rect x="0" y="368" width="212" height="197" fill="url(#grit)" stroke="#0e2735" stroke-width="3"/><path d="M0 368h212" stroke="#e5bc77" stroke-width="5"/><path d="M0 373h212" stroke="#af8150" stroke-width="4" stroke-dasharray="7 3"/><rect x="210" y="379" width="282" height="197" fill="url(#grit)" stroke="#0e2735" stroke-width="3"/><path d="M210 379h282" stroke="#e5bc77" stroke-width="5"/><path d="M210 384h282" stroke="#af8150" stroke-width="4" stroke-dasharray="7 3"/><rect x="543" y="314" width="110" height="265" fill="url(#grit)" stroke="#0e2735" stroke-width="3"/><path d="M543 314h110" stroke="#e5bc77" stroke-width="5"/><path d="M543 319h110" stroke="#af8150" stroke-width="4" stroke-dasharray="7 3"/>
+<path d="M0 443h644v130H0z" fill="#102732"/>
+<path d="M0 445h640v115H0z" fill="url(#grid)" opacity=".7"/>
+<path d="M184 367v-62M572 314v-63" stroke="#091927" stroke-width="5"/>
+<path d="M184 304l31 5-6 8 6 7-31-2zm388-55 32 5-7 8 6 8-31-2z" fill="#f45d36"/>
+<path d="M110 354h62q16 0 16 16v27q0 12 12 12h165q16 0 16-16v-38" fill="none" stroke="#ffc34c" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 8"/>
+<circle cx="188" cy="365" r="6" fill="#ffd988"/><path d="M373 369l8-15 8 15" fill="none" stroke="#ffd16c" stroke-width="4"/>
+<path d="M463 312Q500 244 563 284l-8-14m9 15-16 3" stroke="#ffe8bd" stroke-width="2.4" fill="none" stroke-dasharray="6 5"/>
+<g font-family="monospace" font-size="13" letter-spacing="1.3" fill="#fae6bc"><text x="239" y="478">01　/　OUTPOST</text><text x="535" y="478">N° 14</text><path stroke="#f7daa0" stroke-width="1" d="M385 473h131"/></g></svg></div><div class="platecredit">自拟场景 · 路线示意</div><svg class="atlas" width="0" height="0" aria-hidden="true"><defs>
+ <pattern id="unit" width="23" height="23" patternUnits="userSpaceOnUse"><path fill="#294451" d="M1 1h21v21H1z"/><path stroke="#415965" stroke-width="1.2" fill="none" d="M1 22V1h21"/></pattern>
+ <pattern id="thin" width="23" height="23" patternUnits="userSpaceOnUse"><path stroke="#62848f" stroke-opacity=".22" stroke-width=".8" d="M0 23V0h23" fill="none"/></pattern>
+ <g id="gun"><path d="M-9 0v-15H-22v-6h18v-6h17V0z" fill="#f17351"/><path fill="#efaa73" d="M-3-34h12v9H-3z"/><path d="M-7-30v-2a8 8 0 0 1 16 0v2zM-34-23h24v3h-24z" fill="#f17351"/></g>
+ <g id="keg"><rect width="22" height="30" x="-11" y="-30" rx="2" fill="#ee5c38"/><path fill="none" stroke="#ffd192" stroke-width="3" d="M-11-26h22m0 21h-22m8-13 6 6m0-6-6 6"/></g>
+ <g id="runner"><path fill="#fff3d2" d="M-6-26h12v11H-6zM-7-13H7v8H-7z"/><path stroke="#fff3d2" d="M-6-6v6m10-6v6M2-11h13" stroke-width="4"/><path stroke="#f0b451" stroke-width="3" d="M-9-25h16"/></g>
+ <g id="cell"><path d="M-10-5v-14h20v14m-16-16v-10H6v10" fill="#ffd273"/><path fill="none" stroke="#93b9bb" stroke-width="3" d="M-22 0v-42h44V0M-22-36h44M-12-42V0M0-42V0M12-42V0M-22-3h44"/></g>
+ <g id="boom"><path fill="#eb683f" d="M-6-10l-21-29 26 17 8-26 3 28 30-8-24 20 25 12-31 1 2 26-17-23-21 15 9-21-32-6z"/><path fill="#ffe4a0" d="M-5-10l-7-17 16 13 13-7-9 16 13 6-17 1-1 12-11-16-10 4 6-8z"/></g>
+ <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0l10 5-10 5z" fill="#ffd070"/></marker>
+</defs></svg></section>
+<div class="factline"><div><small>研究对象</small><strong>PC 版与 Forever 更新</strong></div><div><small>研究内容</small><strong>战斗、角色与关卡系统</strong></div><div><small>报告规模</small><strong>11 个章节 · 60 页</strong></div></div>
+
+<section class="part" data-pane="outpost" id="outpost" aria-label="地形与路线"><div class="rule"><b>01</b><h2>地形与路线</h2><i></i><small>ROUTE DESIGN</small></div><div class="split first">
+<div class="copy"><span class="kicker">自拟场景　/　单人普通模式</span>
+<h3>同一座岗楼，四条路线</h3>
+<p>出口在岗楼右侧，重机枪封住了上层。下层囚笼里还有一名俘虏。从旗点到出口，沿途的墙和楼板既能挡住子弹，也能给下一次起跳留一个落脚点。</p>
+<div id="route-choices" role="group" aria-label="四种进攻路线"><button aria-pressed="false" data-step="0"><small>01</small>抢楼顶<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button><button aria-pressed="false" data-step="1"><small>02</small>拆支撑<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button><button aria-pressed="true" data-step="2"><small>03</small>借爆炸<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button><button aria-pressed="false" data-step="3"><small>04</small>挖地道<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div>
+<div id="move-note" aria-live="polite"><b></b><p></p></div>
+</div>
+<div><figure id="route" class="frame" data-line="2"><svg viewBox="0 0 552 313" aria-label="岗楼路线图" role="img" id="mapviz">
+<rect width="552" height="313" fill="url(#thin)"/>
+<g fill="none" stroke="#598087" stroke-width="1.5" opacity=".6"><path d="M24 182l50-43 24 23 29-33 37 28 70-65 46 41 52-30 44 14 58-55 54 36 79-64"/><path d="M0 199l33-14 23 8 26-20 21 8 75-23 60 22 101-58 78 21 84-47 51 2"/></g>
+<g fill="url(#unit)">
+ <path d="M0 230H438V313H0zM484 161h68v152h-68z"/>
+ <path d="M184 113h41v117h-41zM276 114h23v116h-23zM414 113h23v117h-23zM168 91h20v23h-20zM256 91h55v23h-55z"/>
+ <path class="frag post" d="M188 91h68v23h-68z"/><path class="frag platform" d="M311 91h140v23H311z"/>
+</g>
+<path stroke="#c69d62" stroke-width="3" d="M0 230h438m46-69h68M168 91h20m68 0h55"/><path class="post frag" d="M188 91h68" stroke-width="3" stroke="#c69d62"/><path class="platform frag" d="M311 91h140" stroke-width="3" stroke="#c69d62"/>
+<path fill="none" stroke="#86a8aa" stroke-width="3" d="M158 229V114m17 115V114M158 121h17M158 133h17M158 145h17M158 157h17M158 169h17M158 181h17M158 193h17M158 205h17M158 217h17"/>
+<path stroke="#86a8aa" stroke-width="3" d="M66 230v-62m443-7v-60"/><path d="M66 168l27 6-27 8zm443-67 25 5-25 10z" fill="#ee7052"/>
+<use href="#runner" x="37" y="228"/><use href="#cell" x="363" y="229"/>
+<g class="guard"><use href="#gun" x="226" y="89"/></g>
+<use class="barrel" href="#keg" x="349" y="89"/>
+<path class="sight" d="M181 65H24" stroke="#ef805e" stroke-width="2" stroke-dasharray="4 5"/>
+<g class="maplabels"><text x="36" y="152">旗点</text><text x="197" y="39">机枪兵</text><text x="329" y="39">红桶</text><text x="490" y="85">出口</text><text x="342" y="169">俘虏</text></g>
+<g class="scene s0"><path class="travel" d="M63 208h70q15 0 15-16v-95q0-39 38-39h95Q346-4 413 71Q460 75 496 140"/></g>
+<g class="scene s1"><path class="travel" d="M63 210h62Q147 210 152 180l31-56"/><path class="impact" d="M188 92h67v21h-67Z"/><path d="M224 125v50" class="travel"/><use href="#gun" x="243" y="227"/><path class="fire" d="M60 205h116l39-94"/></g>
+<g class="scene s2"><path class="impact" d="M311 91h140v23H311Z"/><path class="fire" d="M48 202Q127 4 335 76"/><use href="#boom" x="349" y="79"/><path d="M296 71q76-50 142 49" class="travel short"/><path d="M419 111l22 22m0-22-22 22" stroke="#ff8a69" stroke-width="5"/><path d="M316 111l12 18m13-17 4 13m31-9 9 13" stroke="#f8936b" stroke-width="4"/></g>
+<g class="scene s3"><path d="M109 228v47h254v-46" fill="none" stroke="#132d38" stroke-width="24"/><path class="travel" d="M63 210q46 0 46 33v12q0 20 20 20h214q20 0 20-20v-29"/></g>
+</svg>
+<figcaption class="frame-line"><span class="frame-label" id="map-label">虚线标出受损平台</span><button id="before" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg><span>对照原地形</span></button></figcaption></figure>
+<div class="under"><span class="note">路线示意，未按原关卡比例绘制。</span><a class="more marginal" data-work="study/14" aria-haspopup="dialog" href="study.html#p14">阅读原文 · P.14 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</div></div></section>
+<section class="part" data-pane="cast" id="cast" aria-label="角色能力"><div class="rule"><b>02</b><h2>角色能力</h2><i></i><small>CHARACTERS</small></div><div class="split across">
+<div class="copy"><h3>同一条沟，三种借力方式</h3>
+<p>沟宽不变。Rambro 需要一段助跑距离，Indiana Brones 的鞭子要有地方可抓，The Brodator 则能在对侧墙上插一支矛，给自己造一个踏脚点。</p>
+<div class="seg" role="group" id="movement" aria-label="过沟方式"><button data-step="0" aria-pressed="false">助跑</button><button data-step="1" aria-pressed="true">长鞭</button><button data-step="2" aria-pressed="false">插矛</button></div>
+<div id="gap-note" aria-live="polite"><b></b><p></p></div>
+<a class="more" data-work="roster" aria-haspopup="dialog" href="study.html#characters"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h8v14H2zM14 5h8v14h-8Z"/></svg>对照 41 名角色 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div>
+<figure class="frame" id="gap" data-way="1"><svg role="img" aria-label="同一条沟的起跳台、上沿和对侧墙" viewBox="0 0 480 251" id="gapviz">
+<path d="M0 0h480v251H0Z" fill="url(#thin)"/><circle cx="335" cy="95" r="50" fill="#355765"/>
+<path d="M0 169l78-57 49 6 35-17 87 74 93-61 76 22 62-44v159H0Z" fill="#203c49"/>
+<path fill="url(#unit)" d="M0 173h127v78H0zM366 173h114v78H366z"/>
+<path stroke-width="4" stroke="#b38955" d="M0 173h127m239 0h114"/>
+<path d="M183 22h108v26H183z" stroke="#90b6bc" fill="none" stroke-width="2" stroke-dasharray="4 5"/>
+<g class="ceiling"><rect x="183" y="22" width="108" height="26" fill="url(#unit)"/><path d="M183 48h108" stroke="#ffe3a5" stroke-width="4"/></g>
+<use href="#runner" x="75" y="172"/><g class="maplabels"><text x="29" y="218">助跑区</text><text x="388" y="218">对侧墙</text><text x="306" y="41">上沿</text></g>
+<g class="runner1"><path class="travel" d="M92 156h36Q237-12 385 153"/></g>
+<g class="runner2"><path d="M135 132 237 50l97 83" stroke="#e5a74b" stroke-width="2" fill="none"/><path class="travel" d="M95 152q21-9 40-20Q230 244 334 133q28-27 68 19"/><circle cx="237" cy="49" r="7" fill="#ffcb63"/></g>
+<g class="runner3"><path d="M307 192h66l-10-6m10 6-10 6" fill="none" stroke="#e39051" stroke-width="5"/><path class="travel" d="M95 156h23q103-117 204 22 26-60 66-24"/></g>
+<path class="crossout" d="m223 22 25 25m0-25-25 25" stroke="#ff886e" stroke-width="5"/>
+</svg><figcaption class="frame-line"><span class="frame-label">固定沟宽 · 改变一道条件</span><button type="button" id="roof" aria-pressed="false"><span>移除上沿</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></figcaption></figure>
+</div></section>
+<section class="part" data-pane="rescue" id="rescue" aria-label="救援与换人"><div class="rule"><b>03</b><h2>救援与换人</h2><i></i><small>SYSTEMS</small></div><div class="lead"><h3>多一条命之后</h3><a class="more marginal" data-work="study/55" aria-haspopup="dialog" href="study.html#p55">情境推演 · P.55 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<p>刚触旗，只剩一条命。打破笼子只打开了通路，接触俘虏时才会增加一次机会，同时换掉手中的角色。眼前这把枪恰好能对付楼上的机枪兵，救援的时机也就有了区别。</p>
+<div class="timing"><article><div><small>01</small><h4>先救人</h4></div><b>多一次机会，角色更换</b><p>假定救人后换成短射程的 Ash。平台还在，接近机枪兵却需要另找一条掩体充足的路。</p></article><article><div><small>02</small><h4>先清场，再救人</h4></div><b>路上更安全，跳台可能受损</b><p>引爆红桶，等碎块落定再下楼。救出俘虏回来时，出口前的助跑距离可能已不够。</p></article><article><div><small>03</small><h4>绕过俘虏</h4></div><b>保留武器，只剩一次机会</b><p>绕开囚笼，只处理挡路的敌人。原来的走法依然可用，失误一次就要整段重来。</p></article></div>
+<div class="isolate">
+<div class="copy"><span class="kicker">固定顺序　/　先清场，再救人</span><h4>只改第一枪</h4><p id="aim-note" aria-live="polite"></p><div class="seg" role="group" id="aim" aria-label="对照两种清场手段"><button data-step="0" aria-pressed="true">点爆红桶</button><button data-step="1" aria-pressed="false">定点击杀</button></div></div>
+<figure class="frame" id="shot" aria-label="两种清场方式下，原起跳平台保留情况的假想对照">
+<svg viewBox="0 0 434 188" aria-hidden="true"><path d="M0 0h434v188H0Z" fill="url(#thin)"/><path d="M0 129h143v59H0zM330 129h104v59H330z" fill="url(#unit)"/><path stroke="#b99665" d="M0 129h143M330 129h104" stroke-width="4"/><use href="#runner" x="83" y="127"/><path d="M143 129h68v59h-68z" class="impact"/>
+<g class="shot0"><path class="travel" d="M106 115h29q43-91 143 10"/><path stroke="#f57353" stroke-width="4" d="M276 115l20 20m0-20-20 20"/><use href="#boom" x="180" y="149"/><text class="maplabels" x="75" y="36">起跳处出现缺口</text></g>
+<g class="shot1"><path fill="url(#unit)" d="M143 129h68v59h-68z"/><path d="M143 129h68" stroke="#fdc15c" stroke-width="4"/><path class="travel" d="M106 115h94q71-110 166 0"/><text class="maplabels" x="77" y="36">原助跑区保留</text></g></svg>
+</figure></div>
+<div class="math">
+<div><div class="kicker">假设算例　/　非玩家统计</div><h4>第二次机会的价值</h4>
+<p>假设直接通过的概率为 75%，安全抵达俘虏的概率为 98%，换人后第一次通过的概率为 60%。首命失误后，如果落脚点更少，第二次通过的机会也可能变小。</p>
+<label for="chance">首次失败后再次通过的概率 <output for="chance" id="percent">50%</output></label><input type="range" id="chance" min="0" max="100" step="1" value="50"><div class="preset"><button data-rate="30">试算 30%</button><button data-rate="50">恢复 50%</button></div></div>
+<div class="res-side">
+<div class="scale"><span>直接走</span><b>75%</b><i style="--n:75%"></i></div>
+<div class="scale rescue"><span>绕路救人</span><b id="result">78.4%</b><i id="bar" style="--n:78.4%"></i></div>
+<p aria-live="polite" id="difference"></p><div class="calc" id="formula"></div><a class="more" data-work="score" aria-haspopup="dialog" href="study.html?retry=50#lab">调整全部假设 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div></div><p class="note math-note">绕路途中阵亡按本段失败处理。图示只说明行动条件的变化，无法从平台缺口直接推算通过率。</p></section>
+<section class="part" data-pane="battle" id="battle" aria-label="首领战"><div class="rule"><b>04</b><h2>首领战</h2><i></i><small>BOSS DESIGN</small></div><div class="lead"><h3>直升机战里的停火时机</h3><a class="more marginal" data-work="study/38" aria-haspopup="dialog" href="study.html#p38">战役分析 · 含剧透 · P.38 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><p>在岗楼里，一枪引爆红桶可以提前清场。到了 Megacockter 战，屋顶的丙烷罐却要留到机头进入飞行线时再用。</p>
+<div class="strip"><figure><svg class="film" viewBox="0 0 312 172" role="img" aria-label="大楼边缘坍塌，箭头向上">
+ <path d="M0 0h312v172H0z" fill="url(#thin)"/><path d="M-4 116h37v74h-37Z" fill="#254451"/><path d="M38 147h37v74h-37Z" fill="#254451"/><path d="M80 126h37v74h-37Z" fill="#254451"/><path d="M122 157h37v74h-37Z" fill="#254451"/><path d="M164 136h37v74h-37Z" fill="#254451"/><path d="M206 115h37v74h-37Z" fill="#254451"/><path d="M248 146h37v74h-37Z" fill="#254451"/><path d="M290 125h37v74h-37Z" fill="#254451"/>
+ <path d="M0 22h99v33H53v37h61v38H56v42H0Z" fill="url(#unit)" stroke="#6e8992"/><path class="travel" d="M121 154q32-70 1-127"/><path d="M140 136l12 15m-41-10 6 15m49-50 7 8" stroke="#ef855a" stroke-width="7"/><use href="#runner" x="78" y="92"/><g color="#f3b165"><g fill="#ffc477" transform="translate(212 51)"><path d="M-37 12C-33-7-18-9 6-8L29-6 63-20l5-10h5l2 25H66L26 4 11 17h-43z"/><path d="M-36 12h18V1h-11z" fill="#15303c"/><path fill="none" d="M-52-16h86m-43 0v10M-24 22h40m-31-6v7m21-7v7" stroke="currentColor" stroke-width="3"/></g></g></svg><figcaption><h4>楼体坍塌</h4><p>停下来清兵会消耗攀爬时间，扫射还可能打掉下一处抓点。此时，爬到多高比打了多少发更重要。</p></figcaption></figure><figure><svg class="film" viewBox="0 0 312 172" role="img" aria-label="沿滑索移向屋顶">
+ <path d="M0 0h312v172H0z" fill="url(#thin)"/><path d="M-4 116h37v74h-37Z" fill="#254451"/><path d="M38 147h37v74h-37Z" fill="#254451"/><path d="M80 126h37v74h-37Z" fill="#254451"/><path d="M122 157h37v74h-37Z" fill="#254451"/><path d="M164 136h37v74h-37Z" fill="#254451"/><path d="M206 115h37v74h-37Z" fill="#254451"/><path d="M248 146h37v74h-37Z" fill="#254451"/><path d="M290 125h37v74h-37Z" fill="#254451"/>
+ <path d="M0 31h57v141H0zM173 130h139v42H173z" fill="url(#unit)" stroke="#809899"/><path d="M43 22Q132 85 255 94" stroke="#d9d7b9" stroke-width="2" fill="none"/><use href="#runner" x="120" y="91"/><path class="travel" d="M117 36Q159 63 241 70"/><path d="M254 130V74M41 20v25" stroke="#eddba7" stroke-width="4"/></svg><figcaption><h4>滑索转场</h4><p>离开楼体，视线从上方的墙沿转向前方屋顶。留下罐子，先移动到可以点射的位置。</p></figcaption></figure><figure><svg class="film" viewBox="0 0 312 172" role="img" aria-label="丙烷罐的飞行轨迹">
+ <path d="M0 0h312v172H0z" fill="url(#thin)"/><path d="M-4 116h37v74h-37Z" fill="#254451"/><path d="M38 147h37v74h-37Z" fill="#254451"/><path d="M80 126h37v74h-37Z" fill="#254451"/><path d="M122 157h37v74h-37Z" fill="#254451"/><path d="M164 136h37v74h-37Z" fill="#254451"/><path d="M206 115h37v74h-37Z" fill="#254451"/><path d="M248 146h37v74h-37Z" fill="#254451"/><path d="M290 125h37v74h-37Z" fill="#254451"/>
+ <path d="M0 152h170v20H0Z" fill="url(#unit)"/><use href="#runner" x="33" y="150"/><g color="#e5b771"><g fill="#ffc477" transform="translate(212 51)"><path d="M-37 12C-33-7-18-9 6-8L29-6 63-20l5-10h5l2 25H66L26 4 11 17h-43z"/><path d="M-36 12h18V1h-11z" fill="#15303c"/><path fill="none" d="M-52-16h86m-43 0v10M-24 22h40m-31-6v7m21-7v7" stroke="currentColor" stroke-width="3"/></g></g><path d="M53 138h29" class="fire"/><path d="M110 123q30-41 78-46" class="travel"/><rect x="89" y="123" width="17" height="29" rx="6" fill="#8ccac0"/><path d="M94 122h8" stroke="#f9c985" stroke-width="4"/></svg><figcaption><h4>气罐反击</h4><p>机头即将与气罐的飞行线相交时开火。过早扫射会提前用掉后面的弹药。</p></figcaption></figure></div></section>
+<section class="part" data-pane="reference" id="reference" aria-label="研究资料"><div class="rule"><b>05</b><h2>研究资料</h2><i></i><small>REFERENCES</small></div><div class="lead"><h3>拿掉一条规则</h3><a class="more marginal" data-work="study/57" aria-haspopup="dialog" href="study.html#p57">删减推演 · P.57 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<div class="cut"><details open><summary>救援后只加命，保留原角色</summary><p>救人更接近固定收益。玩家赶在换人前用掉特技的动机减弱，临时适应陌生武器的机会也会减少。</p></details><details ><summary>地形只播放碎裂效果，碰撞保持不变</summary><p>原来的桥不会断，挖地道、拆支撑和把高处敌人引到下层的做法也随之失效。</p></details><details ><summary>每次阵亡都重置整段</summary><p>第一条命挖出的通道留不下来。主动牺牲一次机会为后面开路的做法就失去了意义。</p></details><details ><summary>所有角色都能自由瞄准</summary><p>高低差对走位的要求下降，跳射、抛物线和改变地形来调整火力角度的差异也会缩小。</p></details></div>
+<div class="method"><h4>实机复核计划</h4><p>固定版本、人数、初始角色和旗点，分别记录先救、后救与绕行时的换人结果、关键平台状态和下一面旗的抵达情况。如果初始角色无法固定，就按攻击轨迹分组。</p><a class="more marginal" data-work="study/56" aria-haspopup="dialog" href="study.html#p56">查看记录模板 · P.56 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<div class="resources"><a class="res" data-work="study" aria-haspopup="dialog" href="study.html"><span class="t-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg></span><span><b>完整交互报告</b><small>11 章 · 60 页 · 全文检索</small></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="res" data-work="roster" aria-haspopup="dialog" href="study.html#characters"><span class="t-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h8v14H2zM14 5h8v14h-8Z"/></svg></span><span><b>角色对照</b><small>41 名角色 · 按动作和用途筛选</small></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="res" data-work="score" aria-haspopup="dialog" href="study.html?retry=50#lab"><span class="t-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v17h18M8 16V9m5 7V5m5 11v-4"/></svg></span><span><b>救援收益试算</b><small>调整 4 项条件，比较两条路线</small></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="res" data-work="sources" aria-haspopup="dialog" href="study.html#p58"><span class="t-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg></span><span><b>资料索引</b><small>官方公告、访谈与社区资料</small></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="res" href="report.pdf" target="_blank" rel="noopener" download="武装原型-系统拆解案.pdf"><span class="t-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></span><span><b>下载打印版</b><small>PDF · 60 页 · 12.2 MB</small></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div>
+<div class="credits" id="project-roles"><p><b>研究范围</b><span>PC 正式版与 Forever 更新。原作由 Free Lives 开发。此处展示个人研究，所有自绘图用于说明机制。</span></p><p><b>资料说明</b><span>依据公开资料整理，含 AI 辅助的资料归纳与图表制作。情境、删减与概率均为推演，未使用玩家样本或内部工程数据。</span></p></div></section>
+<div class="yx-end" id="project-end" role="navigation" aria-label="继续阅读">
+ <div class="yx-signoff">
+  <div class="yx-person"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-15 24 24)"><path d="M24 24C-3 29-6-4 13 2Q24 5 24 24" fill="#cd582f"/><path d="M24 24C19-3 52-6 46 13Q43 24 24 24" fill="#e0a82c"/><path d="M24 24C51 19 54 52 35 46Q24 43 24 24" fill="#547f78"/><path d="M24 24C29 51-4 54 2 35Q5 24 24 24" fill="#95a554"/></g></svg><div><strong>颜旭</strong><span>浙江大学 · 2028 届 · 玩法与关卡策划实习</span></div></div>
+  <div class="yx-complete"><a href="../index.html#works" id="browse-all" data-via="end">浏览全部项目 →</a><a href="../index.html#responsibilities" id="finish-about" data-via="end">个人简介与项目分工 →</a></div>
+ </div>
+ <div class="yx-tail"><a class="yx-previous" href="../elevators/index.html" id="previous-project" data-via="end"><span aria-hidden="true">← </span>上一个项目 · 电梯玩法实验</a><span></span><a class="yx-top" href="#overview">回到顶部 ↑</a></div>
+</div>
+</div></main>
+<dialog id="player" aria-labelledby="game-heading">
+  <header class="player-bar">
+    <div class="player-origin"><button id="exit" type="button" autofocus aria-label="返回作品页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回作品页</button>
+    <a id="tool-directory" href="../index.html#works-05" hidden>项目目录</a></div>
+    <div id="game-heading"><b>《武装原型》</b> <span>系统拆解</span></div>
+    <div class="viewer-tools">
+      <button id="expand" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>全屏</button>
+      <a id="separate" href="study.html" target="_blank" rel="noopener">独立打开 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+  </header>
+  <div id="game-container">
+    <div class="loading-game" role="status">
+      <b aria-hidden="true"></b>
+      <span>正在载入…</span>
+      <a href="study.html" target="_blank" rel="noopener" id="fallback" hidden>在新标签页中打开 ↗</a>
+    </div>
+  </div>
+</dialog>
+</body></html>

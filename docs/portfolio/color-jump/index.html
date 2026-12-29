@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffaf1">
+<title>Color Jump · 颜旭的游戏策划作品集</title>
+<meta name="description" content="在浏览器中体验 Color Jump 完整版的 50 个主线关卡与无尽挑战，查看玩法演变、关卡案例和版本复盘。">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://norman0721.github.io/bubble-sort-puzzle/portfolio/color-jump/">
+<meta property="og:title" content="Color Jump · 颜旭的游戏策划作品集"><meta property="og:description" content="在浏览器中体验 Color Jump 完整版的 50 个主线关卡与无尽挑战，查看玩法演变、关卡案例和版本复盘。">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://norman0721.github.io/bubble-sort-puzzle/portfolio/color-jump/"><meta property="og:image" content="https://norman0721.github.io/bubble-sort-puzzle/portfolio/assets/media/share.jpg">
+<link rel="stylesheet" href="../assets/detail.css?v=8be700bd15">
+<link rel="stylesheet" href="../assets/common.css?v=1e14113c80">
+<link rel="stylesheet" href="../assets/journey.css?v=64f686174e">
+<script>
+// Preserve the first action if the visitor clicks while deferred scripts load.
+(()=>{
+ let pending,notice,prompt,fallback
+ function clear(){
+  clearTimeout(prompt);clearTimeout(fallback)
+  notice?.remove();notice=null;pending=null
+ }
+ function early(e){
+  clear()
+  if(e.button||e.metaKey||e.shiftKey||e.ctrlKey||e.altKey||e.defaultPrevented)return
+  const n=e.target.closest?.('button,a[href]:not([target])')
+  if(!n||n.disabled||!n.closest('main'))return
+  e.preventDefault();e.stopImmediatePropagation();pending=n
+  prompt=setTimeout(()=>{
+   notice=document.createElement('span')
+   notice.role='status';notice.textContent='正在载入…'
+   notice.style.cssText='position:fixed;z-index:1000;left:50%;bottom:8%;transform:translateX(-50%);padding:8px 18px;border-radius:22px;background:#34291f;color:#fffaf0;font:500 14px/1.5 system-ui;pointer-events:none'
+   document.body.append(notice)
+  },400)
+  if(n.matches('a[data-game],a[data-work]'))fallback=setTimeout(()=>{
+    const href=n.href;clear();location.assign(href)
+  },4500)
+ }
+ function cancel(e){if(e.key==='Escape')clear()}
+ window.addEventListener('click',early,true)
+ window.addEventListener('keydown',cancel)
+ window.addEventListener('pagehide',clear,{once:true})
+ document.addEventListener('DOMContentLoaded',()=>{
+  window.removeEventListener('click',early,true)
+  window.removeEventListener('keydown',cancel)
+  const n=pending;clear()
+  if(n?.isConnected&&!document.querySelector('dialog[open]')&&n.getClientRects().length)n.click()
+ },{once:true})
+})()
+
+</script>
+
+<script src="../assets/detail.js?v=577e853292" defer></script>
+<script src="../assets/journey.js?v=b4b95663de" defer></script>
+<script src="../assets/player.js?v=eaa7a5d34b" defer></script>
+</head>
+<body data-project-id="01" data-short-name="Color Jump">
+<main id="cj-book" aria-label="颜旭的游戏策划作品集 · Color Jump">
+<div class="cj">
+<header class="yx-head" id="yx-head">
+ <a class="yx-mark" href="../index.html" data-home aria-label="颜旭，返回作品集首页顶部"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-15 24 24)"><path d="M24 24C-3 29-6-4 13 2Q24 5 24 24" fill="#cd582f"/><path d="M24 24C19-3 52-6 46 13Q43 24 24 24" fill="#e0a82c"/><path d="M24 24C51 19 54 52 35 46Q24 43 24 24" fill="#547f78"/><path d="M24 24C29 51-4 54 2 35Q5 24 24 24" fill="#95a554"/></g></svg><b>颜旭</b></a>
+ <a class="yx-book" href="#overview" aria-label="Color Jump，项目概览">
+  <b>Color Jump</b><span>代表作 · 个人项目</span>
+ </a>
+ <button type="button" class="yx-fold" aria-expanded="false" aria-controls="yx-sections">本页章节 <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+ <nav class="yx-sections" id="yx-sections" aria-label="本页章节">
+    <a class="yx-overview" href="#overview">项目概览</a>
+    <a href="#gameplay" data-chapter-link>玩法设计</a>
+    <a href="#levels" data-chapter-link>关卡设计</a>
+    <a href="#look" data-chapter-link>游戏体验</a>
+    <a href="#build" data-chapter-link>版本复盘</a>
+    <a href="#files" data-chapter-link>项目资料</a>
+ </nav>
+ <nav class="yx-links" aria-label="作品集导航">
+  <a class="yx-return" href="#overview" data-return>项目概览</a>
+  <a class="yx-directory" href="../index.html#works-01" data-directory>项目目录</a>
+ </nav>
+ <span class="yx-track" aria-hidden="true"><i></i></span>
+</header>
+<div class="opener" aria-label="Color Jump 首屏">
+<section class="paper cover" aria-label="Color Jump 游戏概览">
+<div class="intro">
+<div class="stamp yx-stamp"><i></i>01 / 05　代表作 · 个人项目</div>
+<h1>Color Jump</h1>
+<h2>让落点决定下一跳的颜色</h2>
+<p>最初，小球按固定顺序换色。试过三关原型后，<br>我让小球随跳板染色，把下一跳的高度交给玩家选择。</p>
+<div class="cta">
+<a class="main" href="play.html" data-game aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6h5c3 0 4 5 5 10.5.6 4-2 4.5-4 2.4L15 16H9l-3 2.9c-2 2.1-4.6 1.6-4-2.4C3 11 4 6 7 6zM6 11h4m-2-2v4m7-1h.2M18 10h.2"/></svg>进入完整游戏</a>
+<button data-do="watch" class="movie"><i></i>实机演示 <span>00:30</span></button>
+</div>
+</div>
+<div class="folio" role="group" aria-label="游戏实机画面">
+<div class="fan">
+<button class="sheet" data-slide="2" data-place="left" aria-label="查看选关界面"><span style="background-image:var(--menu)"></span></button>
+<button class="sheet" data-slide="1" data-place="right" aria-label="查看第 44 关实机画面"><span style="background-image:var(--live)"></span></button>
+<button class="sheet" data-slide="0" data-place="center" aria-label="查看游戏首页"><span style="background-image:var(--cover)"></span></button>
+<b class="gilt spark-a" aria-hidden="true"></b><b class="gilt spark-b" aria-hidden="true"></b>
+</div>
+<div class="gallery-track"><button data-do="prev" aria-label="上一张实机图">‹</button><span aria-live="polite">游戏首页</span><button data-do="next" aria-label="下一张实机图">›</button></div>
+</div>
+</section>
+<section class="exhibit" hidden aria-label="试玩与实机演示">
+<div class="backbar"><button data-do="close">← 返回项目概览</button><a class="jump-link reel-link" href="play.html?level=6" data-game aria-haspopup="dialog">体验第 6 关 <span aria-hidden="true">→</span></a></div>
+<div class="cinema"></div>
+</section>
+<div class="byline">
+<div><small>项目职责</small><strong>玩法构思、关卡评审与版本取舍</strong></div>
+<div><small>游戏内容</small><strong>8 种机关 · 3 套主题</strong></div>
+<div><small>展示版本</small><strong>V6.1 · 一跃入画</strong></div>
+</div>
+</div>
+
+<section data-page="play" id="gameplay" class="chapter">
+<div class="heading"><b>01</b><h2>玩法设计</h2><i></i><small>GAMEPLAY</small></div>
+<div class="rule-grid">
+<div class="text">
+<h3>从固定色序到落点染色</h3>
+<p>早期的小球按固定顺序换色。在同一处分岔，无论落在哪块板上，下一跳的球色都一样。</p>
+<p>经过三关原型试验，V2.4 的 20 关采用了落点染色。小球随跳板换色，同色升挡，异色降挡。有时提早换色，反而能赶在高台前恢复满挡。</p>
+<div class="options" role="group" aria-label="早期三挡样关的两种走法"><button data-path="blue">先踩蓝板</button><button data-path="red">先踩红板</button></div>
+</div>
+<figure class="rule-paper paper" data-pathway="blue">
+<div class="sim-top"><span>早期三挡样关</span><span>路线示意</span></div>
+<div class="sim" role="img" aria-label="红球先踩蓝板，在 62 米恢复三挡，再跳向 87 米高台">
+<svg viewBox="0 0 400 202" preserveAspectRatio="none" aria-hidden="true">
+<path class="blue-arc" d="M42 172 Q87 84 136 131 Q181 49 228 90 Q288 -12 351 39"/>
+<path class="red-arc" d="M42 172 Q87 73 136 131 Q181 33 228 90 Q267 19 303 96"/>
+<path class="red-arc" d="m297 100 12 12m0-12-12 12"/>
+</svg>
+<span class="orig sprite"></span><i class="plank start"></i>
+<b class="ht h1">44 m</b><i class="plank mid1"></i>
+<b class="ht h2">62 m</b><i class="plank mid2"></i>
+<b class="ht h3">87 m</b><i class="plank roof"></i>
+<span class="dot-ball sprite"></span>
+<span class="marker ma">红 · 三挡</span><span class="marker mb">蓝 · 二挡</span><span class="marker mc">蓝 · 三挡</span>
+</div>
+<figcaption aria-live="polite">在 62 米处恢复三挡，越过最后 25 米。</figcaption>
+</figure>
+</div>
+</section>
+<section data-page="levels" id="levels" class="chapter">
+<div class="heading"><b>02</b><h2>关卡设计</h2><i></i><small>LEVEL DESIGN</small></div>
+<div class="atlas">
+<div class="atlas-info">
+<div class="row-title"><h3>50 关里的八种机关</h3><small>按首次登场排序</small></div>
+<div class="tools" role="group" aria-label="按机关查看首发关卡"></div>
+<div class="level-band" aria-label="主线关卡进程">
+<div class="legend"><span>主线分布</span><i></i><span class="tool-name">含弹力板</span><i></i><span>当前关</span></div>
+<div class="bands"></div>
+<div class="axis"><span>01</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span></div>
+</div>
+<div class="atlas-detail" aria-live="polite"><strong></strong><p></p></div>
+</div>
+<div class="atlas-preview"><div class="elevation" role="img"></div><div class="atlas-controls">
+<div class="pick"><button data-do="less" aria-label="上一关">‹</button><span><select aria-label="查看任意主线关卡布局"></select></span><button data-do="more" aria-label="下一关">›</button></div><a class="jump-link stage-play" href="play.html?level=5" data-game aria-haspopup="dialog">体验第 5 关 <span aria-hidden="true">→</span></a></div></div>
+</div>
+<div class="case-slot">
+<article id="level-6" class="case06" aria-label="第 6 关摘星，双路线实录">
+<figure class="film">
+<div class="film-pair"><span>直上红板</span><span>绕路摘星</span></div>
+<div class="frames">
+<div class="film-still"><span></span><span></span></div>
+<video muted playsinline preload="metadata" aria-label="第 6 关两星与三星参考路线实录" src="../assets/media/replay.mp4"></video>
+<button data-do="play" class="bigplay" aria-label="播放双路线实录"><i></i></button>
+</div>
+<div class="bar"><button data-do="play" aria-label="播放或暂停"><i></i></button><input aria-label="实录播放进度" type="range" min="0" max="30" step="0.1" value="0"><span>00:00 / 00:30</span></div>
+<figcaption>浏览器实录 · 自动输入 · 分段慢放与停帧</figcaption>
+</figure>
+<div class="text film-text">
+<div class="eyebrow"><b>06</b>摘星</div>
+<h3>同一块红板，两种起跳高度</h3>
+<p>从 4 号绿板向上，左边的蓝板上有一颗星，右边的红板通向终点。绕路取星多换了一次颜色，两条路线在红板汇合时，小球已经相差一挡。</p>
+<div class="tworoutes"><div><b>直上</b><span>红色三挡</span><span>第 7 板满挡</span><strong>9 跳 <em>★★</em></strong></div>
+<div><b>摘星</b><span>红色二挡</span><span>第 8 板满挡</span><strong>10 跳 <em>★★★</em></strong></div></div>
+<div class="cue" role="group" aria-label="定位至演示片段"><button data-cue="0">分岔</button><button data-cue="1">汇合</button><button data-cue="2">终点</button></div>
+<p class="film-note" aria-live="polite">最后 42 米，两条路线都要借助 8 号弹力板。</p>
+<a class="jump-link try-six" href="play.html?level=6" data-game aria-haspopup="dialog">体验第 6 关 <span aria-hidden="true">→</span></a>
+</div>
+</article>
+</div>
+<a class="yx-note yx-quiet" href="../bus/index.html#bn-demo" id="related-case" data-via="case" data-back-label="返回 Color Jump 第 6 关">
+ <span class="yx-topic">延伸阅读 · 商业项目中的路线设计</span>
+ 
+ <span class="yx-note-text">两条跳跃路线在同一块红板上汇合，却留下不同的起跳高度。巴士第 55 关也利用前几步的选择，改变后续可用的车位。</span>
+ <span class="yx-go">查看巴士第 55 关 <i aria-hidden="true">→</i></span>
+</a>
+<article class="case44" id="level-44">
+<div class="text">
+<div class="eyebrow"><b>44</b>远岸</div>
+<h3>去程和回程，共用一块跳板</h3>
+<p>6 号耐久板能踩两次。小球第一次经过这里时，要绕到远处触发开关。等它从传送门回来，旁边的 10 号板已经变了颜色。</p>
+<div class="steps" aria-label="远岸三星参考路线的三个时刻">
+<button data-step="0"><small>第 5 跳</small><b>出发</b><span>6 号板还剩一次耐久</span></button>
+<button data-step="1"><small>第 8 跳</small><b>联动</b><span>11 号开关使 10 号板变黄</span></button>
+<button data-step="2"><small>第 11 跳</small><b>折返</b><span>回到 6 号板，耗尽耐久</span></button>
+</div>
+<a class="jump-link try-forty-four" href="play.html?level=44" data-game aria-haspopup="dialog">体验第 44 关 <span aria-hidden="true">→</span></a>
+</div>
+<div class="trip paper">
+<div class="trip-shot" role="img" aria-label="首次落在 6 号板的游戏实录画面"></div>
+<div class="trip-copy" aria-live="polite"><small>第 5 跳</small><strong>黄球 · 三挡</strong><p>第一次落在 6 号板，留下一次回程用的落点。</p><div class="life"><i></i><i></i></div><span>耐久剩余 1 / 2</span></div>
+</div>
+</article>
+</section>
+<section data-page="look" id="look" class="chapter">
+<div class="heading"><b>03</b><h2>游戏体验</h2><i></i><small>ART &amp; EXPERIENCE</small></div>
+<div class="art-board" data-theme="0">
+<div class="pair">
+<div class="skin-title" role="img" aria-label="主题首页"></div><div class="skin-game" role="img" aria-label="主题游戏画面"></div>
+</div>
+<div class="text">
+<h3>同一关，三种画风</h3>
+<p>纸艺山丘、奶油云朵与撞色舞台，对应三套角色和场景。第 44 关开局的星位、双色板和平台间距始终相同。</p>
+<div class="theme-select" role="group" aria-label="切换界面主题">
+<button data-skin="0"><i></i>纸境漫游<span>默认</span></button>
+<button data-skin="1"><i></i>软糖游乐场</button>
+<button data-skin="2"><i></i>撞色俱乐部</button>
+</div>
+</div>
+</div>
+<details class="map-more"><summary>暂停看板与无尽挑战</summary>
+<div><div class="screen-detail"><div style="background-image:var(--map44)" role="img" aria-label="19 号弹力板的联动信息"></div><span><strong>暂停看板</strong><p>在第 44 关的全关布局里，19 号板的说明会标出最后一次改色的来源，也能回看触发改色的 5 号开关。</p></span></div><div class="screen-detail"><div style="background-image:var(--endless)" role="img" aria-label="无尽挑战开局"></div><span><strong>无尽挑战</strong><p>离开主线的固定终点，无尽挑战将目标换成攀升高度。画面右上方持续记录当前米数。</p></span></div></div>
+</details>
+</section>
+<section data-page="build" id="build" class="chapter">
+<div class="heading"><b>04</b><h2>版本复盘</h2><i></i><small>ITERATION</small></div>
+<div class="revision" id="level-9">
+<div class="text"><h3>《双枝》删掉的六块跳板</h3>
+<p>V6.2 尝试缩短关卡，在 34 关中移除了 53 块平台，调整了 26 处星位。第 9 关《双枝》的终点从 225 米降到 148 米，原本通往高处的一段路线也随之消失。</p>
+<p>个人试玩后认为删减过多，因此保留 V6.1 作为展示版。这段过渡能否帮助玩家预判后续落点，还需要用两个版本做对照试玩。</p>
+</div>
+<div class="comparison" aria-label="第 9 关双枝的两个版本">
+<div><span>V6.1 · 展示版</span><div class="map61" role="img" aria-label="V6.1 第 9 关布局"></div><small>17 块平台</small></div>
+<div><span>V6.2 · 试验版</span><div class="map62" role="img" aria-label="V6.2 第 9 关布局"></div><small>11 块平台</small></div>
+</div>
+</div>
+</section>
+<section data-page="files" id="files" class="chapter">
+<div class="heading"><b>05</b><h2>项目资料</h2><i></i><small>PROJECT NOTES</small></div>
+<details class="records"><summary>第 6 关 &amp; 第 44 关 · 逐跳记录</summary>
+<div class="log-header"><div class="options"><button data-log="6">06 摘星</button><button data-log="44">44 远岸</button></div><div class="options"><button data-stars="2">两星</button><button data-stars="3">三星</button></div></div>
+<div class="ledger"></div></details>
+<details id="project-roles" open><summary>项目分工与验证方式</summary>
+<div class="notes"><p><strong>个人工作</strong>　提出核心玩法，参与关卡评审，依据试玩体验决定版本取舍。</p>
+<p><strong>AI 辅助</strong>　程序实现、关卡配置与参考路线验证。</p>
+<p><strong>资料说明</strong>　画面与参考路线取自 V6.1，版本对照另含 V6.2 的关卡配置。录屏使用自动输入，展示已验证的通关走法，玩家实际难度与偏好尚待观察。</p></div>
+</details>
+
+<div class="yx-credit"><a id="profile-link" data-via="roles" href="../index.html#role-01">个人简介与项目分工 <span aria-hidden="true">→</span></a></div>
+</section>
+<div class="yx-end" id="project-end" role="navigation" aria-label="继续阅读">
+ <a class="yx-next next-bus" id="next-project" data-via="end" href="../bus/index.html">
+  <img src="../assets/media/bus-station.svg" width="220" height="148" alt="">
+  <span class="yx-hints"><span class="yx-index">下一个项目 <b>02 / 05</b> · 商业项目</span>
+   <strong>巴士调度解谜游戏</strong>
+   <span class="yx-teaser">全职实习与后续外包合作中的关卡制作经历。从一座只有四个车位的站台出发，了解关卡重排、机制教学与验关复盘。</span>
+  </span>
+  <span class="yx-forward" aria-hidden="true">→</span>
+ </a>
+ <div class="yx-tail"><span></span><a href="../index.html#works-01" data-directory id="end-index">项目目录</a><a class="yx-top" href="#overview">回到顶部 ↑</a></div>
+</div>
+</div>
+</main>
+<dialog id="player" aria-labelledby="game-heading">
+  <header class="player-bar">
+    <div class="player-origin"><button id="exit" type="button" autofocus aria-label="返回作品页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回作品页</button>
+    <a id="tool-directory" href="../index.html#works-01" hidden>项目目录</a></div>
+    <div id="game-heading"><b>Color Jump</b> <span>V6.1</span></div>
+    <div class="viewer-tools">
+      <button id="expand" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>全屏</button>
+      <a id="separate" href="play.html" target="_blank" rel="noopener">独立打开 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+  </header>
+  <div id="game-container">
+    <div class="loading-game" role="status">
+      <b aria-hidden="true"></b>
+      <span>正在载入…</span>
+      <a href="play.html" target="_blank" rel="noopener" id="fallback" hidden>在新标签页中打开 ↗</a>
+    </div>
+  </div>
+</dialog>
+
+</body>
+</html>
